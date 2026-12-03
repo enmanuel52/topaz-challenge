@@ -1,1 +1,1 @@
-export * from './api/useSendTransfer';
+export * from './components/TransferScreen';

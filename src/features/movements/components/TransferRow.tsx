@@ -1,5 +1,6 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { maskCpf } from '@/shared/cpf';
 import { formatDate, type IsoDate } from '@/shared/dates';
@@ -18,7 +19,7 @@ type TransferRowProps = {
   detail?: 'date' | 'document';
 };
 
-/** The amount is in the preferred currency. Read as one element by screen readers. */
+/** Opens the transfer. The amount is in the preferred currency. Read as one element. */
 export function TransferRow({
   transfer,
   today,
@@ -41,10 +42,11 @@ export function TransferRow({
   });
 
   return (
-    <View
-      accessible
+    <Pressable
+      accessibilityRole="button"
       accessibilityLabel={`${transfer.payee.name}, ${datedDetail}, ${amount}`}
-      className="flex-row items-center ios:gap-3 android:gap-4"
+      onPress={() => router.navigate(`/transfer/${transfer.id}`)}
+      className="flex-row items-center ios:gap-3 android:gap-4 active:opacity-60"
     >
       {scheduled && isDated ? (
         <View className="size-[40px] items-center justify-center rounded-full bg-scheduled-soft">
@@ -72,6 +74,6 @@ export function TransferRow({
           {amount}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }

@@ -3,5 +3,14 @@
   "title": "Movimentações",
   "scheduledDay": "Agendada · {{date}}",
   "document": "Doc. {{document}}",
-  "empty": "Ainda não há movimentações"
+  "empty": "Ainda não há movimentações",
+  "detail": {
+    "title": "Transferência",
+    "document": "Documento",
+    "date": "Data",
+    "currency": "Moeda",
+    "executed": "Realizada",
+    "scheduled": "Agendada",
+    "missing": "Não encontramos esta transferência"
+  }
 }

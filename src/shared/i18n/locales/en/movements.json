@@ -3,5 +3,14 @@
   "title": "Activity",
   "scheduledDay": "Scheduled · {{date}}",
   "document": "Doc. {{document}}",
-  "empty": "No activity yet"
+  "empty": "No activity yet",
+  "detail": {
+    "title": "Transfer",
+    "document": "Document",
+    "date": "Date",
+    "currency": "Currency",
+    "executed": "Completed",
+    "scheduled": "Scheduled",
+    "missing": "We couldn't find this transfer"
+  }
 }

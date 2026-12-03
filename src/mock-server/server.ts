@@ -2,6 +2,7 @@ import type { ServerContext } from './context';
 import { seed } from './db/seed';
 import { balance } from './handlers/balance';
 import { login } from './handlers/login';
+import { transfer } from './handlers/transfer';
 import { transferList } from './handlers/transferList';
 import { errorResponse, HttpError, type MockRequest, type MockResponse } from './http';
 
@@ -12,6 +13,7 @@ type Handler = (
 
 const ROUTES: Record<string, Handler> = {
   'POST /login': login,
+  'POST /transfer': transfer,
   'GET /balance': balance,
   'GET /transferlist': transferList,
 };

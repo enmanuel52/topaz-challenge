@@ -44,5 +44,11 @@
       "last7Days": "Últimos 7 dias",
       "thisMonth": "Este mês"
     }
+  },
+  "chips": {
+    "from": "A partir de {{value}}",
+    "upTo": "Até {{value}}",
+    "removeDate": "Remover filtro de data",
+    "removeAmount": "Remover filtro de valor"
   }
 }

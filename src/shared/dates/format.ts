@@ -87,3 +87,18 @@ export function formatLongDate(date: IsoDate, language: Language): string {
   const month = LONG[language][monthIndex];
   return language === 'en' ? `${month} ${day}, ${year}` : `${day} de ${month} de ${year}`;
 }
+
+/** 1 – 15 dic · Dec 1 – 15 within a month, and both ends in full otherwise. */
+export function formatDayRange(from: IsoDate, to: IsoDate, language: Language): string {
+  const start = dateParts(from);
+  const end = dateParts(to);
+  if (start.year !== end.year) {
+    return `${formatDate(from, language)} – ${formatDate(to, language)}`;
+  }
+  if (start.monthIndex !== end.monthIndex) {
+    return `${formatDayMonth(from, language)} – ${formatDayMonth(to, language)}`;
+  }
+  return language === 'en'
+    ? `${formatDayMonth(from, language)} – ${end.day}`
+    : `${start.day} – ${formatDayMonth(to, language)}`;
+}

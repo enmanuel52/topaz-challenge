@@ -1,7 +1,9 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { Platform } from 'react-native';
 
 import { ApiError } from '@/shared/api';
+import { parseIsoDate } from '@/shared/dates';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
@@ -129,4 +131,57 @@ it('offers to remove the filters when nothing matches', async () => {
   await fireEvent.press(await screen.findByRole('button', { name: 'Quitar filtros' }));
   expect(await screen.findByText('María González')).toBeOnTheScreen();
   expect(screen.getByLabelText('Buscar por nombre').props.value).toBe('');
+});
+
+describe('filter chips', () => {
+  const day = parseIsoDate;
+  const { apply } = useFilterStore.getState();
+
+  it.each<[string | null, string | null, string]>([
+    ['2026-12-01', '2026-12-15', '1 – 15 dic'],
+    ['2026-11-20', '2026-12-15', '20 nov – 15 dic'],
+    ['2025-12-20', '2026-01-15', '20 dic 2025 – 15 ene 2026'],
+    ['2026-12-03', '2026-12-03', 'Hoy'],
+    ['2026-12-02', '2026-12-02', '2 dic'],
+    ['2025-12-02', '2025-12-02', '2 dic 2025'],
+    ['2026-12-02', null, 'Desde 2 dic'],
+    [null, '2026-12-02', 'Hasta 2 dic'],
+  ])('%s to %s is %s', async (from, to, label) => {
+    apply({ date: { from: from ? day(from) : null, to: to ? day(to) : null }, amount: null });
+    const { show } = await setUp();
+    await show();
+    expect(screen.getByRole('button', { name: label })).toBeSelected();
+  });
+
+  it.each<[number | null, number | null, string]>([
+    [null, 200_000, 'Hasta R$ 2.000,00'],
+    [1_000, null, 'Desde R$ 10,00'],
+    [1_000, 200_000, 'R$ 10,00 – R$ 2.000,00'],
+  ])('%s to %s cents is %s', async (min, max, label) => {
+    apply({ date: null, amount: { currency: 'BRL', min, max } });
+    const { show } = await setUp();
+    await show();
+    const name = label.replace(/R\$ /g, 'R$ ');
+    expect(screen.getByRole('button', { name })).toBeSelected();
+  });
+
+  it.each(['ios', 'android'] as const)('open the filters and remove them on %s', async (os) => {
+    Platform.OS = os;
+    const navigate = jest.spyOn(router, 'navigate').mockImplementation(() => undefined);
+    apply({
+      date: { from: day('2026-12-02'), to: day('2026-12-02') },
+      amount: { currency: 'USD', min: 100_000, max: null },
+    });
+    const { show } = await setUp();
+    await show();
+    expect(await screen.findByText('Pedro Alves')).toBeOnTheScreen();
+    expect(screen.queryByText('Carlos Méndez')).not.toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Filtros' }));
+    await fireEvent.press(screen.getByRole('button', { name: '2 dic' }));
+    expect(navigate.mock.calls).toEqual([['/filters'], ['/filters']]);
+    await fireEvent.press(screen.getByRole('button', { name: 'Quitar filtro de monto' }));
+    expect(await screen.findByText('Carlos Méndez')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Quitar filtro de fecha' }));
+    expect(await screen.findByText('María González')).toBeOnTheScreen();
+  });
 });

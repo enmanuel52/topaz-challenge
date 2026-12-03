@@ -1,13 +1,13 @@
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { today as todayOf } from '@/shared/dates';
-import { Chip, ErrorState, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
+import { ErrorState, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
 
 import { useFilteredTransfers } from '../hooks/useFilteredTransfers';
 import { useFilterStore } from '../model/filterStore';
+import { FilterChips } from './FilterChips';
 import { TransferList } from './TransferList';
 
 export function MovementsScreen() {
@@ -18,6 +18,8 @@ export function MovementsScreen() {
   const search = useFilterStore((state) => state.search);
   const setSearch = useFilterStore((state) => state.setSearch);
   const reset = useFilterStore((state) => state.reset);
+
+  const today = todayOf();
 
   function empty() {
     if (data && isFiltered) {
@@ -39,7 +41,7 @@ export function MovementsScreen() {
     <View className="flex-1 bg-bg" style={{ paddingTop: Platform.OS === 'ios' ? 0 : insets.top }}>
       <TransferList
         transfers={transfers}
-        today={todayOf()}
+        today={today}
         onRefresh={refetch}
         empty={empty()}
         header={
@@ -53,13 +55,7 @@ export function MovementsScreen() {
               </Text>
             </View>
             <SearchField label={t('search')} value={search} onChange={setSearch} />
-            <View className="flex-row">
-              <Chip
-                icon="filter"
-                label={t('filters.title')}
-                onPress={() => router.navigate('/filters')}
-              />
-            </View>
+            <FilterChips today={today} />
           </View>
         }
       />

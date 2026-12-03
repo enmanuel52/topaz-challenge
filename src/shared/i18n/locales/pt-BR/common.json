@@ -5,7 +5,8 @@
     "close": "Fechar",
     "done": "Pronto",
     "accept": "Aceitar",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "clear": "Limpar"
   },
   "errors": {
     "title": "Algo deu errado",

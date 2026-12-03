@@ -15,6 +15,13 @@ const metrics = {
   insets: { top: 47, right: 0, bottom: 34, left: 0 },
 };
 
+const queryClients: Api['queryClient'][] = [];
+
+// Unused queries are kept for minutes by a timer, which would keep Jest running.
+afterEach(() => {
+  queryClients.splice(0).forEach((queryClient) => queryClient.clear());
+});
+
 /** The real client on a mock server of its own, and a wrapper for rendering with it. */
 export function createTestApi() {
   const server = createTestServer();
@@ -24,6 +31,7 @@ export function createTestApi() {
     http: createHttpClient({ transport: createMockTransport(server.server), session }),
     queryClient: createQueryClient({ retryDelay: 0 }),
   };
+  queryClients.push(api.queryClient);
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <SafeAreaProvider initialMetrics={metrics}>
       <ApiProvider api={api}>{children}</ApiProvider>

@@ -1,3 +1,54 @@
 {
-  "scheduledOn": "{{date}} · Programada"
+  "scheduledOn": "{{date}} · Programada",
+  "title": "Movimientos",
+  "scheduledDay": "Programada · {{date}}",
+  "document": "Doc. {{document}}",
+  "empty": "Todavía no hay movimientos",
+  "detail": {
+    "title": "Transferencia",
+    "document": "Documento",
+    "date": "Fecha",
+    "currency": "Moneda",
+    "executed": "Realizada",
+    "scheduled": "Programada",
+    "missing": "No encontramos esta transferencia"
+  },
+  "search": "Buscar por nombre",
+  "noResults": {
+    "title": "Sin resultados",
+    "message": "Prueba con otro nombre o cambia los filtros.",
+    "action": "Quitar filtros"
+  },
+  "filters": {
+    "title": "Filtros",
+    "reset": "Restablecer",
+    "apply": "Aplicar",
+    "date": "Fecha",
+    "dateMode": "Tipo de fecha",
+    "oneDay": "Un día",
+    "range": "Rango",
+    "day": "Día",
+    "from": "Desde",
+    "to": "Hasta",
+    "anyDate": "Elegir",
+    "amount": "Monto",
+    "currency": "Moneda del monto",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "inverted": "El mínimo no puede superar al máximo.",
+    "show_zero": "Sin resultados",
+    "show_one": "Mostrar {{count}} resultado",
+    "show_other": "Mostrar {{count}} resultados",
+    "presets": {
+      "today": "Hoy",
+      "last7Days": "Últimos 7 días",
+      "thisMonth": "Este mes"
+    }
+  },
+  "chips": {
+    "from": "Desde {{value}}",
+    "upTo": "Hasta {{value}}",
+    "removeDate": "Quitar filtro de fecha",
+    "removeAmount": "Quitar filtro de monto"
+  }
 }

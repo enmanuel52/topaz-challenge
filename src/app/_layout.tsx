@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 
 import { createApi } from '@/api';
 import { useSessionStore, useSessionSync } from '@/features/auth';
+import { useFilterReset } from '@/features/movements';
 import { ApiProvider } from '@/shared/api';
 import { useApplyTheme, useColor, useColorScheme } from '@/shared/theme';
 
@@ -26,6 +27,7 @@ export default function RootLayout() {
 /** Routes the user may not see are not mounted, so no link can open them. */
 function RootNavigator() {
   useSessionSync();
+  useFilterReset();
   const isSignedIn = useSessionStore((state) => state.user !== null);
   const backgroundColor = useColor('bg');
 

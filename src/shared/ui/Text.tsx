@@ -15,6 +15,7 @@ const VARIANTS = {
   row: 'text-[16px]',
   caption: 'ios:text-[13px] ios:leading-[18px] android:text-[14px] android:leading-[20px]',
   groupLabel: 'ios:text-[13px] ios:uppercase android:text-[14px] android:font-medium',
+  chip: 'ios:text-[15px] android:text-[14px] android:font-medium',
   fieldLabel: 'text-[12px] leading-[18px]',
 } as const;
 

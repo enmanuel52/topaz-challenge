@@ -4,8 +4,10 @@ import { renderRouter } from 'expo-router/testing-library';
 
 import { useSessionStore } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
+import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
 beforeEach(async () => {
+  usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
   useSessionStore.setState({ user: null, endReason: null });
 });
@@ -40,4 +42,17 @@ it('goes in after the login, and out after signing out', async () => {
   await fireEvent.press(await screen.findByRole('button', { name: 'Cerrar sesión' }));
   expect(await title()).toBeOnTheScreen();
   expect(screen.getByLabelText('Contraseña').props.value).toBe('');
+});
+
+it('shows what was chosen in settings on the other screens', async () => {
+  await renderRouter('./src/app');
+  await signIn();
+  expect(await screen.findByText('US$\u00a012.480,50')).toBeOnTheScreen();
+  await act(() => router.navigate('/settings'));
+  await fireEvent.press(await screen.findByRole('radio', { name: 'Real (BRL)' }));
+  await fireEvent.press(screen.getByRole('radio', { name: 'English' }));
+  await act(() => router.navigate('/'));
+  expect(await screen.findByText('Available balance')).toBeOnTheScreen();
+  expect(screen.getByText('R$69,759.23')).toBeOnTheScreen();
+  await act(() => useSessionStore.setState({ user: null }));
 });

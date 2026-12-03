@@ -48,6 +48,14 @@ describe.each(['ios', 'android'] as const)('on %s', (os) => {
     expect(screen.getByRole('radio', { name: 'Português (Brasil)' })).toBeChecked();
   });
 
+  it('changes the currency', async () => {
+    await setUp();
+    expect(screen.getByRole('radio', { name: 'Dólar (USD)' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Peso uruguayo (UYU)' }));
+    expect(usePreferences.getState().currency).toBe('UYU');
+    expect(screen.getByRole('radio', { name: 'Peso uruguayo (UYU)' })).toBeChecked();
+  });
+
   it('signs out', async () => {
     const { api } = await setUp();
     await fireEvent.press(screen.getByRole('button', { name: 'Cerrar sesión' }));

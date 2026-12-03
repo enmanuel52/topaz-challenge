@@ -4,6 +4,7 @@ import { Platform, View } from 'react-native';
 import { useSessionStore } from '@/features/auth';
 import { Group, TabScreen, Text } from '@/shared/ui';
 
+import { CurrencySetting } from './CurrencySetting';
 import { LanguageSetting } from './LanguageSetting';
 import { ProfileCard } from './ProfileCard';
 import { SignOutButton } from './SignOutButton';
@@ -17,6 +18,7 @@ export function SettingsScreen() {
     <>
       <ThemeSetting />
       <LanguageSetting />
+      <CurrencySetting />
     </>
   );
 

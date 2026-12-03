@@ -5,6 +5,7 @@ import { login } from './handlers/login';
 import { transfer } from './handlers/transfer';
 import { transferList } from './handlers/transferList';
 import { errorResponse, HttpError, type MockRequest, type MockResponse } from './http';
+import { settleDueTransfers } from './settlement';
 
 type Handler = (
   context: ServerContext,
@@ -35,6 +36,7 @@ export function createMockServer(context: ServerContext): MockServer {
   return {
     async handle(request) {
       await start();
+      settleDueTransfers(context);
       const handler = ROUTES[`${request.method} ${request.path}`];
       if (!handler) return errorResponse(404, 'not_found');
       try {

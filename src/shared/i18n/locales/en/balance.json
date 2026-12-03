@@ -1,0 +1,9 @@
+{
+  "title": "Available balance",
+  "account": "Checking account · •••• 4821",
+  "accountLabel": "Checking account ending in 4821",
+  "show": "Show balance",
+  "hide": "Hide balance",
+  "hidden": "Balance hidden",
+  "error": "We couldn't load the balance."
+}

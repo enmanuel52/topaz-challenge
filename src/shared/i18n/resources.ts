@@ -1,16 +1,22 @@
 import enAuth from './locales/en/auth.json';
+import enBalance from './locales/en/balance.json';
 import enCommon from './locales/en/common.json';
+import enHome from './locales/en/home.json';
 import esAuth from './locales/es/auth.json';
+import esBalance from './locales/es/balance.json';
 import esCommon from './locales/es/common.json';
+import esHome from './locales/es/home.json';
 import ptAuth from './locales/pt-BR/auth.json';
+import ptBalance from './locales/pt-BR/balance.json';
 import ptCommon from './locales/pt-BR/common.json';
+import ptHome from './locales/pt-BR/home.json';
 import type { Language } from './languages';
 
 /** One JSON per language and feature. Spanish is the reference for the typed keys. */
 export const resources = {
-  es: { common: esCommon, auth: esAuth },
-  'pt-BR': { common: ptCommon, auth: ptAuth },
-  en: { common: enCommon, auth: enAuth },
+  es: { auth: esAuth, balance: esBalance, common: esCommon, home: esHome },
+  'pt-BR': { auth: ptAuth, balance: ptBalance, common: ptCommon, home: ptHome },
+  en: { auth: enAuth, balance: enBalance, common: enCommon, home: enHome },
 } satisfies Record<Language, unknown>;
 
 export type Resources = (typeof resources)['es'];

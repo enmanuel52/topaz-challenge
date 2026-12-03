@@ -16,7 +16,7 @@ async function signIn() {
   await fireEvent.changeText(await screen.findByLabelText('Correo'), 'usuario@bancoxyz.com');
   await fireEvent.changeText(screen.getByLabelText('Contraseña'), 'BancoXYZ2026');
   await fireEvent.press(screen.getByRole('button', { name: 'Ingresar' }));
-  await screen.findByText('Enmanuel');
+  await screen.findByRole('header', { name: 'Inicio' });
 }
 
 it('asks for a login first', async () => {
@@ -25,7 +25,7 @@ it('asks for a login first', async () => {
 });
 
 it('does not open a protected route from a link', async () => {
-  await renderRouter('./src/app', { initialUrl: '/' });
+  await renderRouter('./src/app', { initialUrl: '/settings' });
   expect(await title()).toBeOnTheScreen();
   expect(screen.queryByText('Cerrar sesión')).not.toBeOnTheScreen();
 });
@@ -36,7 +36,8 @@ it('goes in after the login, and out after signing out', async () => {
   expect(screen.queryByText('Iniciar sesión')).not.toBeOnTheScreen();
   await act(() => router.navigate('/login'));
   expect(screen.queryByText('Iniciar sesión')).not.toBeOnTheScreen();
-  await fireEvent.press(screen.getByRole('button', { name: 'Cerrar sesión' }));
+  await act(() => router.navigate('/settings'));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Cerrar sesión' }));
   expect(await title()).toBeOnTheScreen();
   expect(screen.getByLabelText('Contraseña').props.value).toBe('');
 });

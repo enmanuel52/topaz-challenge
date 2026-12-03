@@ -12,8 +12,20 @@
     "network": "We couldn't connect. Check your connection and try again.",
     "unexpected": "An unexpected error occurred. Try again."
   },
-  "currency": { "USD": "Dollar", "BRL": "Real", "UYU": "Uruguayan peso" },
-  "password": { "show": "Show password", "hide": "Hide password" },
+  "currency": {
+    "USD": "Dollar",
+    "BRL": "Real",
+    "UYU": "Uruguayan peso"
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
   "loading": "Loading",
-  "today": "Today"
+  "today": "Today",
+  "tabs": {
+    "home": "Home",
+    "movements": "Activity",
+    "settings": "Settings"
+  }
 }

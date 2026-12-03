@@ -70,7 +70,7 @@ export function TextField({
     return (
       <View>
         <View
-          className={`min-h-[52px] flex-row items-center gap-3 border-line pr-2 ${separator ? 'border-b' : ''}`}
+          className={`min-h-[52px] flex-row items-center gap-3 border-line ${trailing ? 'pr-2' : 'pr-4'} ${separator ? 'border-b' : ''}`}
         >
           <Text aria-hidden color={isInvalid ? 'danger' : 'text'} className="w-[108px]">
             {label}

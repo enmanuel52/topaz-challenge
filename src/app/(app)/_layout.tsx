@@ -2,10 +2,11 @@ import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
-import { useColor } from '@/shared/theme';
+import { useColor, useColorScheme } from '@/shared/theme';
 
 export default function AppLayout() {
   const { t } = useTranslation('movements');
+  const colorScheme = useColorScheme();
   const backgroundColor = useColor('bg');
   const accent = useColor('accent');
   const text = useColor('text');
@@ -30,6 +31,7 @@ export default function AppLayout() {
           headerTintColor: accent,
           headerTitleStyle: { color: text },
           headerStyle: { backgroundColor },
+          headerUserInterfaceStyle: colorScheme,
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
         }}

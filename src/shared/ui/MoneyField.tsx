@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import { useLanguage } from '@/shared/i18n';
 import { formatMoney, money, parseMoneyInput, type Currency } from '@/shared/money';
 
@@ -29,7 +31,10 @@ export function MoneyField({ currency, cents, onChange, ...props }: MoneyFieldPr
       selection={{ start: value.length, end: value.length }}
       keyboardType="number-pad"
       autoComplete="off"
-      style={{ fontVariant: ['tabular-nums'] }}
+      style={{
+        fontVariant: ['tabular-nums'],
+        textAlign: Platform.OS === 'ios' ? 'right' : 'left',
+      }}
     />
   );
 }

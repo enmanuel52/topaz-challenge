@@ -12,5 +12,6 @@ export * from './SegmentedControl';
 export * from './Skeleton';
 export * from './StateMessage';
 export * from './Switch';
+export * from './TabScreen';
 export * from './Text';
 export * from './TextField';

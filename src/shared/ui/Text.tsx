@@ -4,6 +4,8 @@ import { Text as NativeText, type TextProps as NativeTextProps } from 'react-nat
 const VARIANTS = {
   largeTitle:
     'ios:text-[34px] ios:leading-[40px] ios:font-bold ios:tracking-tight android:text-[32px] android:leading-[40px]',
+  amount:
+    'text-[38px] ios:leading-[44px] ios:font-semibold ios:tracking-tight android:leading-[46px] android:font-medium',
   title: 'text-[22px] leading-[28px] ios:font-bold ios:tracking-tight',
   sectionTitle:
     'ios:text-[20px] ios:font-bold ios:tracking-tight android:text-[16px] android:font-medium',

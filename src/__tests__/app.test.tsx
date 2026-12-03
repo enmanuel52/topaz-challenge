@@ -1,7 +1,42 @@
-import { screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
-it('boots to the initial route', async () => {
+import { useSessionStore } from '@/features/auth';
+import { i18n } from '@/shared/i18n';
+
+beforeEach(async () => {
+  await i18n.changeLanguage('es');
+  useSessionStore.setState({ user: null, endReason: null });
+});
+
+const title = () => screen.findByRole('header', { name: 'Iniciar sesión' });
+
+async function signIn() {
+  await fireEvent.changeText(await screen.findByLabelText('Correo'), 'usuario@bancoxyz.com');
+  await fireEvent.changeText(screen.getByLabelText('Contraseña'), 'BancoXYZ2026');
+  await fireEvent.press(screen.getByRole('button', { name: 'Ingresar' }));
+  await screen.findByText('Enmanuel');
+}
+
+it('asks for a login first', async () => {
   await renderRouter('./src/app');
-  expect(await screen.findByText('BancoXYZ')).toBeOnTheScreen();
+  expect(await title()).toBeOnTheScreen();
+});
+
+it('does not open a protected route from a link', async () => {
+  await renderRouter('./src/app', { initialUrl: '/' });
+  expect(await title()).toBeOnTheScreen();
+  expect(screen.queryByText('Cerrar sesión')).not.toBeOnTheScreen();
+});
+
+it('goes in after the login, and out after signing out', async () => {
+  await renderRouter('./src/app');
+  await signIn();
+  expect(screen.queryByText('Iniciar sesión')).not.toBeOnTheScreen();
+  await act(() => router.navigate('/login'));
+  expect(screen.queryByText('Iniciar sesión')).not.toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Cerrar sesión' }));
+  expect(await title()).toBeOnTheScreen();
+  expect(screen.getByLabelText('Contraseña').props.value).toBe('');
 });

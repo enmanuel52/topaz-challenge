@@ -4,6 +4,7 @@ import { Platform, View } from 'react-native';
 import { useSessionStore } from '@/features/auth';
 import { Group, TabScreen, Text } from '@/shared/ui';
 
+import { LanguageSetting } from './LanguageSetting';
 import { ProfileCard } from './ProfileCard';
 import { SignOutButton } from './SignOutButton';
 import { ThemeSetting } from './ThemeSetting';
@@ -11,6 +12,13 @@ import { ThemeSetting } from './ThemeSetting';
 export function SettingsScreen() {
   const { t } = useTranslation('settings');
   const user = useSessionStore((state) => state.user);
+
+  const preferences = (
+    <>
+      <ThemeSetting />
+      <LanguageSetting />
+    </>
+  );
 
   return (
     <TabScreen testID="settings" contentClassName="px-4 ios:gap-5 android:gap-3">
@@ -24,13 +32,7 @@ export function SettingsScreen() {
         </Text>
       </View>
       {user ? <ProfileCard user={user} /> : null}
-      {Platform.OS === 'ios' ? (
-        <ThemeSetting />
-      ) : (
-        <Group title={t('preferences')}>
-          <ThemeSetting />
-        </Group>
-      )}
+      {Platform.OS === 'ios' ? preferences : <Group title={t('preferences')}>{preferences}</Group>}
       <SignOutButton />
     </TabScreen>
   );

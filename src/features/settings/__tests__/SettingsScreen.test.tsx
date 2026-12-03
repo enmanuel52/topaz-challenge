@@ -39,6 +39,15 @@ describe.each(['ios', 'android'] as const)('on %s', (os) => {
     expect(screen.getByText('usuario@bancoxyz.com')).toBeOnTheScreen();
   });
 
+  it('changes the language of the whole screen', async () => {
+    await setUp();
+    expect(screen.getByRole('radio', { name: 'Español' })).toBeChecked();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Português (Brasil)' }));
+    expect(usePreferences.getState().language).toBe('pt-BR');
+    expect(await screen.findByRole('button', { name: 'Sair' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: 'Português (Brasil)' })).toBeChecked();
+  });
+
   it('signs out', async () => {
     const { api } = await setUp();
     await fireEvent.press(screen.getByRole('button', { name: 'Cerrar sesión' }));

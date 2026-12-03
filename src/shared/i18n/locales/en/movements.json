@@ -11,7 +11,8 @@
     "currency": "Currency",
     "executed": "Completed",
     "scheduled": "Scheduled",
-    "missing": "We couldn't find this transfer"
+    "missing": "We couldn't find this transfer",
+    "again": "Transfer again"
   },
   "search": "Search by name",
   "noResults": {

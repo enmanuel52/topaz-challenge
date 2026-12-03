@@ -6,7 +6,10 @@ import { useSessionStore } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
+import { freezeDate } from '../../test/freezeDate';
+
 beforeEach(async () => {
+  freezeDate();
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
   useSessionStore.setState({ user: null, endReason: null });
@@ -54,5 +57,20 @@ it('shows what was chosen in settings on the other screens', async () => {
   await act(() => router.navigate('/'));
   expect(await screen.findByText('Available balance')).toBeOnTheScreen();
   expect(screen.getByText('R$69,759.23')).toBeOnTheScreen();
+  await act(() => useSessionStore.setState({ user: null }));
+});
+
+it('transfers from home and returns to a lower balance', async () => {
+  await renderRouter('./src/app');
+  await signIn();
+  await screen.findByText('US$\u00a012.480,50');
+  await fireEvent.press(screen.getByRole('button', { name: 'Transferir' }));
+  await fireEvent.changeText(await screen.findByLabelText('Monto'), '10050');
+  await fireEvent.press(screen.getByRole('button', { name: 'María González' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Transferir ahora' }));
+  expect(await screen.findByText('Transferencia realizada')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Volver al inicio' }));
+  expect(await screen.findByText('US$\u00a012.380,00')).toBeOnTheScreen();
+  expect(screen.queryByText('Transferencia realizada')).not.toBeOnTheScreen();
   await act(() => useSessionStore.setState({ user: null }));
 });

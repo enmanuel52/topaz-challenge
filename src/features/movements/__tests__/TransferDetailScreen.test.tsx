@@ -78,3 +78,10 @@ it('is opened from a row', async () => {
   await fireEvent.press(screen.getByRole('button', { name: /^Pedro Alves/ }));
   expect(router.navigate).toHaveBeenCalledWith('/transfer/7');
 });
+
+it('starts another transfer to the same person', async () => {
+  const { show } = await setUp('7');
+  await show();
+  await fireEvent.press(await screen.findByRole('button', { name: 'Transferir de nuevo' }));
+  expect(router.navigate).toHaveBeenCalledWith({ pathname: '/transfer', params: { from: 7 } });
+});

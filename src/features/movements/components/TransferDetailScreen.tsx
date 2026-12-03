@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
@@ -6,7 +6,16 @@ import { formatCpf } from '@/shared/cpf';
 import { formatLongDate, today as todayOf } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';
 import { formatMoney } from '@/shared/money';
-import { Avatar, ErrorState, Skeleton, StateMessage, Text } from '@/shared/ui';
+import {
+  Avatar,
+  Badge,
+  Button,
+  DetailList,
+  ErrorState,
+  Skeleton,
+  StateMessage,
+  Text,
+} from '@/shared/ui';
 
 import { useTransfers } from '../api/useTransfers';
 import { isScheduled, type Transfer } from '../model/transfer';
@@ -62,30 +71,20 @@ function TransferDetail({ transfer }: { transfer: Transfer }) {
         <Text variant="amount" tabular numberOfLines={1} adjustsFontSizeToFit>
           {formatMoney(amount, language, { sign: scheduled ? 'auto' : 'negative' })}
         </Text>
-        <View className={`rounded-lg px-2.5 py-1 ${scheduled ? 'bg-scheduled-soft' : 'bg-soft'}`}>
-          <Text variant="fieldLabel" color={scheduled ? 'scheduled' : 'onSoft'}>
-            {t(scheduled ? 'detail.scheduled' : 'detail.executed')}
-          </Text>
-        </View>
+        <Badge
+          label={t(scheduled ? 'detail.scheduled' : 'detail.executed')}
+          tone={scheduled ? 'scheduled' : 'done'}
+        />
       </View>
 
-      <View className="ios:rounded-[14px] ios:bg-surface ios:pl-4">
-        {rows.map(({ label, value }, index) => (
-          <View
-            key={label}
-            accessible
-            accessibilityLabel={`${label}: ${value}`}
-            className={`min-h-[56px] flex-row flex-wrap content-center items-center justify-between gap-x-4 border-line py-2 ios:pr-4 ${index < rows.length - 1 ? 'border-b' : ''}`}
-          >
-            <Text variant="caption" color="secondary">
-              {label}
-            </Text>
-            <Text variant="row" tabular>
-              {value}
-            </Text>
-          </View>
-        ))}
-      </View>
+      <DetailList rows={rows} />
+
+      <Button
+        variant="secondary"
+        icon="transfer"
+        label={t('detail.again')}
+        onPress={() => router.navigate({ pathname: '/transfer', params: { from: transfer.id } })}
+      />
     </View>
   );
 }

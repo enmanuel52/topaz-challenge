@@ -11,7 +11,8 @@
     "currency": "Moneda",
     "executed": "Realizada",
     "scheduled": "Programada",
-    "missing": "No encontramos esta transferencia"
+    "missing": "No encontramos esta transferencia",
+    "again": "Transferir de nuevo"
   },
   "search": "Buscar por nombre",
   "noResults": {

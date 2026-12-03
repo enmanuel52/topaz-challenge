@@ -18,5 +18,31 @@
     "title": "Sin resultados",
     "message": "Prueba con otro nombre o cambia los filtros.",
     "action": "Quitar filtros"
+  },
+  "filters": {
+    "title": "Filtros",
+    "reset": "Restablecer",
+    "apply": "Aplicar",
+    "date": "Fecha",
+    "dateMode": "Tipo de fecha",
+    "oneDay": "Un día",
+    "range": "Rango",
+    "day": "Día",
+    "from": "Desde",
+    "to": "Hasta",
+    "anyDate": "Elegir",
+    "amount": "Monto",
+    "currency": "Moneda del monto",
+    "min": "Mínimo",
+    "max": "Máximo",
+    "inverted": "El mínimo no puede superar al máximo.",
+    "show_zero": "Sin resultados",
+    "show_one": "Mostrar {{count}} resultado",
+    "show_other": "Mostrar {{count}} resultados",
+    "presets": {
+      "today": "Hoy",
+      "last7Days": "Últimos 7 días",
+      "thisMonth": "Este mes"
+    }
   }
 }

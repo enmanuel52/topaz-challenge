@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { Platform } from 'react-native';
 
 import { useColor } from '@/shared/theme';
 
@@ -13,6 +14,14 @@ export default function AppLayout() {
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor } }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="transfer/index" options={{ presentation: 'modal' }} />
+      <Stack.Screen
+        name="filters"
+        options={
+          Platform.OS === 'ios'
+            ? { presentation: 'modal' }
+            : { presentation: 'formSheet', sheetAllowedDetents: [0.85], sheetCornerRadius: 28 }
+        }
+      />
       <Stack.Screen
         name="transfer/[id]"
         options={{

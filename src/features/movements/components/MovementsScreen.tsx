@@ -1,9 +1,10 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { today as todayOf } from '@/shared/dates';
-import { ErrorState, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
+import { Chip, ErrorState, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
 
 import { useFilteredTransfers } from '../hooks/useFilteredTransfers';
 import { useFilterStore } from '../model/filterStore';
@@ -52,6 +53,13 @@ export function MovementsScreen() {
               </Text>
             </View>
             <SearchField label={t('search')} value={search} onChange={setSearch} />
+            <View className="flex-row">
+              <Chip
+                icon="filter"
+                label={t('filters.title')}
+                onPress={() => router.navigate('/filters')}
+              />
+            </View>
           </View>
         }
       />

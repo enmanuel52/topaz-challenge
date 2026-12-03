@@ -18,5 +18,31 @@
     "title": "No results",
     "message": "Try another name or change the filters.",
     "action": "Remove filters"
+  },
+  "filters": {
+    "title": "Filters",
+    "reset": "Reset",
+    "apply": "Apply",
+    "date": "Date",
+    "dateMode": "Date type",
+    "oneDay": "One day",
+    "range": "Range",
+    "day": "Day",
+    "from": "From",
+    "to": "To",
+    "anyDate": "Choose",
+    "amount": "Amount",
+    "currency": "Currency of the amount",
+    "min": "Minimum",
+    "max": "Maximum",
+    "inverted": "The minimum can't be above the maximum.",
+    "show_zero": "No results",
+    "show_one": "Show {{count}} result",
+    "show_other": "Show {{count}} results",
+    "presets": {
+      "today": "Today",
+      "last7Days": "Last 7 days",
+      "thisMonth": "This month"
+    }
   }
 }

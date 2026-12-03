@@ -7,14 +7,14 @@ import { ApiError } from '@/shared/api';
 import { createTestApi } from '../../../../test/createTestApi';
 import { LoginForm } from '../components/LoginForm';
 import { toLoginError } from '../model/loginError';
-import { useSessionStore } from '../model/sessionStore';
+import { SIGNED_OUT, useSessionStore } from '../model/sessionStore';
 
 const EMAIL = 'usuario@bancoxyz.com';
 const PASSWORD = 'BancoXYZ2026';
 
 beforeEach(async () => {
   await i18n.changeLanguage('es');
-  useSessionStore.setState({ user: null, endReason: null });
+  useSessionStore.setState(SIGNED_OUT);
 });
 afterEach(() => jest.restoreAllMocks());
 

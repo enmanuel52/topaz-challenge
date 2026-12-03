@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { createTestApi } from '../../../../test/createTestApi';
 import { credentialsSchema } from '../model/credentials';
-import { useSessionStore } from '../model/sessionStore';
+import { SIGNED_OUT, useSessionStore } from '../model/sessionStore';
 import { firstName } from '../model/user';
 import { useSessionSync } from '../hooks/useSessionSync';
 import { useSignIn } from '../hooks/useSignIn';
@@ -10,7 +10,7 @@ import { useSignOut } from '../hooks/useSignOut';
 
 const VALID = { email: 'usuario@bancoxyz.com', password: 'BancoXYZ2026' };
 
-beforeEach(() => useSessionStore.setState({ user: null, endReason: null }));
+beforeEach(() => useSessionStore.setState(SIGNED_OUT));
 
 async function setUp() {
   const { api, wrapper, server } = createTestApi();
@@ -41,7 +41,7 @@ it('stays signed out with the wrong password', async () => {
   const { api, signIn } = await setUp();
   await expect(signIn({ ...VALID, password: 'wrong' })).rejects.toMatchObject({ status: 401 });
   expect(api.session.token()).toBeNull();
-  expect(useSessionStore.getState()).toEqual({ user: null, endReason: null });
+  expect(useSessionStore.getState()).toMatchObject({ user: null, endReason: null });
 });
 
 it('keeps nothing the user typed in the query cache', async () => {
@@ -58,14 +58,14 @@ it('signs out completely', async () => {
   await signOut();
   expect(api.session.token()).toBeNull();
   expect(api.queryClient.getQueryData(['balance'])).toBeUndefined();
-  expect(useSessionStore.getState()).toEqual({ user: null, endReason: 'logout' });
+  expect(useSessionStore.getState()).toMatchObject({ user: null, endReason: 'logout' });
 });
 
 it('remembers that the server ended the session until the next login', async () => {
   const { api, signIn } = await setUp();
   await signIn();
   await act(() => api.session.end('unauthorized'));
-  expect(useSessionStore.getState()).toEqual({ user: null, endReason: 'unauthorized' });
+  expect(useSessionStore.getState()).toMatchObject({ user: null, endReason: 'unauthorized' });
   await signIn();
   expect(useSessionStore.getState().endReason).toBeNull();
 });

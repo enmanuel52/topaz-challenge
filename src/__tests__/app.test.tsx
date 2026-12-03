@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
-import { useSessionStore } from '@/features/auth';
+import { SIGNED_OUT, useSessionStore } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
@@ -12,7 +12,7 @@ beforeEach(async () => {
   freezeDate();
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
-  useSessionStore.setState({ user: null, endReason: null });
+  useSessionStore.setState(SIGNED_OUT);
 });
 
 const title = () => screen.findByRole('header', { name: 'Iniciar sesión' });

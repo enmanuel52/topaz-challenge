@@ -1,0 +1,33 @@
+{
+  "locked": "O BancoXYZ está bloqueado",
+  "method": {
+    "faceId": "Face ID",
+    "touchId": "Touch ID",
+    "fingerprint": "Impressão digital"
+  },
+  "hint": {
+    "faceId": "Use o Face ID para ver seu saldo e suas movimentações.",
+    "touchId": "Use o Touch ID para ver seu saldo e suas movimentações.",
+    "fingerprint": "Use sua impressão digital para continuar"
+  },
+  "unlock": {
+    "faceId": "Desbloquear com Face ID",
+    "touchId": "Desbloquear com Touch ID",
+    "fingerprint": "Desbloquear com impressão digital"
+  },
+  "signIn": {
+    "faceId": "Entrar com Face ID",
+    "touchId": "Entrar com Touch ID",
+    "fingerprint": "Entrar com impressão digital"
+  },
+  "unlockApp": "Desbloquear BancoXYZ",
+  "sensor": "Toque no sensor de impressão digital",
+  "usePassword": "Entrar com senha",
+  "usePasswordShort": "Usar senha",
+  "errors": {
+    "failed": "Não foi possível verificar sua identidade. Tente novamente.",
+    "locked_out": "Muitas tentativas. Entre com sua senha.",
+    "unavailable": "A biometria não está disponível neste dispositivo. Entre com sua senha.",
+    "no_session": "Entre com sua senha para voltar a usar a biometria."
+  }
+}

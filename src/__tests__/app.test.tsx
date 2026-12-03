@@ -2,7 +2,13 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 
-import { SIGNED_OUT, useSessionStore } from '@/features/auth';
+import {
+  disableBiometrics,
+  enableBiometrics,
+  restoreSession,
+  SIGNED_OUT,
+  useSessionStore,
+} from '@/features/auth';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
@@ -45,6 +51,18 @@ it('goes in after the login, and out after signing out', async () => {
   await fireEvent.press(await screen.findByRole('button', { name: 'Cerrar sesión' }));
   expect(await title()).toBeOnTheScreen();
   expect(screen.getByLabelText('Contraseña').props.value).toBe('');
+});
+
+it('opens locked when there is a stored session', async () => {
+  const user = { id: 1, name: 'Enmanuel O.', email: 'usuario@bancoxyz.com' };
+  await enableBiometrics({ token: 'secret', user });
+  restoreSession();
+  await renderRouter('./src/app', { initialUrl: '/settings' });
+  expect(await screen.findByRole('header', { name: 'BancoXYZ está bloqueado' })).toBeOnTheScreen();
+  expect(screen.queryByText('Cerrar sesión')).not.toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Ingresar con contraseña' }));
+  expect(await title()).toBeOnTheScreen();
+  disableBiometrics();
 });
 
 it('shows what was chosen in settings on the other screens', async () => {

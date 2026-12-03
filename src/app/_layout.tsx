@@ -5,12 +5,13 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { createApi } from '@/api';
-import { useSessionStore, useSessionSync } from '@/features/auth';
+import { restoreSession, useSessionStore, useSessionSync } from '@/features/auth';
 import { useFilterReset } from '@/features/movements';
 import { ApiProvider } from '@/shared/api';
 import { useApplyTheme, useColor, useColorScheme } from '@/shared/theme';
 
 const api = createApi();
+restoreSession();
 
 export default function RootLayout() {
   useApplyTheme();
@@ -29,6 +30,7 @@ function RootNavigator() {
   useSessionSync();
   useFilterReset();
   const isSignedIn = useSessionStore((state) => state.user !== null);
+  const canUnlock = useSessionStore((state) => state.hasStoredSession && !state.prefersPassword);
   const backgroundColor = useColor('bg');
 
   return (
@@ -38,7 +40,10 @@ function RootNavigator() {
       <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
-      <Stack.Protected guard={!isSignedIn}>
+      <Stack.Protected guard={!isSignedIn && canUnlock}>
+        <Stack.Screen name="(auth)/unlock" />
+      </Stack.Protected>
+      <Stack.Protected guard={!isSignedIn && !canUnlock}>
         <Stack.Screen name="(auth)/login" />
       </Stack.Protected>
     </Stack>

@@ -19,6 +19,7 @@ import { useSignIn } from '../hooks/useSignIn';
 import { credentialsSchema, type Credentials, type CredentialsError } from '../model/credentials';
 import { toLoginError, type LoginError } from '../model/loginError';
 import { useSessionStore } from '../model/sessionStore';
+import { BiometricSignIn } from './BiometricSignIn';
 
 export function LoginForm() {
   const { t } = useTranslation(['auth', 'common']);
@@ -142,13 +143,15 @@ export function LoginForm() {
         </Pressable>
       </View>
 
-      <Button
-        className="mt-auto"
-        label={isBlocked ? t('submitIn', { count: secondsLeft }) : t('submit')}
-        onPress={submitOnce}
-        loading={isSubmitting}
-        disabled={isBlocked}
-      />
+      <View className="mt-auto gap-3">
+        <Button
+          label={isBlocked ? t('submitIn', { count: secondsLeft }) : t('submit')}
+          onPress={submitOnce}
+          loading={isSubmitting}
+          disabled={isBlocked}
+        />
+        <BiometricSignIn disabled={isSubmitting} />
+      </View>
     </View>
   );
 }

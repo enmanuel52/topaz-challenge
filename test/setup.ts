@@ -9,3 +9,9 @@ jest.mock('uniwind', () => ({
   useUniwind: () => ({ theme: 'light' }),
   useCSSVariable: () => '#000000',
 }));
+
+// The same mock server, on in-memory SQLite instead of the device's.
+jest.mock('@/mock-server/device', () => {
+  const { createTestServer } = jest.requireActual('../src/mock-server/test/createTestServer');
+  return { createDeviceServer: () => createTestServer().server };
+});

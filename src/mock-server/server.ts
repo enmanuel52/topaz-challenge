@@ -1,0 +1,42 @@
+import type { ServerContext } from './context';
+import { seed } from './db/seed';
+import { login } from './handlers/login';
+import { errorResponse, HttpError, type MockRequest, type MockResponse } from './http';
+
+type Handler = (
+  context: ServerContext,
+  request: MockRequest,
+) => MockResponse | Promise<MockResponse>;
+
+const ROUTES: Record<string, Handler> = {
+  'POST /login': login,
+};
+
+export type MockServer = { handle: (request: MockRequest) => Promise<MockResponse> };
+
+/** A server in memory: it knows nothing about how requests reach it. */
+export function createMockServer(context: ServerContext): MockServer {
+  let ready: Promise<void> | undefined;
+
+  function start(): Promise<void> {
+    ready ??= seed(context.db, context.clock, context.crypto).catch((error: unknown) => {
+      ready = undefined; // The next request tries again.
+      throw error;
+    });
+    return ready;
+  }
+
+  return {
+    async handle(request) {
+      await start();
+      const handler = ROUTES[`${request.method} ${request.path}`];
+      if (!handler) return errorResponse(404, 'not_found');
+      try {
+        return await handler(context, request);
+      } catch (error) {
+        if (error instanceof HttpError) return error.response;
+        throw error;
+      }
+    },
+  };
+}

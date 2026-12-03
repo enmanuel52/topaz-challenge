@@ -1,0 +1,14 @@
+{
+  "title": "Ajustes",
+  "preferences": "Preferências",
+  "appearance": "Aparência",
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "automatic": "Automático",
+    "system": "Sistema"
+  },
+  "language": "Idioma",
+  "currency": "Moeda"
+}

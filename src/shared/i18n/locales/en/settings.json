@@ -1,0 +1,14 @@
+{
+  "title": "Settings",
+  "preferences": "Preferences",
+  "appearance": "Appearance",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "automatic": "Automatic",
+    "system": "System"
+  },
+  "language": "Language",
+  "currency": "Currency"
+}

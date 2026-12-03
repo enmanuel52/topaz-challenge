@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { AppState, Platform, type AppStateStatus } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
 import { i18n } from '@/shared/i18n';
 
 import { createTestApi } from '../../../../test/createTestApi';
+import { mockAppState } from '../../../../test/mockAppState';
 import { LoginForm } from '../components/LoginForm';
 import { UnlockScreen } from '../components/UnlockScreen';
 import { useBiometricStore } from '../model/biometricStore';
@@ -16,7 +17,7 @@ const USER = { id: 1, name: 'Enmanuel O.', email: 'usuario@bancoxyz.com' };
 const local = jest.mocked(LocalAuthentication);
 const ios = Platform.OS;
 const appState = AppState.currentState;
-let change: (state: AppStateStatus) => void;
+let change: ReturnType<typeof mockAppState>['change'];
 
 beforeEach(async () => {
   await i18n.changeLanguage('es');
@@ -24,16 +25,7 @@ beforeEach(async () => {
   useSessionStore.setState(SIGNED_OUT);
   await enableBiometrics({ token: 'secret', user: USER });
 
-  const listeners = new Set<(state: AppStateStatus) => void>();
-  AppState.currentState = 'active';
-  change = (state) => {
-    AppState.currentState = state;
-    listeners.forEach((listener) => listener(state));
-  };
-  jest.spyOn(AppState, 'addEventListener').mockImplementation((_, listener) => {
-    listeners.add(listener as (state: AppStateStatus) => void);
-    return { remove: () => listeners.delete(listener as (state: AppStateStatus) => void) };
-  });
+  ({ change } = mockAppState());
   local.getEnrolledLevelAsync.mockResolvedValue(3);
   local.authenticateAsync.mockResolvedValue({ success: false, error: 'user_cancel' });
 });

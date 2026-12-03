@@ -27,7 +27,7 @@ export function LoginForm() {
   const passwordRef = useRef<TextFieldHandle>(null);
   const [error, setError] = useState<LoginError | null>(null);
   const { secondsLeft, start: startCountdown } = useCountdown();
-  const hasExpired = useSessionStore((state) => state.endReason === 'unauthorized');
+  const endReason = useSessionStore((state) => state.endReason);
 
   const { control, handleSubmit, formState } = useForm<Credentials>({
     resolver: zodResolver(credentialsSchema),
@@ -74,6 +74,13 @@ export function LoginForm() {
     }
   }
 
+  function endMessage(): string | undefined {
+    if (endReason === 'unauthorized') return t('expired');
+    if (endReason === 'locked') return t('locked');
+    return undefined;
+  }
+
+  const endNotice = endMessage();
   const areWrong = error?.kind === 'credentials';
   const clearError = () => setError((current) => (current?.kind === 'blocked' ? current : null));
 
@@ -131,7 +138,7 @@ export function LoginForm() {
           />
         </Group>
         <FormMessage message={formMessage()} />
-        {hasExpired && !error ? <FormMessage message={t('expired')} tone="secondary" /> : null}
+        {endNotice && !error ? <FormMessage message={endNotice} tone="secondary" /> : null}
         <Pressable
           accessibilityRole="button"
           onPress={() => Alert.alert(t('forgot.title'), t('forgot.message'))}

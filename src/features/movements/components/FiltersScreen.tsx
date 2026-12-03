@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useKeyboardHeight } from '@/shared/hooks/useKeyboardHeight';
 import { usePreferences } from '@/shared/preferences';
 import { Button, Text } from '@/shared/ui';
 
@@ -13,6 +14,9 @@ import { useFilterStore } from '../model/filterStore';
 import { filterTransfers } from '../model/filters';
 import { FilterForm } from './FilterForm';
 
+/** The button under the form, which the keyboard covers too. */
+const FOOTER_HEIGHT = 100;
+
 /** A sheet. Nothing changes in the list until the filters are applied. */
 export function FiltersScreen() {
   const { t } = useTranslation('movements');
@@ -21,6 +25,11 @@ export function FiltersScreen() {
   const search = useFilterStore((state) => state.search);
   const [draft, setDraft] = useState(() => toDraft(useFilterStore.getState(), preferred));
   const { data } = useTransfers();
+
+  const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const keyboardHeight = useKeyboardHeight();
+  // iOS scrolls to the focused field by itself. An Android sheet does not shrink.
+  const keyboardSpace = Platform.OS === 'ios' ? 0 : Math.max(0, keyboardHeight - FOOTER_HEIGHT);
 
   const isInvalid = hasInvertedAmounts(draft);
   const count = filterTransfers(data ?? [], toFilters(draft), search).length;
@@ -46,19 +55,28 @@ export function FiltersScreen() {
           </View>
         </View>
       ) : (
-        <View className="flex-row items-center justify-between pl-6 pr-4 pt-6">
-          <Title label={t('filters.title')} />
-          {reset}
+        <View>
+          <View className="h-[4px] w-[32px] self-center rounded-full bg-outline mt-4" />
+          <View className="flex-row items-center justify-between pl-6 pr-4 pt-2">
+            <Title label={t('filters.title')} />
+            {reset}
+          </View>
         </View>
       )}
       <ScrollView
+        ref={scrollRef}
         className="flex-1"
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         automaticallyAdjustKeyboardInsets
+        // The amounts, the only fields to type in, come last.
+        onContentSizeChange={() => {
+          if (keyboardSpace > 0) scrollRef.current?.scrollToEnd();
+        }}
         contentContainerClassName="px-4 pb-6 pt-3"
       >
         <FilterForm draft={draft} onChange={setDraft} />
+        <View style={{ height: keyboardSpace }} />
       </ScrollView>
       <View className="px-4 pt-2" style={{ paddingBottom: Math.max(insets.bottom, 16) }}>
         <Button

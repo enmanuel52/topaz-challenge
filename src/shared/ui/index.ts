@@ -9,6 +9,7 @@ export * from './Icon';
 export * from './IconButton';
 export * from './PasswordField';
 export * from './RadioGroup';
+export * from './SearchField';
 export * from './SegmentedControl';
 export * from './Skeleton';
 export * from './StateMessage';

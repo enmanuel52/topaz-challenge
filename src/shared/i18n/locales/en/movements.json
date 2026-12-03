@@ -12,5 +12,11 @@
     "executed": "Completed",
     "scheduled": "Scheduled",
     "missing": "We couldn't find this transfer"
+  },
+  "search": "Search by name",
+  "noResults": {
+    "title": "No results",
+    "message": "Try another name or change the filters.",
+    "action": "Remove filters"
   }
 }

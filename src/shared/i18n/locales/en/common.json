@@ -5,7 +5,8 @@
     "close": "Close",
     "done": "Done",
     "accept": "OK",
-    "retry": "Try again"
+    "retry": "Try again",
+    "clear": "Clear"
   },
   "errors": {
     "title": "Something went wrong",

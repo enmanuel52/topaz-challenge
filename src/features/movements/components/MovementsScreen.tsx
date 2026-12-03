@@ -3,17 +3,32 @@ import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { today as todayOf } from '@/shared/dates';
-import { ErrorState, Skeleton, StateMessage, Text } from '@/shared/ui';
+import { ErrorState, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
 
-import { useTransfers } from '../api/useTransfers';
+import { useFilteredTransfers } from '../hooks/useFilteredTransfers';
+import { useFilterStore } from '../model/filterStore';
 import { TransferList } from './TransferList';
 
 export function MovementsScreen() {
   const { t } = useTranslation('movements');
   const insets = useSafeAreaInsets();
-  const { data, isError, refetch } = useTransfers();
+  const { query, transfers, isFiltered } = useFilteredTransfers();
+  const { data, isError, refetch } = query;
+  const search = useFilterStore((state) => state.search);
+  const setSearch = useFilterStore((state) => state.setSearch);
+  const reset = useFilterStore((state) => state.reset);
 
   function empty() {
+    if (data && isFiltered) {
+      return (
+        <StateMessage
+          icon="search"
+          title={t('noResults.title')}
+          message={t('noResults.message')}
+          action={{ label: t('noResults.action'), onPress: reset }}
+        />
+      );
+    }
     if (data) return <StateMessage icon="list" title={t('empty')} />;
     return isError ? <ErrorState onRetry={() => void refetch()} /> : <Loading />;
   }
@@ -22,26 +37,27 @@ export function MovementsScreen() {
     // iOS insets the list itself, so that it scrolls under its translucent bars.
     <View className="flex-1 bg-bg" style={{ paddingTop: Platform.OS === 'ios' ? 0 : insets.top }}>
       <TransferList
-        transfers={data ?? NONE}
+        transfers={transfers}
         today={todayOf()}
         onRefresh={refetch}
         empty={empty()}
         header={
-          <View className="justify-center ios:px-1 android:min-h-[64px]">
-            <Text
-              variant={Platform.OS === 'ios' ? 'largeTitle' : 'title'}
-              accessibilityRole="header"
-            >
-              {t('title')}
-            </Text>
+          <View className="gap-3">
+            <View className="justify-center ios:px-1 android:min-h-[64px]">
+              <Text
+                variant={Platform.OS === 'ios' ? 'largeTitle' : 'title'}
+                accessibilityRole="header"
+              >
+                {t('title')}
+              </Text>
+            </View>
+            <SearchField label={t('search')} value={search} onChange={setSearch} />
           </View>
         }
       />
     </View>
   );
 }
-
-const NONE: never[] = [];
 
 function Loading() {
   return (

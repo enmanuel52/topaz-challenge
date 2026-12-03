@@ -7,6 +7,7 @@ import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
 import { createTestApi } from '../../../../test/createTestApi';
 import { MovementsScreen } from '../components/MovementsScreen';
+import { useFilterStore } from '../model/filterStore';
 
 const ios = Platform.OS;
 
@@ -28,6 +29,7 @@ beforeEach(async () => {
       'performance',
     ],
   });
+  useFilterStore.getState().reset();
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
 });
@@ -106,4 +108,25 @@ it('refreshes when pulled down', async () => {
   await act(() => control().onRefresh());
   await waitFor(() => expect(control().refreshing).toBe(false));
   expect(request).toHaveBeenCalledTimes(1);
+});
+
+it('searches by name, without accents', async () => {
+  const { show } = await setUp();
+  await show();
+  await screen.findByText('María González');
+  await fireEvent.changeText(screen.getByLabelText('Buscar por nombre'), 'lucia');
+  await waitFor(() => expect(screen.queryByText('María González')).not.toBeOnTheScreen());
+  expect(screen.getAllByText('Lucía Fernández')[0]).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Borrar' }));
+  expect(await screen.findByText('María González')).toBeOnTheScreen();
+});
+
+it('offers to remove the filters when nothing matches', async () => {
+  const { show } = await setUp();
+  await show();
+  await screen.findByText('María González');
+  await fireEvent.changeText(screen.getByLabelText('Buscar por nombre'), 'zzz');
+  await fireEvent.press(await screen.findByRole('button', { name: 'Quitar filtros' }));
+  expect(await screen.findByText('María González')).toBeOnTheScreen();
+  expect(screen.getByLabelText('Buscar por nombre').props.value).toBe('');
 });

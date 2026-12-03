@@ -12,5 +12,11 @@
     "executed": "Realizada",
     "scheduled": "Agendada",
     "missing": "Não encontramos esta transferência"
+  },
+  "search": "Buscar por nome",
+  "noResults": {
+    "title": "Nenhum resultado",
+    "message": "Tente outro nome ou mude os filtros.",
+    "action": "Remover filtros"
   }
 }

@@ -1,6 +1,8 @@
 import type { ServerContext } from './context';
 import { seed } from './db/seed';
+import { balance } from './handlers/balance';
 import { login } from './handlers/login';
+import { transferList } from './handlers/transferList';
 import { errorResponse, HttpError, type MockRequest, type MockResponse } from './http';
 
 type Handler = (
@@ -10,6 +12,8 @@ type Handler = (
 
 const ROUTES: Record<string, Handler> = {
   'POST /login': login,
+  'GET /balance': balance,
+  'GET /transferlist': transferList,
 };
 
 export type MockServer = { handle: (request: MockRequest) => Promise<MockResponse> };

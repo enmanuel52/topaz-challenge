@@ -1,3 +1,5 @@
+const expoPreset = require('jest-expo/jest-preset');
+
 const shared = {
   moduleNameMapper: { '\\.css$': '<rootDir>/test/style-mock.js', '^@/(.*)$': '<rootDir>/src/$1' },
   clearMocks: true,
@@ -28,6 +30,10 @@ module.exports = {
       preset: 'jest-expo',
       testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/src/mock-server/'],
+      // FlashList ships ES modules, which Jest can only load once compiled.
+      transformIgnorePatterns: expoPreset.transformIgnorePatterns.map((pattern) =>
+        pattern.replace('(?!', '(?!@shopify/flash-list|'),
+      ),
       setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
     },
   ],

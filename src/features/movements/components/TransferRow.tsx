@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { maskCpf } from '@/shared/cpf';
 import { formatDate, type IsoDate } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';
 import { convert, formatMoney } from '@/shared/money';
@@ -9,17 +10,32 @@ import { Avatar, Icon, Text } from '@/shared/ui';
 
 import { isScheduled, type Transfer } from '../model/transfer';
 
-type TransferRowProps = { transfer: Transfer; today: IsoDate; separator?: boolean };
+type TransferRowProps = {
+  transfer: Transfer;
+  today: IsoDate;
+  separator?: boolean;
+  /** Under the name. The document suits a list that already shows the day. */
+  detail?: 'date' | 'document';
+};
 
 /** The amount is in the preferred currency. Read as one element by screen readers. */
-export function TransferRow({ transfer, today, separator = false }: TransferRowProps) {
+export function TransferRow({
+  transfer,
+  today,
+  separator = false,
+  detail: detailType = 'date',
+}: TransferRowProps) {
   const { t } = useTranslation(['movements', 'common']);
   const language = useLanguage();
   const currency = usePreferences((state) => state.currency);
 
   const scheduled = isScheduled(transfer, today);
   const date = transfer.date === today ? t('common:today') : formatDate(transfer.date, language);
-  const detail = scheduled ? t('scheduledOn', { date }) : date;
+  const isDated = detailType === 'date';
+  const datedDetail = scheduled ? t('scheduledOn', { date }) : date;
+  const detail = isDated
+    ? datedDetail
+    : t('document', { document: maskCpf(transfer.payee.document) });
   const amount = formatMoney(convert(transfer.amount, currency), language, {
     sign: scheduled ? 'auto' : 'negative',
   });
@@ -27,15 +43,15 @@ export function TransferRow({ transfer, today, separator = false }: TransferRowP
   return (
     <View
       accessible
-      accessibilityLabel={`${transfer.payee.name}, ${detail}, ${amount}`}
+      accessibilityLabel={`${transfer.payee.name}, ${datedDetail}, ${amount}`}
       className="flex-row items-center ios:gap-3 android:gap-4"
     >
-      {scheduled ? (
+      {scheduled && isDated ? (
         <View className="size-[40px] items-center justify-center rounded-full bg-scheduled-soft">
           <Icon name="clock" color="scheduled" size={20} />
         </View>
       ) : (
-        <Avatar name={transfer.payee.name} />
+        <Avatar name={transfer.payee.name} tone={scheduled ? 'scheduled' : 'neutral'} />
       )}
       <View
         className={`flex-1 flex-row items-center gap-3 border-line py-2 ios:min-h-[64px] android:min-h-[72px] ${separator ? 'ios:border-b' : ''}`}
@@ -44,7 +60,7 @@ export function TransferRow({ transfer, today, separator = false }: TransferRowP
           <Text variant="row" className={scheduled ? 'ios:font-medium' : ''}>
             {transfer.payee.name}
           </Text>
-          <Text variant="caption" color={scheduled ? 'scheduled' : 'secondary'}>
+          <Text variant="caption" color={scheduled && isDated ? 'scheduled' : 'secondary'} tabular>
             {detail}
           </Text>
         </View>

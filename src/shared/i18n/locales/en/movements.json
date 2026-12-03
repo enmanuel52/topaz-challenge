@@ -1,3 +1,7 @@
 {
-  "scheduledOn": "{{date}} · Scheduled"
+  "scheduledOn": "{{date}} · Scheduled",
+  "title": "Activity",
+  "scheduledDay": "Scheduled · {{date}}",
+  "document": "Doc. {{document}}",
+  "empty": "No activity yet"
 }

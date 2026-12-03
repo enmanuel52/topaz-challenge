@@ -1,0 +1,109 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Platform } from 'react-native';
+
+import { ApiError } from '@/shared/api';
+import { i18n } from '@/shared/i18n';
+import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
+
+import { createTestApi } from '../../../../test/createTestApi';
+import { MovementsScreen } from '../components/MovementsScreen';
+
+const ios = Platform.OS;
+
+/** The app and the test server read the same clock. */
+const NOW = new Date(2026, 11, 3, 15, 30);
+
+beforeEach(async () => {
+  jest.useFakeTimers({
+    now: NOW,
+    doNotFake: [
+      'setTimeout',
+      'setInterval',
+      'setImmediate',
+      'clearTimeout',
+      'clearInterval',
+      'clearImmediate',
+      'queueMicrotask',
+      'nextTick',
+      'performance',
+    ],
+  });
+  usePreferences.setState(DEFAULT_PREFERENCES);
+  await i18n.changeLanguage('es');
+});
+afterEach(() => {
+  Platform.OS = ios;
+  jest.restoreAllMocks();
+});
+
+async function setUp() {
+  const { api, server, wrapper } = createTestApi();
+  api.session.start(await server.token());
+  const real = api.http.request;
+  const request = jest.spyOn(api.http, 'request');
+  return { real, request, show: () => render(<MovementsScreen />, { wrapper }) };
+}
+
+const amount = (text: string) => text.replace(/ /g, ' ');
+
+it.each(['ios', 'android'] as const)('groups by day on %s, scheduled first', async (os) => {
+  Platform.OS = os;
+  const { show } = await setUp();
+  await show();
+  expect(await screen.findByText('Programada · 15 dic')).toBeOnTheScreen();
+  const headers = screen.getAllByRole('header').map((header) => header.props.children);
+  expect(headers.slice(0, 5)).toEqual([
+    'Movimientos',
+    'Programada · 15 dic',
+    'Programada · 23 dic',
+    'Hoy',
+    '2 dic 2026',
+  ]);
+  expect(screen.getAllByText('Doc. 052.•••.•••-08')[0]).toBeOnTheScreen();
+  expect(screen.getByLabelText(`María González, Hoy, ${amount('− US$ 350,00')}`)).toBeOnTheScreen();
+});
+
+it('adds the year to a day scheduled for another one', async () => {
+  const { request, show } = await setUp();
+  request.mockImplementation(async ({ schema }) =>
+    schema.parse([
+      {
+        id: 1,
+        value: 1,
+        date: '2027-01-05',
+        currency: 'USD',
+        payeer: { document: '05234187608', name: 'Joana Silva' },
+      },
+    ]),
+  );
+  await show();
+  expect(await screen.findByText('Programada · 5 ene 2027')).toBeOnTheScreen();
+});
+
+it('says so when there is nothing', async () => {
+  const { request, show } = await setUp();
+  request.mockImplementation(async ({ schema }) => schema.parse([]));
+  await show();
+  expect(await screen.findByText('Todavía no hay movimientos')).toBeOnTheScreen();
+});
+
+it('offers to try again after an error', async () => {
+  const { real, request, show } = await setUp();
+  request.mockRejectedValueOnce(new ApiError('http', { status: 400 }));
+  await show();
+  expect(await screen.findByText('Algo salió mal')).toBeOnTheScreen();
+  request.mockImplementation(real);
+  await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
+  expect(await screen.findByText('María González')).toBeOnTheScreen();
+});
+
+it('refreshes when pulled down', async () => {
+  const { request, show } = await setUp();
+  await show();
+  await screen.findByText('María González');
+  request.mockClear();
+  const control = () => screen.getByTestId('movements').props.refreshControl.props;
+  await act(() => control().onRefresh());
+  await waitFor(() => expect(control().refreshing).toBe(false));
+  expect(request).toHaveBeenCalledTimes(1);
+});

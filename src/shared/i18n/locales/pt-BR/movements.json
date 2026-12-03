@@ -1,3 +1,7 @@
 {
-  "scheduledOn": "{{date}} · Agendada"
+  "scheduledOn": "{{date}} · Agendada",
+  "title": "Movimentações",
+  "scheduledDay": "Agendada · {{date}}",
+  "document": "Doc. {{document}}",
+  "empty": "Ainda não há movimentações"
 }

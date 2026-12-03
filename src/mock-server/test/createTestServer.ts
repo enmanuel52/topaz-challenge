@@ -1,4 +1,5 @@
 import { DEMO_USER } from '../db/seed';
+import { noLatency } from '../latency';
 import { createMockServer } from '../server';
 import { createTestDatabase } from './createTestDatabase';
 import { testCrypto } from './testCrypto';
@@ -7,7 +8,7 @@ import { testCrypto } from './testCrypto';
 export function createTestServer() {
   let now = new Date(2026, 11, 3, 12);
   const db = createTestDatabase();
-  const server = createMockServer({ db, clock: () => now, crypto: testCrypto });
+  const server = createMockServer({ db, clock: () => now, crypto: testCrypto, latency: noLatency });
 
   const send = (
     method: string,

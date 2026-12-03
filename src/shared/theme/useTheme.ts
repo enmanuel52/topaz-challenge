@@ -29,6 +29,8 @@ const TOKENS = {
   dim: '--color-dim',
   danger: '--color-danger',
   scheduled: '--color-scheduled',
+  heroText: '--color-hero-text',
+  heroAccent: '--color-hero-accent',
   heroTextSecondary: '--color-hero-text-2',
   onHeroAccent: '--color-on-hero-accent',
 } as const;

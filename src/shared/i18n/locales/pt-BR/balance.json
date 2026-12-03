@@ -1,0 +1,9 @@
+{
+  "title": "Saldo disponível",
+  "account": "Conta corrente · •••• 4821",
+  "accountLabel": "Conta corrente com final 4821",
+  "show": "Mostrar saldo",
+  "hide": "Ocultar saldo",
+  "hidden": "Saldo oculto",
+  "error": "Não foi possível carregar o saldo."
+}

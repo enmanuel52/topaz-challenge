@@ -3,7 +3,7 @@ import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useColor, type ColorToken } from '@/shared/theme';
 
 /** System icons: SF Symbols on iOS and Material Symbols on Android. */
-const ICONS = {
+export const ICONS = {
   home: { ios: 'house', android: 'home' },
   list: { ios: 'list.bullet', android: 'list' },
   settings: { ios: 'slider.horizontal.3', android: 'tune' },

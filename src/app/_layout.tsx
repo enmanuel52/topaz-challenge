@@ -34,7 +34,7 @@ function RootNavigator() {
       screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor } }}
     >
       <Stack.Protected guard={isSignedIn}>
-        <Stack.Screen name="(app)/index" />
+        <Stack.Screen name="(app)" />
       </Stack.Protected>
       <Stack.Protected guard={!isSignedIn}>
         <Stack.Screen name="(auth)/login" />

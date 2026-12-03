@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useTransfers } from '@/features/movements';
 import { IconButton, Text } from '@/shared/ui';
 
 import { useTransferForm } from '../hooks/useTransferForm';
@@ -29,7 +30,11 @@ export function TransferScreen() {
 
 function FormScreen({ onSent }: { onSent: (transfer: SentTransfer) => void }) {
   const insets = useSafeAreaInsets();
-  const form = useTransferForm({ document: '', onSent });
+  // Only the id travels in the route. A document in a link would be filled in unseen.
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const { data } = useTransfers();
+  const document = data?.find(({ id }) => String(id) === from)?.payee.document ?? '';
+  const form = useTransferForm({ document, onSent });
   const isIos = Platform.OS === 'ios';
   useStay(form.isSubmitting);
 

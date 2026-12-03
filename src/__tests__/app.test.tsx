@@ -56,3 +56,18 @@ it('shows what was chosen in settings on the other screens', async () => {
   expect(screen.getByText('R$69,759.23')).toBeOnTheScreen();
   await act(() => useSessionStore.setState({ user: null }));
 });
+
+it('transfers from home and returns to a lower balance', async () => {
+  await renderRouter('./src/app');
+  await signIn();
+  await screen.findByText('US$\u00a012.480,50');
+  await fireEvent.press(screen.getByRole('button', { name: 'Transferir' }));
+  await fireEvent.changeText(await screen.findByLabelText('Monto'), '10050');
+  await fireEvent.press(screen.getByRole('button', { name: 'María González' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Transferir ahora' }));
+  expect(await screen.findByText('Transferencia realizada')).toBeOnTheScreen();
+  await fireEvent.press(screen.getByRole('button', { name: 'Volver al inicio' }));
+  expect(await screen.findByText('US$\u00a012.380,00')).toBeOnTheScreen();
+  expect(screen.queryByText('Transferencia realizada')).not.toBeOnTheScreen();
+  await act(() => useSessionStore.setState({ user: null }));
+});

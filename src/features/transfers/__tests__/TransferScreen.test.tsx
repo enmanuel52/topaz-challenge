@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Platform } from 'react-native';
 
 import { useTransfers } from '@/features/movements';
@@ -63,6 +63,7 @@ jest.mock('@/shared/ui/SegmentedControl', () => {
 const ios = Platform.OS;
 
 beforeEach(async () => {
+  jest.mocked(useLocalSearchParams).mockReturnValue({});
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
 });
@@ -71,9 +72,9 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-function Warm() {
-  useTransfers();
-  return null;
+/** The list is loaded before the form opens, as it is in the app. */
+function Warm({ children }: { children: React.ReactNode }) {
+  return useTransfers().data ? children : null;
 }
 
 async function setUp() {
@@ -81,10 +82,9 @@ async function setUp() {
   api.session.start(await server.token());
   const request = jest.spyOn(api.http, 'request');
   await render(
-    <>
-      <Warm />
+    <Warm>
       <TransferScreen />
-    </>,
+    </Warm>,
     { wrapper },
   );
   await screen.findByText('Disponible: US$ 12.480,50');
@@ -236,4 +236,18 @@ it('can be cancelled', async () => {
   await setUp();
   await press('Cancelar');
   expect(router.back).toHaveBeenCalledTimes(1);
+});
+
+it('fills in the recipient of an earlier transfer', async () => {
+  // The last one seeded is scheduled for Carlos Méndez.
+  jest.mocked(useLocalSearchParams).mockReturnValue({ from: '60' });
+  await setUp();
+  expect(screen.getByLabelText('Documento').props.value).toBe('903.415.667-21');
+  expect(screen.getByRole('button', { name: 'Carlos Méndez' })).toBeSelected();
+});
+
+it('starts empty from a transfer that is not there', async () => {
+  jest.mocked(useLocalSearchParams).mockReturnValue({ from: '999' });
+  await setUp();
+  expect(screen.getByLabelText('Documento').props.value).toBe('');
 });

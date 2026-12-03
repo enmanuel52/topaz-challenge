@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
@@ -6,7 +6,16 @@ import { formatCpf } from '@/shared/cpf';
 import { formatLongDate, today as todayOf } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';
 import { formatMoney } from '@/shared/money';
-import { Avatar, Badge, DetailList, ErrorState, Skeleton, StateMessage, Text } from '@/shared/ui';
+import {
+  Avatar,
+  Badge,
+  Button,
+  DetailList,
+  ErrorState,
+  Skeleton,
+  StateMessage,
+  Text,
+} from '@/shared/ui';
 
 import { useTransfers } from '../api/useTransfers';
 import { isScheduled, type Transfer } from '../model/transfer';
@@ -69,6 +78,13 @@ function TransferDetail({ transfer }: { transfer: Transfer }) {
       </View>
 
       <DetailList rows={rows} />
+
+      <Button
+        variant="secondary"
+        icon="transfer"
+        label={t('detail.again')}
+        onPress={() => router.navigate({ pathname: '/transfer', params: { from: transfer.id } })}
+      />
     </View>
   );
 }

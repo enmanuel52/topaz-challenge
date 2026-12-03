@@ -13,11 +13,8 @@ function build(year: number, monthIndex: number, day: number): IsoDate {
 }
 
 export function isIsoDate(value: string): value is IsoDate {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return false;
-  const [, year, month, day] = match.map(Number);
-  const date = new Date(Date.UTC(year ?? 0, (month ?? 0) - 1, day));
-  return date.getUTCMonth() === (month ?? 0) - 1 && date.getUTCDate() === day;
+  // An impossible day, such as 30 February, rolls over and no longer matches.
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && addDays(value as IsoDate, 0) === value;
 }
 
 export function parseIsoDate(value: string): IsoDate {
@@ -26,8 +23,11 @@ export function parseIsoDate(value: string): IsoDate {
 }
 
 function parts(date: IsoDate): { year: number; monthIndex: number; day: number } {
-  const [year = 0, month = 1, day = 1] = date.split('-').map(Number);
-  return { year, monthIndex: month - 1, day };
+  return {
+    year: Number(date.slice(0, 4)),
+    monthIndex: Number(date.slice(5, 7)) - 1,
+    day: Number(date.slice(8, 10)),
+  };
 }
 
 /** The calendar day on the device's clock. */

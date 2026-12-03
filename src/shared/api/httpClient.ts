@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 
 import { ApiError, errorFromResponse } from './ApiError';
+import type { Session } from './session';
 import type { HttpRequest, HttpResponse, Transport } from './transport';
 
 export const TIMEOUT_MS = 15_000;
@@ -12,24 +13,41 @@ type RequestOptions<T> = {
   schema: z.ZodType<T>;
   body?: unknown;
   signal?: AbortSignal;
+  /** False for login, where a 401 means wrong credentials. */
+  authenticated?: boolean;
 };
 
 export type HttpClient = { request: <T>(options: RequestOptions<T>) => Promise<T> };
 
-type HttpClientOptions = { transport: Transport; timeoutMs?: number };
+type HttpClientOptions = { transport: Transport; session: Session; timeoutMs?: number };
 
 export function createHttpClient({
   transport,
+  session,
   timeoutMs = TIMEOUT_MS,
 }: HttpClientOptions): HttpClient {
   return {
-    async request({ method, path, schema, body, signal }) {
+    async request({ method, path, schema, body, signal, authenticated = true }) {
+      const epoch = session.epoch();
+      const token = authenticated ? session.token() : null;
+      if (authenticated && token === null) throw new ApiError('cancelled');
+
+      const headers: Record<string, string> = { accept: 'application/json' };
+      if (token !== null) headers.authorization = `Bearer ${token}`;
+
+      const isOutdated = () => session.epoch() !== epoch;
       const response = await send(
         transport,
-        { method, path, body, headers: { accept: 'application/json' } },
+        { method, path, body, headers },
         timeoutMs,
         signal,
-      );
+      ).catch((error: unknown) => {
+        throw isOutdated() ? new ApiError('cancelled') : error;
+      });
+
+      // An answer for an earlier session must not reach, or end, the current one.
+      if (isOutdated()) throw new ApiError('cancelled');
+      if (authenticated && response.status === 401) session.end('unauthorized');
       if (response.status < 200 || response.status > 299) throw errorFromResponse(response);
 
       const parsed = schema.safeParse(response.body);

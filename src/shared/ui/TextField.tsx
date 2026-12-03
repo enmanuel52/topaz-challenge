@@ -6,7 +6,10 @@ import { useColor } from '@/shared/theme';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
+export type TextFieldHandle = React.ComponentRef<typeof TextInput>;
+
 type TextFieldProps = TextInputProps & {
+  ref?: React.Ref<TextFieldHandle>;
   label: string;
   error?: string;
   /** Marks the field invalid when the message is shown elsewhere, as in the login form. */

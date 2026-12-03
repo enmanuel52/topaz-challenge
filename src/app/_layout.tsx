@@ -5,8 +5,9 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { createApi } from '@/api';
+import { useSessionStore, useSessionSync } from '@/features/auth';
 import { ApiProvider } from '@/shared/api';
-import { useApplyTheme, useColorScheme } from '@/shared/theme';
+import { useApplyTheme, useColor, useColorScheme } from '@/shared/theme';
 
 const api = createApi();
 
@@ -17,7 +18,27 @@ export default function RootLayout() {
   return (
     <ApiProvider api={api}>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false }} />
+      <RootNavigator />
     </ApiProvider>
+  );
+}
+
+/** Routes the user may not see are not mounted, so no link can open them. */
+function RootNavigator() {
+  useSessionSync();
+  const isSignedIn = useSessionStore((state) => state.user !== null);
+  const backgroundColor = useColor('bg');
+
+  return (
+    <Stack
+      screenOptions={{ headerShown: false, animation: 'fade', contentStyle: { backgroundColor } }}
+    >
+      <Stack.Protected guard={isSignedIn}>
+        <Stack.Screen name="(app)/index" />
+      </Stack.Protected>
+      <Stack.Protected guard={!isSignedIn}>
+        <Stack.Screen name="(auth)/login" />
+      </Stack.Protected>
+    </Stack>
   );
 }

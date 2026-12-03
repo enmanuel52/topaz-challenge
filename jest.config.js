@@ -30,9 +30,9 @@ module.exports = {
       preset: 'jest-expo',
       testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],
       testPathIgnorePatterns: ['/node_modules/', '<rootDir>/src/mock-server/'],
-      // FlashList ships ES modules, which Jest can only load once compiled.
+      // FlashList and Immer ship ES modules, which Jest can only load once compiled.
       transformIgnorePatterns: expoPreset.transformIgnorePatterns.map((pattern) =>
-        pattern.replace('(?!', '(?!@shopify/flash-list|'),
+        pattern.replace('(?!', '(?!@shopify/flash-list|immer|'),
       ),
       setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
     },

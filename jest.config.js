@@ -8,7 +8,7 @@ module.exports = {
   // Logic lives in .ts and screens in .tsx. Files that no test imports count as uncovered.
   collectCoverageFrom: [
     'src/**/*.ts',
-    '!src/**/*.d.ts',
+    '!src/**/*.{d,test}.ts',
     '!src/**/index.ts',
     '!src/mock-server/test/**',
   ],

@@ -29,6 +29,7 @@ const COLORS = {
   hero: 'text-hero-text',
   heroSecondary: 'text-hero-text-2',
   heroAccent: 'text-hero-accent',
+  onHeroAccent: 'text-on-hero-accent',
 } as const;
 
 export type TextColor = keyof typeof COLORS;

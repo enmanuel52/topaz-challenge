@@ -16,7 +16,7 @@ async function signIn() {
   await fireEvent.changeText(await screen.findByLabelText('Correo'), 'usuario@bancoxyz.com');
   await fireEvent.changeText(screen.getByLabelText('Contraseña'), 'BancoXYZ2026');
   await fireEvent.press(screen.getByRole('button', { name: 'Ingresar' }));
-  await screen.findByRole('header', { name: 'Inicio' });
+  await screen.findByRole('header', { name: 'Enmanuel' });
 }
 
 it('asks for a login first', async () => {

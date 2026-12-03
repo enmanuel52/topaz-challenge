@@ -7,8 +7,7 @@
   },
   "profile": "Perfil e ajustes",
   "scheduled": {
-    "title": "Agendadas",
-    "detail": "{{date}} · Agendada"
+    "title": "Agendadas"
   },
   "recent": {
     "title": "Últimas movimentações",

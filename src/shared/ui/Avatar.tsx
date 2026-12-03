@@ -10,6 +10,7 @@ export function initials(name: string): string {
 
 const TONES = {
   neutral: { box: 'bg-surface-2', text: 'secondary' },
+  strong: { box: 'bg-surface-2', text: 'text' },
   scheduled: { box: 'bg-scheduled-soft', text: 'scheduled' },
   brand: { box: 'bg-hero', text: 'heroAccent' },
 } as const;

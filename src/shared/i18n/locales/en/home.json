@@ -7,8 +7,7 @@
   },
   "profile": "Profile and settings",
   "scheduled": {
-    "title": "Scheduled",
-    "detail": "{{date}} · Scheduled"
+    "title": "Scheduled"
   },
   "recent": {
     "title": "Recent activity",

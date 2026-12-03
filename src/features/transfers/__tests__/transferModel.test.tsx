@@ -9,6 +9,7 @@ import { addDays, parseIsoDate as day, today as todayOf } from '@/shared/dates';
 import { money } from '@/shared/money';
 
 import { createTestApi } from '../../../../test/createTestApi';
+import { freezeDate } from '../../../../test/freezeDate';
 import { useSendTransfer } from '../api/useSendTransfer';
 import { recentPayees } from '../model/recentPayees';
 import { toTransferError } from '../model/transferError';
@@ -123,6 +124,8 @@ it('lists recent payees once, latest first', () => {
 });
 
 describe('sending', () => {
+  beforeEach(() => freezeDate());
+
   async function setUp() {
     const { api, server, wrapper } = createTestApi();
     api.session.start(await server.token());

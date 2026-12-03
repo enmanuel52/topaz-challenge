@@ -8,29 +8,14 @@ import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
 import { createTestApi } from '../../../../test/createTestApi';
+import { freezeDate } from '../../../../test/freezeDate';
 import { HomeScreen } from '../components/HomeScreen';
 import { greetingAt } from '../model/greeting';
 
 const ios = Platform.OS;
 
-/** The app and the test server read the same clock. */
-const NOW = new Date(2026, 11, 3, 15, 30);
-
 beforeEach(async () => {
-  jest.useFakeTimers({
-    now: NOW,
-    doNotFake: [
-      'setTimeout',
-      'setInterval',
-      'setImmediate',
-      'clearTimeout',
-      'clearInterval',
-      'clearImmediate',
-      'queueMicrotask',
-      'nextTick',
-      'performance',
-    ],
-  });
+  freezeDate();
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
   useSessionStore.setState({

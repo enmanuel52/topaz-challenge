@@ -6,7 +6,10 @@ import { useSessionStore } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
+import { freezeDate } from '../../test/freezeDate';
+
 beforeEach(async () => {
+  freezeDate();
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');
   useSessionStore.setState({ user: null, endReason: null });

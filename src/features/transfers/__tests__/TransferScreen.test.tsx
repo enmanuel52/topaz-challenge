@@ -8,6 +8,7 @@ import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
 import { createTestApi } from '../../../../test/createTestApi';
+import { freezeDate } from '../../../../test/freezeDate';
 import { TransferScreen } from '../components/TransferScreen';
 
 jest.mock('expo-router', () => ({
@@ -63,6 +64,7 @@ jest.mock('@/shared/ui/SegmentedControl', () => {
 const ios = Platform.OS;
 
 beforeEach(async () => {
+  freezeDate();
   jest.mocked(useLocalSearchParams).mockReturnValue({});
   usePreferences.setState(DEFAULT_PREFERENCES);
   await i18n.changeLanguage('es');

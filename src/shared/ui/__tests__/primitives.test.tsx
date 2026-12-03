@@ -1,10 +1,11 @@
+import { Platform } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { i18n } from '@/shared/i18n';
 
-import { initials } from '../Avatar';
+import { Avatar, initials } from '../Avatar';
 import { Button } from '../Button';
-import { ErrorState } from '../StateMessage';
+import { ErrorState, StateMessage } from '../StateMessage';
 import { TextField } from '../TextField';
 
 describe('initials', () => {
@@ -60,6 +61,36 @@ describe('TextField', () => {
     await fireEvent(screen.getByLabelText('Correo'), 'blur', {});
     expect(onFocus).toHaveBeenCalledTimes(1);
     expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('TextField on Android', () => {
+  const ios = Platform.OS;
+  beforeEach(() => void (Platform.OS = 'android'));
+  afterEach(() => void (Platform.OS = ios));
+
+  it('is found by its label, announces its error and reports typing', async () => {
+    const onChangeText = jest.fn();
+    await render(<TextField label="Correo" error="Correo inválido" onChangeText={onChangeText} />);
+    await fireEvent.changeText(screen.getByLabelText('Correo'), 'a@b.co');
+    expect(onChangeText).toHaveBeenCalledWith('a@b.co');
+    expect(screen.getByRole('alert')).toHaveTextContent('Correo inválido');
+  });
+});
+
+describe('Avatar', () => {
+  it('is hidden from screen readers, which already read the name', async () => {
+    await render(<Avatar name="María Fernández" />);
+    expect(screen.queryByText('MF')).not.toBeOnTheScreen();
+    expect(screen.getByText('MF', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+});
+
+describe('StateMessage', () => {
+  it('has no button without an action', async () => {
+    await render(<StateMessage icon="search" title="Sin resultados" message="Prueba otro" />);
+    expect(screen.getByText('Prueba otro')).toBeOnTheScreen();
+    expect(screen.queryByRole('button')).not.toBeOnTheScreen();
   });
 });
 

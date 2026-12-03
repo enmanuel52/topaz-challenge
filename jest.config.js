@@ -1,0 +1,26 @@
+const shared = {
+  moduleNameMapper: { '\\.css$': '<rootDir>/test/style-mock.js', '^@/(.*)$': '<rootDir>/src/$1' },
+  clearMocks: true,
+};
+
+/** @type {import('jest').Config} */
+module.exports = {
+  projects: [
+    {
+      // Mock server: plain Node, with better-sqlite3 standing in for expo-sqlite.
+      ...shared,
+      displayName: 'server',
+      testEnvironment: 'node',
+      testMatch: ['<rootDir>/src/mock-server/**/*.test.ts'],
+      transform: { '\\.[jt]sx?$': 'babel-jest' },
+    },
+    {
+      ...shared,
+      displayName: 'app',
+      preset: 'jest-expo',
+      testMatch: ['<rootDir>/src/**/*.test.{ts,tsx}'],
+      testPathIgnorePatterns: ['/node_modules/', '<rootDir>/src/mock-server/'],
+      setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
+    },
+  ],
+};

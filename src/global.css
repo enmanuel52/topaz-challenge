@@ -1,2 +1,185 @@
 @import 'tailwindcss';
 @import 'uniwind';
+
+/*
+ * Design tokens: one set of names, with values per platform and theme.
+ * Uniwind scopes a variable by platform or by theme, not both, so platforms define
+ * raw --p-* values and themes select between them.
+ */
+@layer theme {
+  :root {
+    @variant ios {
+      --p-bg-light: #f2f4f3;
+      --p-surface-light: #ffffff;
+      --p-surface-2-light: #e9edeb;
+      --p-segment-light: #e6eae8;
+      --p-segment-on-light: #ffffff;
+      --p-text-light: #0b0f0e;
+      --p-text-2-light: #58615d;
+      --p-dim-light: #a3aba7;
+      --p-line-light: #d5dbd8;
+      --p-outline-light: #d5dbd8;
+      --p-accent-light: #047857;
+      --p-on-accent-light: #ffffff;
+      --p-soft-light: #ddf0e8;
+      --p-on-soft-light: #035e44;
+      --p-hero-light: #0b0f0e;
+      --p-hero-line-light: #0b0f0e;
+      --p-hero-text-light: #ffffff;
+      --p-hero-text-2-light: #a9b5b0;
+      --p-hero-accent-light: #34d399;
+      --p-on-hero-accent-light: #03140d;
+      --p-scheduled-light: #8a5200;
+      --p-scheduled-soft-light: #fbefd9;
+      --p-danger-light: #b42318;
+      --p-bg-dark: #070908;
+      --p-surface-dark: #121614;
+      --p-surface-2-dark: #1f2522;
+      --p-segment-dark: #232a27;
+      --p-segment-on-dark: #3a433f;
+      --p-text-dark: #eef2f0;
+      --p-text-2-dark: #98a39e;
+      --p-dim-dark: #59625e;
+      --p-line-dark: #262d2a;
+      --p-outline-dark: #262d2a;
+      --p-accent-dark: #34d399;
+      --p-on-accent-dark: #03140d;
+      --p-soft-dark: #0f2a1f;
+      --p-on-soft-dark: #7ee8be;
+      --p-hero-dark: #0e1f18;
+      --p-hero-line-dark: #1d3a2d;
+      --p-hero-text-dark: #ffffff;
+      --p-hero-text-2-dark: #a3b8af;
+      --p-hero-accent-dark: #34d399;
+      --p-on-hero-accent-dark: #03140d;
+      --p-scheduled-dark: #f2b457;
+      --p-scheduled-soft-dark: #2a2010;
+      --p-danger-dark: #f97066;
+    }
+    @variant android {
+      --p-bg-light: #f7f9f8;
+      --p-surface-light: #edf1ef;
+      --p-surface-2-light: #e3e8e6;
+      --p-segment-light: #e3e8e6;
+      --p-segment-on-light: #cdebdd;
+      --p-text-light: #0b0f0e;
+      --p-text-2-light: #4e5753;
+      --p-dim-light: #a3aba7;
+      --p-line-light: #c3cac6;
+      --p-outline-light: #737d78;
+      --p-accent-light: #047857;
+      --p-on-accent-light: #ffffff;
+      --p-soft-light: #cdebdd;
+      --p-on-soft-light: #023f2e;
+      --p-hero-light: #0b0f0e;
+      --p-hero-line-light: #0b0f0e;
+      --p-hero-text-light: #ffffff;
+      --p-hero-text-2-light: #a9b5b0;
+      --p-hero-accent-light: #34d399;
+      --p-on-hero-accent-light: #03140d;
+      --p-scheduled-light: #8a5200;
+      --p-scheduled-soft-light: #fbefd9;
+      --p-danger-light: #b42318;
+      --p-bg-dark: #0b0f0e;
+      --p-surface-dark: #161b19;
+      --p-surface-2-dark: #232a27;
+      --p-segment-dark: #232a27;
+      --p-segment-on-dark: #0b4f3a;
+      --p-text-dark: #e1e6e3;
+      --p-text-2-dark: #a9b3ae;
+      --p-dim-dark: #59625e;
+      --p-line-dark: #3a433f;
+      --p-outline-dark: #87918c;
+      --p-accent-dark: #34d399;
+      --p-on-accent-dark: #00382a;
+      --p-soft-dark: #0b4f3a;
+      --p-on-soft-dark: #a7f3d0;
+      --p-hero-dark: #0e1f18;
+      --p-hero-line-dark: #1d3a2d;
+      --p-hero-text-dark: #ffffff;
+      --p-hero-text-2-dark: #a3b8af;
+      --p-hero-accent-dark: #34d399;
+      --p-on-hero-accent-dark: #03140d;
+      --p-scheduled-dark: #f2b457;
+      --p-scheduled-soft-dark: #2a2010;
+      --p-danger-dark: #f97066;
+    }
+    @variant light {
+      --color-bg: var(--p-bg-light);
+      --color-surface: var(--p-surface-light);
+      --color-surface-2: var(--p-surface-2-light);
+      --color-segment: var(--p-segment-light);
+      --color-segment-on: var(--p-segment-on-light);
+      --color-text: var(--p-text-light);
+      --color-text-2: var(--p-text-2-light);
+      --color-dim: var(--p-dim-light);
+      --color-line: var(--p-line-light);
+      --color-outline: var(--p-outline-light);
+      --color-accent: var(--p-accent-light);
+      --color-on-accent: var(--p-on-accent-light);
+      --color-soft: var(--p-soft-light);
+      --color-on-soft: var(--p-on-soft-light);
+      --color-hero: var(--p-hero-light);
+      --color-hero-line: var(--p-hero-line-light);
+      --color-hero-text: var(--p-hero-text-light);
+      --color-hero-text-2: var(--p-hero-text-2-light);
+      --color-hero-accent: var(--p-hero-accent-light);
+      --color-on-hero-accent: var(--p-on-hero-accent-light);
+      --color-scheduled: var(--p-scheduled-light);
+      --color-scheduled-soft: var(--p-scheduled-soft-light);
+      --color-danger: var(--p-danger-light);
+    }
+    @variant dark {
+      --color-bg: var(--p-bg-dark);
+      --color-surface: var(--p-surface-dark);
+      --color-surface-2: var(--p-surface-2-dark);
+      --color-segment: var(--p-segment-dark);
+      --color-segment-on: var(--p-segment-on-dark);
+      --color-text: var(--p-text-dark);
+      --color-text-2: var(--p-text-2-dark);
+      --color-dim: var(--p-dim-dark);
+      --color-line: var(--p-line-dark);
+      --color-outline: var(--p-outline-dark);
+      --color-accent: var(--p-accent-dark);
+      --color-on-accent: var(--p-on-accent-dark);
+      --color-soft: var(--p-soft-dark);
+      --color-on-soft: var(--p-on-soft-dark);
+      --color-hero: var(--p-hero-dark);
+      --color-hero-line: var(--p-hero-line-dark);
+      --color-hero-text: var(--p-hero-text-dark);
+      --color-hero-text-2: var(--p-hero-text-2-dark);
+      --color-hero-accent: var(--p-hero-accent-dark);
+      --color-on-hero-accent: var(--p-on-hero-accent-dark);
+      --color-scheduled: var(--p-scheduled-dark);
+      --color-scheduled-soft: var(--p-scheduled-soft-dark);
+      --color-danger: var(--p-danger-dark);
+    }
+  }
+}
+
+/* Read from JS by native controls, so always emitted. */
+@theme static {
+  --color-bg: #f2f4f3;
+  --color-surface: #ffffff;
+  --color-surface-2: #e9edeb;
+  --color-segment: #e6eae8;
+  --color-segment-on: #ffffff;
+  --color-text: #0b0f0e;
+  --color-text-2: #58615d;
+  --color-dim: #a3aba7;
+  --color-line: #d5dbd8;
+  --color-outline: #d5dbd8;
+  --color-accent: #047857;
+  --color-on-accent: #ffffff;
+  --color-soft: #ddf0e8;
+  --color-on-soft: #035e44;
+  --color-hero: #0b0f0e;
+  --color-hero-line: #0b0f0e;
+  --color-hero-text: #ffffff;
+  --color-hero-text-2: #a9b5b0;
+  --color-hero-accent: #34d399;
+  --color-on-hero-accent: #03140d;
+  --color-scheduled: #8a5200;
+  --color-scheduled-soft: #fbefd9;
+  --color-danger: #b42318;
+}

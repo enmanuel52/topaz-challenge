@@ -5,6 +5,9 @@ const shared = {
 
 /** @type {import('jest').Config} */
 module.exports = {
+  // Logic lives in .ts and screens in .tsx. Files that no test imports count as uncovered.
+  collectCoverageFrom: ['src/**/*.ts', '!src/**/*.d.ts', '!src/**/index.ts'],
+  coverageThreshold: { global: { statements: 80, branches: 80, functions: 80, lines: 80 } },
   projects: [
     {
       // Mock server: plain Node, with better-sqlite3 standing in for expo-sqlite.

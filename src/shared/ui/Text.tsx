@@ -1,0 +1,57 @@
+import { Text as NativeText, type TextProps as NativeTextProps } from 'react-native';
+
+/** Type scale of the design: SF Pro on iOS and Roboto on Android, both system fonts. */
+const VARIANTS = {
+  largeTitle:
+    'ios:text-[34px] ios:leading-[40px] ios:font-bold ios:tracking-tight android:text-[32px] android:leading-[40px]',
+  title: 'text-[22px] leading-[28px] ios:font-bold ios:tracking-tight',
+  sectionTitle:
+    'ios:text-[20px] ios:font-bold ios:tracking-tight android:text-[16px] android:font-medium',
+  headline: 'ios:text-[17px] ios:font-semibold android:text-[16px] android:font-medium',
+  body: 'ios:text-[17px] ios:leading-[23px] android:text-[16px] android:leading-[24px]',
+  row: 'text-[16px]',
+  caption: 'ios:text-[13px] ios:leading-[18px] android:text-[14px] android:leading-[20px]',
+  groupLabel: 'ios:text-[13px] ios:uppercase android:text-[14px] android:font-medium',
+  fieldLabel: 'text-[12px] leading-[18px]',
+} as const;
+
+/** One color class per text: with two, the stylesheet's order would decide, not the className's. */
+const COLORS = {
+  text: 'text-text',
+  secondary: 'text-text-2',
+  accent: 'text-accent',
+  onAccent: 'text-on-accent',
+  onSoft: 'text-on-soft',
+  danger: 'text-danger',
+  scheduled: 'text-scheduled',
+  hero: 'text-hero-text',
+  heroSecondary: 'text-hero-text-2',
+  heroAccent: 'text-hero-accent',
+} as const;
+
+export type TextColor = keyof typeof COLORS;
+export type TextVariant = keyof typeof VARIANTS;
+
+type TextProps = NativeTextProps & {
+  variant?: TextVariant;
+  color?: TextColor;
+  /** Equal-width digits, for money and dates. */
+  tabular?: boolean;
+};
+
+export function Text({
+  variant = 'body',
+  color = 'text',
+  tabular = false,
+  className = '',
+  style,
+  ...props
+}: TextProps) {
+  return (
+    <NativeText
+      className={`${COLORS[color]} ${VARIANTS[variant]} ${className}`}
+      style={[tabular && { fontVariant: ['tabular-nums'] }, style]}
+      {...props}
+    />
+  );
+}

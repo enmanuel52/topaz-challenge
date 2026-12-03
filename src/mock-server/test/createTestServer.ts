@@ -26,6 +26,7 @@ export function createTestServer() {
     send('POST', '/login', { body: { email, password } });
 
   return {
+    server,
     db,
     send,
     login,

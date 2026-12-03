@@ -3,6 +3,7 @@ export * from './BrandMark';
 export * from './Button';
 export * from './Chip';
 export * from './DateField';
+export * from './DetailList';
 export * from './FormMessage';
 export * from './FormScreen';
 export * from './Group';

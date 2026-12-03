@@ -2,10 +2,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
 import { useSessionStore } from '@/features/auth';
-import { TabScreen, Text } from '@/shared/ui';
+import { Group, TabScreen, Text } from '@/shared/ui';
 
 import { ProfileCard } from './ProfileCard';
 import { SignOutButton } from './SignOutButton';
+import { ThemeSetting } from './ThemeSetting';
 
 export function SettingsScreen() {
   const { t } = useTranslation('settings');
@@ -23,6 +24,13 @@ export function SettingsScreen() {
         </Text>
       </View>
       {user ? <ProfileCard user={user} /> : null}
+      {Platform.OS === 'ios' ? (
+        <ThemeSetting />
+      ) : (
+        <Group title={t('preferences')}>
+          <ThemeSetting />
+        </Group>
+      )}
       <SignOutButton />
     </TabScreen>
   );

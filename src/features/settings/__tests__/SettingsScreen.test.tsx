@@ -45,3 +45,12 @@ describe.each(['ios', 'android'] as const)('on %s', (os) => {
     expect(api.session.token()).toBeNull();
   });
 });
+
+it('changes the theme on iOS', async () => {
+  await setUp();
+  expect(screen.getByRole('radio', { name: 'Automático' })).toBeChecked();
+  await fireEvent.press(screen.getByRole('radio', { name: 'Oscuro' }));
+  expect(usePreferences.getState().theme).toBe('dark');
+  expect(screen.getByRole('radio', { name: 'Oscuro' })).toBeChecked();
+  expect(screen.getByRole('radio', { name: 'Automático' })).not.toBeChecked();
+});

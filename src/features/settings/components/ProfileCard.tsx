@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { firstName, type User } from '@/features/auth';
+import { firstName, type User } from '@/entities/session';
 import { Avatar, Text } from '@/shared/ui';
 
 export function ProfileCard({ user }: { user: User }) {

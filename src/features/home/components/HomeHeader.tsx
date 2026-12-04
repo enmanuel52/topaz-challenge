@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, View } from 'react-native';
 
-import { firstName, type User } from '@/features/auth';
+import { firstName, type User } from '@/entities/session';
 import { Avatar, Text } from '@/shared/ui';
 
 import { greetingAt } from '../model/greeting';

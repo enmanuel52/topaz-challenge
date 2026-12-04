@@ -1,4 +1,4 @@
-import type { Transfer } from '@/features/movements';
+import type { Transfer } from '@/entities/transfer';
 
 export type Payee = Transfer['payee'];
 

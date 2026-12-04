@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
 
+import { disableBiometrics, discardStoredSession, useSessionStore } from '@/entities/session';
 import { useApi } from '@/shared/api';
-
-import { useSessionStore } from '../model/sessionStore';
-import { disableBiometrics, discardStoredSession } from '../model/storedSession';
 
 /** Signs the user out of the screens when the API session ends. Call once, at the root. */
 export function useSessionSync() {

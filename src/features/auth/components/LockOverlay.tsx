@@ -3,7 +3,8 @@ import { BackHandler, Modal, Platform, View } from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { useSessionStore } from '../model/sessionStore';
+import { useSessionStore } from '@/entities/session';
+
 import { LoginScreen } from './LoginScreen';
 import { UnlockView } from './UnlockView';
 

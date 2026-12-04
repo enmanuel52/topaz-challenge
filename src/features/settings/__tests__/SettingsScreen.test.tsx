@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Dimensions, Platform } from 'react-native';
 
-import { useSessionStore } from '@/features/auth';
+import { useSessionStore } from '@/entities/session';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 

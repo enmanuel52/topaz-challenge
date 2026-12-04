@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTransfers } from '@/features/movements';
+import { useTransfers } from '@/entities/transfer';
 import { IconButton, Text } from '@/shared/ui';
 
 import { useTransferForm } from '../hooks/useTransferForm';

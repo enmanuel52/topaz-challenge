@@ -1,13 +1,16 @@
 import { useCallback } from 'react';
 import { z } from 'zod';
 
+import {
+  disableBiometrics,
+  enableBiometrics,
+  useBiometricStore,
+  userSchema,
+  useSessionStore,
+} from '@/entities/session';
 import { useApi } from '@/shared/api';
 
 import type { Credentials } from '../model/credentials';
-import { useBiometricStore } from '../model/biometricStore';
-import { useSessionStore } from '../model/sessionStore';
-import { disableBiometrics, enableBiometrics } from '../model/storedSession';
-import { userSchema } from '../model/user';
 
 const responseSchema = z.object({ token: z.string().min(1), user: userSchema });
 

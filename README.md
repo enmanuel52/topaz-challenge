@@ -44,6 +44,12 @@ npm run format:check
 - **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
 - **Accessible:** screen reader labels, 200% text and reduced motion.
 
+## Structure
+
+<img src="docs/images/architecture.png" alt="Layered architecture: routes in src/app import features in src/features, which import entities in src/entities, which import shared code in src/shared. src/api.ts connects a Transport to the mock server and its SQLite database." width="100%">
+
+Feature-Sliced Design, in four layers: `app` (routes), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) and `shared`. Code imports only from the layers below its own, never from another slice of its layer, and only through a slice's `index.ts`. What two features need, such as the session, the balance query and card, or the transfer row, lives in an entity; what one feature needs stays in that feature. ESLint enforces these rules.
+
 ## User flows
 
 Recorded on the iOS simulator and the Android emulator. The Android fingerprint dialogs are still captures, because screen recording shows them black.
@@ -122,10 +128,6 @@ The iOS images are screenshots of the app on an iPhone 17 simulator, in Spanish 
 | Mock server  | SQLite (expo-sqlite) and Drizzle                                                |
 | Tests        | Jest, React Native Testing Library, better-sqlite3                              |
 | Quality      | ESLint, Prettier, Husky, lint-staged, GitHub Actions                            |
-
-## Structure
-
-<img src="docs/images/architecture.png" alt="Layered architecture: routes in src/app import features in src/features, which import shared code in src/shared. src/api.ts connects a Transport to the mock server and its SQLite database." width="100%">
 
 ## Decisions
 

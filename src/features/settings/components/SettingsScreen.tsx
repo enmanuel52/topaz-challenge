@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
-import { useSessionStore } from '@/features/auth';
+import { useSessionStore } from '@/entities/session';
 import { Group, TabScreen, Text } from '@/shared/ui';
 
 import { CurrencySetting } from './CurrencySetting';

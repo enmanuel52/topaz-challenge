@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useTransfers } from '@/entities/transfer';
 import { useKeyboardHeight } from '@/shared/hooks/useKeyboardHeight';
 import { usePreferences } from '@/shared/preferences';
 import { Button, Text } from '@/shared/ui';
 
-import { useTransfers } from '../api/useTransfers';
 import { emptyDraft, hasInvertedAmounts, toDraft, toFilters } from '../model/filterDraft';
 import { useFilterStore } from '../model/filterStore';
 import { filterTransfers } from '../model/filters';

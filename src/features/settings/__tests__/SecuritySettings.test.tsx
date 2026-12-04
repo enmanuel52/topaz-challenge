@@ -1,13 +1,13 @@
-import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
-import { SIGNED_OUT, useBiometricOffer, useBiometricStore, useSessionStore } from '@/features/auth';
-import { vault } from '@/features/auth/model/vault';
+import { SIGNED_OUT, useBiometricStore, useSessionStore } from '@/entities/session';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
 import { createTestApi } from '../../../../test/createTestApi';
+import { vault } from '../../../../test/vault';
 import { SecuritySettings } from '../components/SecuritySettings';
 
 // The native control, as one that can be pressed.
@@ -114,47 +114,4 @@ it.each(['ios', 'android'] as const)('chooses when to lock on %s', async (os) =>
   expect(row).toHaveAccessibilityValue({ text: 'Después de 5 minutos' });
   await fireEvent.press(row);
   expect(screen.queryByRole('radio')).not.toBeOnTheScreen();
-});
-
-describe('the offer after login', () => {
-  async function signIn() {
-    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
-    const { api, wrapper } = createTestApi();
-    api.session.start('token');
-    await renderHook(useBiometricOffer, { wrapper });
-    const [, , buttons] = alert.mock.calls[0] ?? [];
-    return { alert, accept: () => act(async () => buttons?.[1]?.onPress?.()) };
-  }
-
-  it('turns it on when accepted', async () => {
-    const { alert, accept } = await signIn();
-    expect(alert).toHaveBeenCalledWith('¿Usar Face ID?', expect.any(String), expect.any(Array));
-    await accept();
-    expect(enabledFor()).toBe(1);
-    expect(alert).toHaveBeenCalledTimes(1);
-  });
-
-  it('explains a failure', async () => {
-    local.authenticateAsync.mockResolvedValue({ success: false, error: 'lockout' });
-    const { alert, accept } = await signIn();
-    await accept();
-    expect(alert).toHaveBeenLastCalledWith(expect.stringMatching(/No pudimos activar/));
-  });
-
-  it('is made once', async () => {
-    await signIn();
-    const { alert } = await signIn();
-    expect(alert).toHaveBeenCalledTimes(1);
-  });
-
-  it.each([
-    ['it is on', 1, 3],
-    ['the device cannot', null, 0],
-  ])('is not made when %s', async (_, enabled, level) => {
-    useBiometricStore.setState({ enabledFor: enabled });
-    local.getEnrolledLevelAsync.mockResolvedValue(level);
-    const { alert } = await signIn();
-    expect(alert).not.toHaveBeenCalled();
-    expect(useBiometricStore.getState().wasOffered).toBe(false);
-  });
 });

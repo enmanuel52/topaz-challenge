@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { useBiometrics } from '@/features/auth';
+import { useBiometrics } from '@/entities/session';
 import { Group } from '@/shared/ui';
 
 import { AutoLockSetting } from './AutoLockSetting';

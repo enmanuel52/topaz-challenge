@@ -2,7 +2,7 @@ import { focusManager } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
-import { useSessionStore } from '../model/sessionStore';
+import { useSessionStore } from '@/entities/session';
 
 /** Refreshes stale data when the app is in front and unlocked again. Call once, at the root. */
 export function useFocusRefetch() {

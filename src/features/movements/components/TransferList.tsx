@@ -1,16 +1,16 @@
 import { FlashList } from '@shopify/flash-list';
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, RefreshControl, View } from 'react-native';
 
+import { TransferRow, type Transfer } from '@/entities/transfer';
 import { formatDate, formatDayMonth, type IsoDate } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';
 import { useColor } from '@/shared/theme';
 import { Text } from '@/shared/ui';
 
 import { toListItems } from '../model/listItems';
-import type { Transfer } from '../model/transfer';
-import { TransferRow } from './TransferRow';
 
 type TransferListProps = {
   transfers: readonly Transfer[];
@@ -49,6 +49,7 @@ export function TransferList({ transfers, today, header, empty, onRefresh }: Tra
             <TransferRow
               transfer={item.transfer}
               today={today}
+              onPress={open}
               separator={!item.isLast}
               detail="document"
             />
@@ -79,6 +80,10 @@ export function TransferList({ transfers, today, header, empty, onRefresh }: Tra
 }
 
 type DayHeaderProps = { date: IsoDate; scheduled: boolean; today: IsoDate };
+
+function open(transfer: Transfer) {
+  router.navigate(`/transfer/${transfer.id}`);
+}
 
 function DayHeader({ date, scheduled, today }: DayHeaderProps) {
   const { t } = useTranslation(['movements', 'common']);

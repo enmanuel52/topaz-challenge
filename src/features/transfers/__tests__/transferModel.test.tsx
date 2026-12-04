@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react-native';
 
 import { useBalance } from '@/features/balance';
-import { useTransfers, type Transfer } from '@/features/movements';
+import { useTransfers, type Transfer } from '@/entities/transfer';
 import { PAYEES } from '@/mock-server/db/seed';
 import { FAULT_VALUES } from '@/mock-server/faults';
 import { ApiError } from '@/shared/api';

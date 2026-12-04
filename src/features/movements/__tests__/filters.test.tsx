@@ -8,7 +8,7 @@ import { createTestApi } from '../../../../test/createTestApi';
 import { useFilterReset } from '../hooks/useFilterReset';
 import { useFilterStore } from '../model/filterStore';
 import { filterTransfers, NO_FILTERS, presetRange, type Filters } from '../model/filters';
-import type { Transfer } from '../model/transfer';
+import type { Transfer } from '@/entities/transfer';
 
 function transfer(
   id: number,

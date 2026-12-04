@@ -52,6 +52,16 @@ it.each(['ios', 'android'] as const)('groups by day on %s, scheduled first', asy
   expect(screen.getByLabelText(`María González, Hoy, ${amount('− US$ 350,00')}`)).toBeOnTheScreen();
 });
 
+it('opens a transfer from its row', async () => {
+  jest.spyOn(router, 'navigate').mockImplementation(() => undefined);
+  const { show } = await setUp();
+  await show();
+  await fireEvent.press(
+    await screen.findByLabelText(`María González, Hoy, ${amount('− US$ 350,00')}`),
+  );
+  expect(router.navigate).toHaveBeenCalledWith(expect.stringMatching(/^\/transfer\/\d+$/));
+});
+
 it('adds the year to a day scheduled for another one', async () => {
   const { request, show } = await setUp();
   request.mockImplementation(async ({ schema }) =>

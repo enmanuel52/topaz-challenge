@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
 import { useBalance } from '@/features/balance';
-import { useTransfers } from '@/features/movements';
+import { useTransfers } from '@/entities/transfer';
 import { cpfDigits, formatCpf } from '@/shared/cpf';
 import { formatLongDate, today as todayOf } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';

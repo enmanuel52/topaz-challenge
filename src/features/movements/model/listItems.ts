@@ -1,6 +1,6 @@
 import type { IsoDate } from '@/shared/dates';
 
-import { splitTransfers, type Transfer } from './transfer';
+import { splitTransfers, type Transfer } from '@/entities/transfer';
 
 export type ListItem =
   | { type: 'header'; key: string; date: IsoDate; scheduled: boolean }

@@ -116,6 +116,13 @@ it('greets and leads to the other screens on iOS', async () => {
   ]);
 });
 
+it('opens a transfer from its row', async () => {
+  const { show } = await setUp();
+  await show();
+  await fireEvent.press(await screen.findByRole('button', { name: /^Joana Silva, 15 dic 2026/ }));
+  expect(router.navigate).toHaveBeenCalledWith(expect.stringMatching(/^\/transfer\/\d+$/));
+});
+
 it('has a top bar and a floating button on Android', async () => {
   Platform.OS = 'android';
   const { show } = await setUp();

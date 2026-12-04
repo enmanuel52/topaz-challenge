@@ -10,6 +10,7 @@ export * from './Group';
 export * from './Icon';
 export * from './IconButton';
 export * from './MoneyField';
+export * from './motion';
 export * from './PasswordField';
 export * from './RadioGroup';
 export * from './SearchField';

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { AUTO_LOCK_MINUTES, usePreferences } from '@/shared/preferences';
-import { Icon, RadioGroup } from '@/shared/ui';
+import { FadeIn, Icon, RadioGroup } from '@/shared/ui';
 
 import { SettingRow } from './SettingRow';
 
@@ -36,9 +36,11 @@ export function AutoLockSetting() {
         </SettingRow>
       </Pressable>
       {isOpen ? (
-        <View className="android:-ml-3">
-          <RadioGroup label={label} options={options} value={minutes} onChange={setMinutes} />
-        </View>
+        <FadeIn>
+          <View className="android:-ml-3">
+            <RadioGroup label={label} options={options} value={minutes} onChange={setMinutes} />
+          </View>
+        </FadeIn>
       ) : null}
     </View>
   );

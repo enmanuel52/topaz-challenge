@@ -4,7 +4,7 @@ import { Platform, Pressable, View } from 'react-native';
 import { useLanguage } from '@/shared/i18n';
 import { convert, formatMoney } from '@/shared/money';
 import { usePreferences } from '@/shared/preferences';
-import { IconButton, Skeleton, Text } from '@/shared/ui';
+import { IconButton, Loading, Skeleton, Text } from '@/shared/ui';
 
 import { useBalance } from '../api/useBalance';
 
@@ -96,5 +96,9 @@ function Amount() {
     );
   }
 
-  return <Skeleton className="h-[46px] w-[220px] opacity-20" />;
+  return (
+    <Loading>
+      <Skeleton className="h-[46px] w-[220px] opacity-20" />
+    </Loading>
+  );
 }

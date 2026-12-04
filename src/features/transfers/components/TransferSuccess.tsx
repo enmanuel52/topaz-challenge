@@ -9,7 +9,7 @@ import { formatCpf, maskCpf } from '@/shared/cpf';
 import { formatDate } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';
 import { formatMoney } from '@/shared/money';
-import { Button, DetailList, Icon, Text } from '@/shared/ui';
+import { Button, DetailList, Icon, PopIn, Text } from '@/shared/ui';
 
 import type { SentTransfer } from '../model/transferForm';
 
@@ -38,9 +38,11 @@ export function TransferSuccess({ transfer }: { transfer: SentTransfer }) {
       }}
       contentContainerClassName="items-center px-5"
     >
-      <View className="size-[88px] items-center justify-center rounded-full bg-soft">
-        <Icon name="check" color="accent" size={44} />
-      </View>
+      <PopIn>
+        <View className="size-[88px] items-center justify-center rounded-full bg-soft">
+          <Icon name="check" color="accent" size={44} />
+        </View>
+      </PopIn>
       <Text variant="title" accessibilityRole="header" className="mt-6 text-center">
         {title}
       </Text>

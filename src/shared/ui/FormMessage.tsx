@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AccessibilityInfo, Platform } from 'react-native';
 
+import { FadeIn } from './motion';
 import { Text } from './Text';
 
 type FormMessageProps = { message: string | undefined; tone?: 'danger' | 'secondary' };
@@ -14,14 +15,16 @@ export function FormMessage({ message, tone = 'danger' }: FormMessageProps) {
 
   if (!message) return null;
   return (
-    <Text
-      variant="caption"
-      color={tone}
-      accessibilityRole="alert"
-      accessibilityLiveRegion="polite"
-      className="px-4"
-    >
-      {message}
-    </Text>
+    <FadeIn>
+      <Text
+        variant="caption"
+        color={tone}
+        accessibilityRole="alert"
+        accessibilityLiveRegion="polite"
+        className="px-4"
+      >
+        {message}
+      </Text>
+    </FadeIn>
   );
 }

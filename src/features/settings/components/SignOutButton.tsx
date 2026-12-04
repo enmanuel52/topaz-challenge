@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable } from 'react-native';
 
-import { useSignOut } from '@/features/auth';
+import { useSignOut } from '@/entities/session';
 import { Icon, Text } from '@/shared/ui';
 
 export function SignOutButton() {

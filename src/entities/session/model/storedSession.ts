@@ -14,6 +14,11 @@ export function restoreSession(): void {
   useSessionStore.setState({ hasStoredSession });
 }
 
+/** The session biometrics can open, or null. */
+export function readStoredSession(): StoredSession | null {
+  return vault.read();
+}
+
 /** Counts deletions, so that a save that was under way when one happened enables nothing. */
 let discards = 0;
 

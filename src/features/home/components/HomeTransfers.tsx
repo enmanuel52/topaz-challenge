@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { splitTransfers, TransferRow, useTransfers } from '@/features/movements';
+import { splitTransfers, TransferRow, useTransfers, type Transfer } from '@/entities/transfer';
 import { today as todayOf } from '@/shared/dates';
 import { ErrorState, Loading, Skeleton, StateMessage, Text } from '@/shared/ui';
 
@@ -30,7 +30,7 @@ export function HomeTransfers() {
             {t('scheduled.title')}
           </Text>
           <View className="bg-surface px-4 ios:rounded-[14px] android:rounded-2xl">
-            <TransferRow transfer={next} today={today} />
+            <TransferRow transfer={next} today={today} onPress={open} />
           </View>
         </View>
       ) : null}
@@ -59,6 +59,7 @@ export function HomeTransfers() {
                 key={transfer.id}
                 transfer={transfer}
                 today={today}
+                onPress={open}
                 separator={index < recent.length - 1}
               />
             ))}
@@ -78,4 +79,8 @@ function LoadingTransfers() {
       <Skeleton className="h-48 w-full rounded-[14px]" />
     </Loading>
   );
+}
+
+function open(transfer: Transfer) {
+  router.navigate(`/transfer/${transfer.id}`);
 }

@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
+import { isScheduled, useTransfers, type Transfer } from '@/entities/transfer';
 import { formatCpf } from '@/shared/cpf';
 import { formatLongDate, today as todayOf } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';
@@ -17,9 +18,6 @@ import {
   StateMessage,
   Text,
 } from '@/shared/ui';
-
-import { useTransfers } from '../api/useTransfers';
-import { isScheduled, type Transfer } from '../model/transfer';
 
 /** The API has no endpoint for one transfer: it comes from the list. */
 export function TransferDetailScreen() {

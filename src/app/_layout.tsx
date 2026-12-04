@@ -5,14 +5,8 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { createApi } from '@/api';
-import {
-  LockOverlay,
-  restoreSession,
-  useAutoLock,
-  useFocusRefetch,
-  useSessionStore,
-  useSessionSync,
-} from '@/features/auth';
+import { restoreSession, useSessionStore } from '@/entities/session';
+import { LockOverlay, useAutoLock, useFocusRefetch, useSessionSync } from '@/features/auth';
 import { useFilterReset } from '@/features/movements';
 import { ApiProvider } from '@/shared/api';
 import { useApplyTheme, useColor, useColorScheme } from '@/shared/theme';

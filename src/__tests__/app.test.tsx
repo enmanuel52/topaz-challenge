@@ -8,7 +8,7 @@ import {
   restoreSession,
   SIGNED_OUT,
   useSessionStore,
-} from '@/features/auth';
+} from '@/entities/session';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 

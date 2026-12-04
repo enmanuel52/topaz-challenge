@@ -3,12 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { type BiometricMethod, iconOf, useBiometrics } from '@/entities/session';
 import { BrandMark, Button, FormMessage, Icon, Text } from '@/shared/ui';
 
 import { useAutoPrompt } from '../hooks/useAutoPrompt';
-import { useBiometrics } from '../hooks/useBiometrics';
 import { useUnlock, type UnlockResult } from '../hooks/useUnlock';
-import { iconOf, type BiometricMethod } from '../model/biometrics';
 
 type UnlockViewProps = { onUsePassword: () => void };
 

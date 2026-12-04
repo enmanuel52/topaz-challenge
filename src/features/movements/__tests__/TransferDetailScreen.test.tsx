@@ -2,14 +2,12 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { ApiError } from '@/shared/api';
-import { addDays, parseIsoDate, today } from '@/shared/dates';
+import { addDays, today } from '@/shared/dates';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
 
 import { createTestApi } from '../../../../test/createTestApi';
 import { TransferDetailScreen } from '../components/TransferDetailScreen';
-import { TransferRow } from '../components/TransferRow';
-import { transferSchema } from '../model/transfer';
 
 jest.mock('expo-router', () => ({
   router: { navigate: jest.fn() },
@@ -69,14 +67,6 @@ it('offers to try again after an error', async () => {
   await show();
   await fireEvent.press(await screen.findByRole('button', { name: 'Reintentar' }));
   expect(await screen.findByText('Pedro Alves')).toBeOnTheScreen();
-});
-
-it('is opened from a row', async () => {
-  await render(
-    <TransferRow transfer={transferSchema.parse(SENT)} today={parseIsoDate('2026-12-03')} />,
-  );
-  await fireEvent.press(screen.getByRole('button', { name: /^Pedro Alves/ }));
-  expect(router.navigate).toHaveBeenCalledWith('/transfer/7');
 });
 
 it('starts another transfer to the same person', async () => {

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { router, useLocalSearchParams } from 'expo-router';
 import { Platform } from 'react-native';
 
-import { useTransfers } from '@/features/movements';
+import { useTransfers } from '@/entities/transfer';
 import { ApiError } from '@/shared/api';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';

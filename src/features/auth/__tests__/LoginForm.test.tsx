@@ -1,13 +1,13 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, Alert, Platform } from 'react-native';
 
+import { SIGNED_OUT, useSessionStore } from '@/entities/session';
 import { i18n } from '@/shared/i18n';
 import { ApiError } from '@/shared/api';
 
 import { createTestApi } from '../../../../test/createTestApi';
 import { LoginForm } from '../components/LoginForm';
 import { toLoginError } from '../model/loginError';
-import { SIGNED_OUT, useSessionStore } from '../model/sessionStore';
 
 const EMAIL = 'usuario@bancoxyz.com';
 const PASSWORD = 'BancoXYZ2026';

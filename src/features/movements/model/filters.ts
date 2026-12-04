@@ -1,7 +1,7 @@
 import { addDays, endOfMonth, startOfMonth, type IsoDate } from '@/shared/dates';
 import { convert, type Currency } from '@/shared/money';
 
-import type { Transfer } from './transfer';
+import type { Transfer } from '@/entities/transfer';
 
 /** Both ends are included. A missing one leaves that side open. */
 export type DateRange = { from: IsoDate | null; to: IsoDate | null };

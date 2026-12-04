@@ -4,19 +4,6 @@
 
 A mobile banking app built with React Native and Expo: sign in, see the balance, send or schedule transfers, and search the list of transfers.
 
-## Features
-
-- **Sign in** with email and password, and **unlock with Face ID or fingerprint** on iOS and Android.
-- **Automatic lock** (immediately, after 1 minute or after 5) that keeps what you were doing.
-- **Balance** that can be hidden, shown in USD, BRL or UYU.
-- **Transfers** for now or for a later date, in any of the three currencies.
-- **Movements** with search by name and filters by amount and by **one date or a range of dates**.
-- **Languages:** Spanish (default), Portuguese (Brazil) and English.
-- **Light and dark theme**, or the device's.
-- **Brand-new design** made for this project: the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
-- **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
-- **Accessible:** screen reader labels, 200% text and reduced motion.
-
 ## Running the project
 
 Requirements: Node 24 (see `.nvmrc`), and Xcode 27 for iOS or JDK 17 with Android SDK 37 for Android.
@@ -44,6 +31,86 @@ npm run format:check
 
 580 tests with Jest and React Native Testing Library. Integration tests render the real screens against the real mock server on an in-memory SQLite, so they cover the whole path from a tap to the database. CI runs every check on each pull request.
 
+## Features
+
+- **Sign in** with email and password, and **unlock with Face ID or fingerprint** on iOS and Android.
+- **Automatic lock** (immediately, after 1 minute or after 5) that keeps what you were doing.
+- **Balance** that can be hidden, shown in USD, BRL or UYU.
+- **Transfers** for now or for a later date, in any of the three currencies.
+- **Movements** with search by name and filters by amount and by **one date or a range of dates**.
+- **Languages:** Spanish (default), Portuguese (Brazil) and English.
+- **Light and dark theme**, or the device's.
+- **Brand-new design** made for this project: the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
+- **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
+- **Accessible:** screen reader labels, 200% text and reduced motion.
+
+## Structure
+
+<img src="docs/images/architecture.png" alt="Layered architecture: routes in src/app import features in src/features, which import entities in src/entities, which import shared code in src/shared. src/api.ts connects a Transport to the mock server and its SQLite database." width="100%">
+
+Feature-Sliced Design, in four layers: `app` (routes), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) and `shared`. Code imports only from the layers below its own, never from another slice of its layer, and only through a slice's `index.ts`. What two features need, such as the session, the balance query and card, or the transfer row, lives in an entity; what one feature needs stays in that feature. ESLint enforces these rules.
+
+## User flows
+
+Recorded on the iOS simulator and the Android emulator. The Android fingerprint dialogs are still captures, because screen recording shows them black.
+
+### Sign in and unlock
+
+| iOS                                                                          | Android                                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| <img src="docs/gifs/ios-auth.gif" alt="Sign in and unlock, iOS" width="240"> | <img src="docs/gifs/android-auth.gif" alt="Sign in and unlock, Android" width="240"> |
+
+### Transfers and filters (iOS)
+
+| Transfer now                                                          | Schedule a transfer                                                          | Filter the movements                                                        |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| <img src="docs/gifs/ios-transfer.gif" alt="Transfer now" width="240"> | <img src="docs/gifs/ios-schedule.gif" alt="Schedule a transfer" width="240"> | <img src="docs/gifs/ios-filter.gif" alt="Filter the movements" width="240"> |
+
+## What it looks like
+
+The iOS images are screenshots of the app on an iPhone 17 simulator, in Spanish and US dollars. The Android images and the confirmation screen are mockups from the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), not screenshots of the app: they show reais and lack the currency selectors that the app adds.
+
+### Sign in and unlock
+
+| Screen  | iOS                                                                  | Android                                                                      |
+| ------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Sign in | <img src="docs/images/ios-login.png" alt="Sign in, iOS" width="240"> | <img src="docs/images/android-login.png" alt="Sign in, Android" width="240"> |
+| Unlock  | <img src="docs/images/ios-unlock.png" alt="Unlock, iOS" width="240"> | <img src="docs/images/android-unlock.png" alt="Unlock, Android" width="240"> |
+
+### Home and balance
+
+| Screen | iOS                                                              | Android                                                                  |
+| ------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Home   | <img src="docs/images/ios-home.png" alt="Home, iOS" width="240"> | <img src="docs/images/android-home.png" alt="Home, Android" width="240"> |
+
+### Transfers
+
+| Screen                        | iOS                                                                           | Android                                                                               |
+| ----------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| New transfer                  | <img src="docs/images/ios-transfer.png" alt="New transfer, iOS" width="240">  | <img src="docs/images/android-transfer.png" alt="New transfer, Android" width="240">  |
+| Date picker                   | <img src="docs/images/ios-datepicker.png" alt="Date picker, iOS" width="240"> | <img src="docs/images/android-datepicker.png" alt="Date picker, Android" width="240"> |
+| Confirmation (both platforms) | <img src="docs/images/shared-success.png" alt="Confirmation" width="240">     |                                                                                       |
+
+### Movements and filters
+
+| Screen    | iOS                                                                        | Android                                                                            |
+| --------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Movements | <img src="docs/images/ios-movements.png" alt="Movements, iOS" width="240"> | <img src="docs/images/android-movements.png" alt="Movements, Android" width="240"> |
+| Filters   | <img src="docs/images/ios-filters.png" alt="Filters, iOS" width="240">     | <img src="docs/images/android-filters.png" alt="Filters, Android" width="240">     |
+
+### Settings
+
+| Screen   | iOS                                                                      | Android                                                                          |
+| -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Settings | <img src="docs/images/ios-settings.png" alt="Settings, iOS" width="240"> | <img src="docs/images/android-settings.png" alt="Settings, Android" width="240"> |
+
+### Dark theme
+
+| Screen          | iOS                                                                                   | Android                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Home, dark      | <img src="docs/images/ios-home-dark.png" alt="Home, dark, iOS" width="240">           | <img src="docs/images/android-home-dark.png" alt="Home, dark, Android" width="240">           |
+| Movements, dark | <img src="docs/images/ios-movements-dark.png" alt="Movements, dark, iOS" width="240"> | <img src="docs/images/android-movements-dark.png" alt="Movements, dark, Android" width="240"> |
+
 ## Stack
 
 | Area         | Choice                                                                          |
@@ -61,17 +128,6 @@ npm run format:check
 | Mock server  | SQLite (expo-sqlite) and Drizzle                                                |
 | Tests        | Jest, React Native Testing Library, better-sqlite3                              |
 | Quality      | ESLint, Prettier, Husky, lint-staged, GitHub Actions                            |
-
-## Structure
-
-```
-src/
-  app/          routes (Expo Router), thin
-  features/     auth, balance, home, movements, settings, transfers
-                each with api, hooks, model (schemas and pure logic), components and tests
-  shared/       api client, money, dates, CPF, i18n, theme, storage, UI
-  mock-server/  the challenge's API, with its own database
-```
 
 ## Decisions
 

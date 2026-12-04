@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -15,15 +14,18 @@ import { isScheduled, type Transfer } from '../model/transfer';
 type TransferRowProps = {
   transfer: Transfer;
   today: IsoDate;
+  /** What a tap does: the row does not know the routes. */
+  onPress: (transfer: Transfer) => void;
   separator?: boolean;
   /** Under the name. The document suits a list that already shows the day. */
   detail?: 'date' | 'document';
 };
 
-/** Opens the transfer. The amount is in the preferred currency. Read as one element. */
+/** A transfer in a list. The amount is in the preferred currency. Read as one element. */
 export function TransferRow({
   transfer,
   today,
+  onPress,
   separator = false,
   detail: detailType = 'date',
 }: TransferRowProps) {
@@ -47,7 +49,7 @@ export function TransferRow({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${transfer.payee.name}, ${datedDetail}, ${amount}`}
-      onPress={() => router.navigate(`/transfer/${transfer.id}`)}
+      onPress={() => onPress(transfer)}
       className="flex-row items-center ios:gap-3 android:gap-4 active:opacity-60"
     >
       {scheduled && isDated ? (

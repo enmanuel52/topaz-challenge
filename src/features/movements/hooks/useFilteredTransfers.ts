@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
+import { useTransfers } from '@/entities/transfer';
 import { useDebouncedValue } from '@/shared/hooks/useDebouncedValue';
 
-import { useTransfers } from '../api/useTransfers';
 import { useFilterStore } from '../model/filterStore';
 import { filterTransfers } from '../model/filters';
 

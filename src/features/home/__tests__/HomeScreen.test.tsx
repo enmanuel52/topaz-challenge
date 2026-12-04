@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { router } from 'expo-router';
 import { Platform } from 'react-native';
 
-import { useSessionStore } from '@/features/auth';
+import { useSessionStore } from '@/entities/session';
 import { ApiError } from '@/shared/api';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';
@@ -114,6 +114,13 @@ it('greets and leads to the other screens on iOS', async () => {
     ['/movements'],
     ['/movements'],
   ]);
+});
+
+it('opens a transfer from its row', async () => {
+  const { show } = await setUp();
+  await show();
+  await fireEvent.press(await screen.findByRole('button', { name: /^Joana Silva, 15 dic 2026/ }));
+  expect(router.navigate).toHaveBeenCalledWith(expect.stringMatching(/^\/transfer\/\d+$/));
 });
 
 it('has a top bar and a floating button on Android', async () => {

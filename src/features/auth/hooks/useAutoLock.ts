@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 import { AppState, Keyboard } from 'react-native';
 
+import { useSessionStore } from '@/entities/session';
 import { useApi, type Session } from '@/shared/api';
 import { usePreferences } from '@/shared/preferences';
 
 import { mustLock } from '../model/autoLock';
-import { useSessionStore } from '../model/sessionStore';
 
 /**
  * Locks after a time in the background. Not in `inactive`, which the Face ID prompt and the app

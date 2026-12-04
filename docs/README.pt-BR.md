@@ -4,19 +4,6 @@
 
 Um app bancário feito com React Native e Expo: entrar, ver o saldo, enviar ou agendar transferências e buscar na lista de transferências.
 
-## Funcionalidades
-
-- **Login** com e-mail e senha, e **desbloqueio com Face ID ou impressão digital** no iOS e no Android.
-- **Bloqueio automático** (imediato, após 1 minuto ou após 5) que mantém o que você estava fazendo.
-- **Saldo** que pode ser ocultado, em USD, BRL ou UYU.
-- **Transferências** para agora ou para outra data, em qualquer uma das três moedas.
-- **Movimentações** com busca por nome e filtros por valor e por **uma data ou um intervalo de datas**.
-- **Idiomas:** espanhol (padrão), português (Brasil) e inglês.
-- **Tema claro e escuro**, ou o do dispositivo.
-- **Design totalmente novo**, feito para este projeto: o [canvas de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
-- **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
-- **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
-
 ## Como executar o projeto
 
 Requisitos: Node 24 (veja `.nvmrc`), e Xcode 27 para iOS ou JDK 17 com Android SDK 37 para Android.
@@ -44,6 +31,86 @@ npm run format:check
 
 580 testes com Jest e React Native Testing Library. Os testes de integração mostram as telas reais com o servidor simulado real em um SQLite em memória, e assim cobrem todo o caminho do toque até o banco de dados. A CI roda todas as verificações em cada pull request.
 
+## Funcionalidades
+
+- **Login** com e-mail e senha, e **desbloqueio com Face ID ou impressão digital** no iOS e no Android.
+- **Bloqueio automático** (imediato, após 1 minuto ou após 5) que mantém o que você estava fazendo.
+- **Saldo** que pode ser ocultado, em USD, BRL ou UYU.
+- **Transferências** para agora ou para outra data, em qualquer uma das três moedas.
+- **Movimentações** com busca por nome e filtros por valor e por **uma data ou um intervalo de datas**.
+- **Idiomas:** espanhol (padrão), português (Brasil) e inglês.
+- **Tema claro e escuro**, ou o do dispositivo.
+- **Design totalmente novo**, feito para este projeto: o [canvas de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
+- **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
+- **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
+
+## Estrutura
+
+<img src="images/architecture.png" alt="Arquitetura em camadas: as rotas em src/app importam as funcionalidades em src/features, que importam as entidades em src/entities, que importam o código comum em src/shared. src/api.ts liga um Transport ao servidor simulado e ao seu banco SQLite." width="100%">
+
+Feature-Sliced Design, em quatro camadas: `app` (rotas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) e `shared`. O código importa apenas das camadas abaixo da sua, nunca de outro slice da mesma camada, e apenas pelo `index.ts` de cada slice. O que duas funcionalidades usam, como a sessão, a consulta e o cartão do saldo ou a linha de uma transferência, fica em uma entidade; o que só uma usa fica nela. O ESLint garante essas regras.
+
+## Principais fluxos
+
+Gravados no simulador de iOS e no emulador de Android. Os diálogos de digital do Android são capturas estáticas, porque a gravação de tela os mostra em preto.
+
+### Login e desbloqueio
+
+| iOS                                                                      | Android                                                                          |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| <img src="gifs/ios-auth.gif" alt="Login e desbloqueio, iOS" width="240"> | <img src="gifs/android-auth.gif" alt="Login e desbloqueio, Android" width="240"> |
+
+### Transferências e filtros (iOS)
+
+| Transferir agora                                                     | Agendar uma transferência                                                     | Filtrar as movimentações                                                   |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="gifs/ios-transfer.gif" alt="Transferir agora" width="240"> | <img src="gifs/ios-schedule.gif" alt="Agendar uma transferência" width="240"> | <img src="gifs/ios-filter.gif" alt="Filtrar as movimentações" width="240"> |
+
+## Como é o app
+
+As imagens de iOS são capturas do app em um simulador de iPhone 17, em espanhol e em dólares. As de Android e a tela de confirmação são mockups do [quadro de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), não capturas do app: mostram reais e não têm os seletores de moeda que o app acrescenta.
+
+### Login e desbloqueio
+
+| Tela        | iOS                                                                  | Android                                                                      |
+| ----------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Login       | <img src="images/ios-login.png" alt="Login, iOS" width="240">        | <img src="images/android-login.png" alt="Login, Android" width="240">        |
+| Desbloqueio | <img src="images/ios-unlock.png" alt="Desbloqueio, iOS" width="240"> | <img src="images/android-unlock.png" alt="Desbloqueio, Android" width="240"> |
+
+### Início e saldo
+
+| Tela   | iOS                                                           | Android                                                               |
+| ------ | ------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Início | <img src="images/ios-home.png" alt="Início, iOS" width="240"> | <img src="images/android-home.png" alt="Início, Android" width="240"> |
+
+### Transferências
+
+| Tela                              | iOS                                                                           | Android                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Nova transferência                | <img src="images/ios-transfer.png" alt="Nova transferência, iOS" width="240"> | <img src="images/android-transfer.png" alt="Nova transferência, Android" width="240"> |
+| Seletor de data                   | <img src="images/ios-datepicker.png" alt="Seletor de data, iOS" width="240">  | <img src="images/android-datepicker.png" alt="Seletor de data, Android" width="240">  |
+| Confirmação (as duas plataformas) | <img src="images/shared-success.png" alt="Confirmação" width="240">           |                                                                                       |
+
+### Movimentações e filtros
+
+| Tela          | iOS                                                                       | Android                                                                           |
+| ------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Movimentações | <img src="images/ios-movements.png" alt="Movimentações, iOS" width="240"> | <img src="images/android-movements.png" alt="Movimentações, Android" width="240"> |
+| Filtros       | <img src="images/ios-filters.png" alt="Filtros, iOS" width="240">         | <img src="images/android-filters.png" alt="Filtros, Android" width="240">         |
+
+### Ajustes
+
+| Tela    | iOS                                                                | Android                                                                    |
+| ------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Ajustes | <img src="images/ios-settings.png" alt="Ajustes, iOS" width="240"> | <img src="images/android-settings.png" alt="Ajustes, Android" width="240"> |
+
+### Tema escuro
+
+| Tela                  | iOS                                                                                    | Android                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Início, escuro        | <img src="images/ios-home-dark.png" alt="Início, escuro, iOS" width="240">             | <img src="images/android-home-dark.png" alt="Início, escuro, Android" width="240">             |
+| Movimentações, escuro | <img src="images/ios-movements-dark.png" alt="Movimentações, escuro, iOS" width="240"> | <img src="images/android-movements-dark.png" alt="Movimentações, escuro, Android" width="240"> |
+
 ## Stack
 
 | Área               | Escolha                                                                          |
@@ -61,17 +128,6 @@ npm run format:check
 | Servidor simulado  | SQLite (expo-sqlite) e Drizzle                                                   |
 | Testes             | Jest, React Native Testing Library, better-sqlite3                               |
 | Qualidade          | ESLint, Prettier, Husky, lint-staged, GitHub Actions                             |
-
-## Estrutura
-
-```
-src/
-  app/          rotas (Expo Router), mínimas
-  features/     auth, balance, home, movements, settings, transfers
-                cada uma com api, hooks, model (esquemas e lógica pura), componentes e testes
-  shared/       cliente da API, dinheiro, datas, CPF, i18n, tema, armazenamento, UI
-  mock-server/  a API do desafio, com seu próprio banco de dados
-```
 
 ## Decisões
 

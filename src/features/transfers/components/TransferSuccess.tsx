@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTransfers } from '@/features/movements';
+import { useTransfers } from '@/entities/transfer';
 import { formatCpf, maskCpf } from '@/shared/cpf';
 import { formatDate } from '@/shared/dates';
 import { useLanguage } from '@/shared/i18n';

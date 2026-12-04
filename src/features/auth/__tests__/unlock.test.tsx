@@ -2,16 +2,19 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { AppState, Platform } from 'react-native';
 
+import {
+  enableBiometrics,
+  SIGNED_OUT,
+  useBiometricStore,
+  useSessionStore,
+} from '@/entities/session';
 import { i18n } from '@/shared/i18n';
 
 import { createTestApi } from '../../../../test/createTestApi';
 import { mockAppState } from '../../../../test/mockAppState';
+import { vault } from '../../../../test/vault';
 import { LoginForm } from '../components/LoginForm';
 import { UnlockScreen } from '../components/UnlockScreen';
-import { useBiometricStore } from '../model/biometricStore';
-import { SIGNED_OUT, useSessionStore } from '../model/sessionStore';
-import { enableBiometrics } from '../model/storedSession';
-import { vault } from '../model/vault';
 
 const USER = { id: 1, name: 'Enmanuel O.', email: 'usuario@bancoxyz.com' };
 const local = jest.mocked(LocalAuthentication);

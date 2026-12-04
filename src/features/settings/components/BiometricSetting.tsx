@@ -9,7 +9,7 @@ import {
   useSessionStore,
   type BiometricMethod,
   type BiometricResult,
-} from '@/features/auth';
+} from '@/entities/session';
 import { FormMessage, Switch } from '@/shared/ui';
 
 import { SettingRow } from './SettingRow';

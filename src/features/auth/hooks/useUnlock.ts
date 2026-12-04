@@ -1,12 +1,14 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import {
+  authenticate,
+  type BiometricResult,
+  discardStoredSession,
+  readStoredSession,
+  useSessionStore,
+} from '@/entities/session';
 import { useApi, type Session } from '@/shared/api';
-
-import { authenticate, type BiometricResult } from '../model/biometrics';
-import { useSessionStore } from '../model/sessionStore';
-import { discardStoredSession } from '../model/storedSession';
-import { vault } from '../model/vault';
 
 export type UnlockResult = BiometricResult | 'no_session';
 
@@ -40,7 +42,7 @@ function open(session: Session): UnlockResult {
     return 'success';
   }
   const { hasStoredSession } = useSessionStore.getState();
-  const stored = hasStoredSession ? vault.read() : null;
+  const stored = hasStoredSession ? readStoredSession() : null;
   if (!stored) {
     discardStoredSession();
     return 'no_session';

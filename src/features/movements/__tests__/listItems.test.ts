@@ -2,7 +2,7 @@ import { parseIsoDate } from '@/shared/dates';
 import { money } from '@/shared/money';
 
 import { toListItems } from '../model/listItems';
-import type { Transfer } from '../model/transfer';
+import type { Transfer } from '@/entities/transfer';
 
 const today = parseIsoDate('2026-12-03');
 

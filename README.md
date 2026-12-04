@@ -1,83 +1,123 @@
 # BancoXYZ
 
-A mobile banking app built with React Native and Expo.
+[Español](docs/README.es.md) · [Português (Brasil)](docs/README.pt-BR.md)
 
-## Requirements
+A mobile banking app built with React Native and Expo: sign in, see the balance, send or schedule transfers, and search the list of transfers.
 
-- Node 24 (see `.nvmrc`; Node 26 also works)
-- iOS: macOS with Xcode 27
-- Android: JDK 17 and Android SDK 37
+## Features
 
-The app uses native modules (Face ID, MMKV), so it runs as a development build and not in Expo Go.
+- **Sign in** with email and password, and **unlock with Face ID or fingerprint** on iOS and Android.
+- **Automatic lock** (immediately, after 1 minute or after 5) that keeps what you were doing.
+- **Balance** that can be hidden, shown in USD, BRL or UYU.
+- **Transfers** for now or for a later date, in any of the three currencies.
+- **Movements** with search by name and filters by amount and by **one date or a range of dates**.
+- **Languages:** Spanish (default), Portuguese (Brazil) and English.
+- **Light and dark theme**, or the device's.
+- **Brand-new design** made for this project: the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
+- **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
+- **Accessible:** screen reader labels, 200% text and reduced motion.
 
-## Install and run
+## Running the project
+
+Requirements: Node 24 (see `.nvmrc`), and Xcode 27 for iOS or JDK 17 with Android SDK 37 for Android.
 
 ```bash
 npm install
 npm run ios      # or: npm run android
 ```
 
-The first run compiles the native app. Afterwards, `npm start` is enough.
+The first run compiles the native app; afterwards `npm start` is enough. The app has native modules (Face ID, MMKV), so it does not run in Expo Go.
 
-## Tests and checks
+Sign in with `usuario@bancoxyz.com` / `BancoXYZ2026`. Transfers go to known recipients only, such as `052.341.876-08`. The others, and how to cause each error, are in [docs/mock-api.md](docs/mock-api.md).
+
+To try biometrics on a simulator: Features › Face ID › Enrolled on iOS, or a fingerprint in the device settings and `adb emu finger touch 1` on Android.
+
+### Tests and checks
 
 ```bash
 npm test                # Jest
-npm run test:coverage
+npm run test:coverage   # fails under 80% on logic
 npm run typecheck
 npm run lint
+npm run format:check
 ```
 
-## Mock API
+580 tests with Jest and React Native Testing Library. Integration tests render the real screens against the real mock server on an in-memory SQLite, so they cover the whole path from a tap to the database. CI runs every check on each pull request.
 
-The API of the challenge runs inside the app, in `src/mock-server`, on its own SQLite database. Nothing outside that folder can read the database. Data survives restarts; reinstall the app to start over.
+## Stack
 
-### Demo account
+| Area         | Choice                                                                          |
+| ------------ | ------------------------------------------------------------------------------- |
+| App          | React Native 0.88, React 19, Expo SDK 58 (development build), strict TypeScript |
+| Navigation   | Expo Router with native tabs                                                    |
+| Server state | TanStack Query                                                                  |
+| Client state | Zustand, with Immer for the filters                                             |
+| Forms        | React Hook Form and Zod                                                         |
+| Styles       | Uniwind (Tailwind CSS 4), Expo UI for native controls, Reanimated               |
+| Lists        | FlashList                                                                       |
+| Security     | expo-secure-store, expo-local-authentication                                    |
+| Preferences  | MMKV                                                                            |
+| Languages    | i18next, expo-localization                                                      |
+| Mock server  | SQLite (expo-sqlite) and Drizzle                                                |
+| Tests        | Jest, React Native Testing Library, better-sqlite3                              |
+| Quality      | ESLint, Prettier, Husky, lint-staged, GitHub Actions                            |
 
-|          |                        |
-| -------- | ---------------------- |
-| Email    | `usuario@bancoxyz.com` |
-| Password | `BancoXYZ2026`         |
+## Structure
 
-Transfers go to known recipients only. Any other document gets a 400.
+```
+src/
+  app/          routes (Expo Router), thin
+  features/     auth, balance, home, movements, settings, transfers
+                each with api, hooks, model (schemas and pure logic), components and tests
+  shared/       api client, money, dates, CPF, i18n, theme, storage, UI
+  mock-server/  the challenge's API, with its own database
+```
 
-| Recipient       | Document (CPF)   |
-| --------------- | ---------------- |
-| Joana Silva     | `052.341.876-08` |
-| María González  | `418.415.638-03` |
-| Pedro Alves     | `271.408.720-58` |
-| Carlos Méndez   | `903.415.667-21` |
-| Ana Rodrigues   | `655.415.636-40` |
-| Lucía Fernández | `334.415.627-63` |
+## Decisions
 
-### Behavior
+- **A mock server inside the app.** The API of the challenge runs behind an `HttpClient`, on its own SQLite database. Nothing outside `src/mock-server` can read that database, and using a real API means replacing one transport.
+- **No pagination on transfers.** `/transferlist` does not support it, so it is out of the scope of the project. Filters run in memory, and FlashList draws only the visible rows.
+- **One addition to the contract:** each transfer in the list has an `id`, which the detail screen and the list keys need.
+- **State is kept apart by kind.** TanStack Query holds what comes from the API, Zustand holds the session, preferences and filters, and `useState` holds the rest.
+- **Money in integer cents**, with decimals only at the API. The account is in USD and the preferred currency only changes how amounts are shown. Rates are fixed, so results are repeatable.
+- **Dates are local days** (`YYYY-MM-DD`), never parsed as UTC, which would move them a day in South America. The tests also pass in the time zones of Auckland and Montevideo.
+- **One date or a range.** The filter has both modes, with each platform's own date picker, and quick choices for today, the last 7 days and this month.
+- **Scheduled transfers are debited on their day.** If the balance does not cover one then, it is not executed and leaves the list.
+- **Transfers are never retried automatically.** The API has no idempotency key, so a retry could pay twice. If an answer is lost, the list is read again.
+- **Biometrics without the device PIN.** With them on, the token is kept in the Keychain or Keystore, on this device only. With them off it stays in memory, and a lock ends the session.
+- **The lock covers everything, modals included**, so a half-typed transfer is still there after unlocking. Signing in as someone else clears it.
+- **Spanish by default.** The app starts in the device's language when it is Spanish, Portuguese or English, and in Spanish otherwise. Translation keys are typed, and a test checks that every language has them all.
+- **Themes are tokens.** One set of names with values per platform and theme, so components have no theme conditions.
+- **One codebase, two looks.** Components follow each platform's conventions. The navigation, date pickers, switches and segmented controls are native.
+- **A custom money formatter.** `Intl` writes `1250,00 BRL` in Spanish, and the design needs `R$ 1.250,00`.
 
-- Every request takes 300 to 800 ms.
-- Five failed logins block that email for 30 seconds (429 with `Retry-After`).
-- The account is in dollars. A transfer in BRL or UYU debits its dollar equivalent at a fixed rate.
-- A transfer dated today needs enough balance. A scheduled one, up to 365 days ahead, is checked and debited on its date. If the balance does not cover it then, it is not executed and leaves the list.
-- Scheduled transfers are settled when the next request arrives.
+### Security
 
-### Additions to the documented contract
+The [OWASP MASVS](https://mas.owasp.org/MASVS/) was the guide:
 
-- Each `/transferlist` item has an `id`.
-- Errors have a `code`, such as `{ "status": "error", "code": "insufficient_funds" }`.
-- `POST /login` can answer 400 and 429.
+- **Storage:** the token only in the Keychain or Keystore, or in memory. Nothing sensitive in preferences or logs, and no Android backup.
+- **Authentication:** lock, limited login attempts, and errors that do not reveal which emails exist. Signing out deletes the token, cached data, filters and the biometric choice.
+- **Code:** Zod checks every API answer and form, the repository has no secrets, and CI runs `npm audit`.
 
-### Errors on purpose
+Known limits: the biometric check does not detect newly enrolled fingerprints or faces (a key-bound token would); the server cannot revoke a token; the mock database, with made-up data, is not encrypted; and there is no privacy screen in the app switcher, screenshot blocking or root detection.
 
-Errors never happen at random. To see one, log in with one of these emails and any password, or transfer one of these values.
+## What I'd do with more time
 
-| Input                        | Result                                                     |
-| ---------------------------- | ---------------------------------------------------------- |
-| Email `error@bancoxyz.com`   | 500                                                        |
-| Email `offline@bancoxyz.com` | The connection fails                                       |
-| Value `1313.13`              | 500, nothing is sent                                       |
-| Value `1414.14`              | The connection fails, nothing is sent                      |
-| Value `1515.15`              | The transfer is made, but the answer is lost               |
-| Value `1616.16`              | 401, the session ends                                      |
-| Value `1717.17`              | 500, and the balance and the list fail for 15 more seconds |
+- **Landscape and tablet layouts.** They are designed, and not built yet.
+- **A key-bound token**, which stops working when new biometrics are enrolled.
+- **The security gaps above:** a privacy screen, screenshot blocking, root detection and certificate pinning with a real API.
+- **Pagination**, once the API supports it, together with filters on the server.
+- **An idempotency key** for transfers, to retry safely, and a way to cancel scheduled ones.
+- **Live exchange rates**, with the rate confirmed before sending.
+- **Refresh tokens**, and push notifications when a scheduled transfer runs or fails.
+- **End-to-end tests** with Maestro on both platforms, and visual regression tests.
+- **Error monitoring**, and signed builds delivered by CI.
 
-### Database changes
+## How I used AI
 
-Edit `src/mock-server/db/schema.ts`, then run `npm run db:generate` and commit the migration.
+- **Plan mode:** although SDD (Spec-Driven Development) is my preferred methodology for AI-first projects, I chose plan mode in **Claude** because it was more than enough for the size of this project.
+- **Claude-interview** to cover the edge cases, refine the initial specifications and resolve ambiguities and contradictions: what "today" means for a transfer, whose balance limits a scheduled one, when the app locks, or what the list does without pagination. It ended in a detailed plan with the decisions, the rules for the gaps, and the branches to build step by step.
+- **Prompting:** I listed every feature the project would have, on top of the challenge: Face ID or fingerprint unlock on Android and iOS, filtering by a date or a range, Jest, a brand-new design, pagination (dropped, since the API doesn't support it), three languages, dark theme, and the stack. I'd highlight the use of the right terminology to trigger skills.
+- **Git:** I have a skill that defines how Gitflow is applied: a branch per feature, the commit message format, and commits for modular, functional changes. This way the step-by-step implementation planned beforehand is recorded with **claude-code**. After each branch it stops, reports what it verified and what it did not, and I decide whether to open a pull request or merge.
+- **Skills:** the Gitflow one above. The rules for architecture, code quality and testing were part of the plan.
+- **Verification:** before each commit, type checking, lint, format and tests. Before each pull request with screens, the app on an iOS simulator and an Android emulator against the design.

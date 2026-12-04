@@ -34,7 +34,7 @@ export function TransferDetailScreen() {
     if (isError) return <ErrorState onRetry={() => void refetch()} />;
     return (
       <Loading>
-        <Skeleton className="h-[320px] w-full rounded-[14px]" />
+        <Skeleton className="h-80 w-full rounded-[14px]" />
       </Loading>
     );
   }

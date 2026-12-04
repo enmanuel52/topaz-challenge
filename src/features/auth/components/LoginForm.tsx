@@ -142,7 +142,7 @@ export function LoginForm() {
         <Pressable
           accessibilityRole="button"
           onPress={() => Alert.alert(t('forgot.title'), t('forgot.message'))}
-          className="min-h-[44px] justify-center px-1 ios:self-end android:min-h-[48px] android:self-start active:opacity-60"
+          className="min-h-11 justify-center px-1 ios:self-end android:min-h-12 android:self-start active:opacity-60"
         >
           <Text variant="caption" color="accent" className="android:font-medium">
             {t('forgot.link')}

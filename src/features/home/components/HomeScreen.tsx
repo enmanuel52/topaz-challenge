@@ -29,7 +29,7 @@ export function HomeScreen() {
   return (
     <TabScreen
       testID="home"
-      contentClassName="ios:gap-[22px] ios:px-5 android:gap-5 android:px-4"
+      contentClassName="ios:gap-5.5 ios:px-5 android:gap-5 android:px-4"
       refreshControl={
         <RefreshControl refreshing={isRefreshing} onRefresh={refresh} tintColor={accent} />
       }

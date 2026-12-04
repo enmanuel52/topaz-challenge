@@ -83,13 +83,13 @@ export function AmountInput({
 
   return (
     <View className="gap-1">
-      <View className={`min-h-[72px] flex-row items-center rounded-[4px] px-3.5 ${border}`}>
+      <View className={`min-h-18 flex-row items-center rounded-sm px-3.5 ${border}`}>
         <Text
           aria-hidden
           variant="fieldLabel"
           maxFontSizeMultiplier={1.3}
           color={error ? 'danger' : isFocused ? 'accent' : 'secondary'}
-          className="absolute -top-[10px] left-2.5 bg-bg px-1"
+          className="absolute -top-2.5 left-2.5 bg-bg px-1"
         >
           {t('amount')}
         </Text>

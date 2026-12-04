@@ -19,7 +19,7 @@ export function IconButton({ icon, label, onPress, color, className = '' }: Icon
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className={`items-center justify-center rounded-full ios:size-[44px] android:size-[48px] active:opacity-60 ${className}`}
+      className={`items-center justify-center rounded-full ios:size-11 android:size-12 active:opacity-60 ${className}`}
     >
       <Icon name={icon} color={color} />
     </Pressable>

@@ -51,14 +51,14 @@ export function TransferRow({
       className="flex-row items-center ios:gap-3 android:gap-4 active:opacity-60"
     >
       {scheduled && isDated ? (
-        <View className="size-[40px] items-center justify-center rounded-full bg-scheduled-soft">
+        <View className="size-10 items-center justify-center rounded-full bg-scheduled-soft">
           <Icon name="clock" color="scheduled" size={20} />
         </View>
       ) : (
         <Avatar name={transfer.payee.name} tone={scheduled ? 'scheduled' : 'neutral'} />
       )}
       <View
-        className={`flex-1 border-line ${isLarge ? 'gap-1' : 'flex-row items-center gap-3'} py-2 ios:min-h-[64px] android:min-h-[72px] ${separator ? 'ios:border-b' : ''}`}
+        className={`flex-1 border-line ${isLarge ? 'gap-1' : 'flex-row items-center gap-3'} py-2 ios:min-h-16 android:min-h-18 ${separator ? 'ios:border-b' : ''}`}
       >
         <View className={isLarge ? 'gap-0.5' : 'flex-1 gap-0.5'}>
           <Text variant="row" className={scheduled ? 'ios:font-medium' : ''}>

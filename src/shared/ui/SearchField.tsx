@@ -17,7 +17,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
   const cursorColor = useColor('accent');
 
   return (
-    <View className="flex-row items-center bg-segment ios:min-h-[38px] ios:gap-1.5 ios:rounded-[10px] ios:pl-2 android:min-h-[56px] android:gap-4 android:rounded-[28px] android:pl-4">
+    <View className="flex-row items-center bg-segment ios:min-h-9.5 ios:gap-1.5 ios:rounded-[10px] ios:pl-2 android:min-h-14 android:gap-4 android:rounded-[28px] android:pl-4">
       <Icon name="search" color="textSecondary" size={20} />
       <TextInput
         accessibilityLabel={label}
@@ -39,7 +39,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
           accessibilityLabel={t('actions.clear')}
           onPress={() => onChange('')}
           hitSlop={4}
-          className="items-center justify-center ios:size-[38px] android:size-[48px] active:opacity-60"
+          className="items-center justify-center ios:size-9.5 android:size-12 active:opacity-60"
         >
           <Icon name="close" color="textSecondary" size={18} />
         </Pressable>

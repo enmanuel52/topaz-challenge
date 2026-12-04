@@ -39,7 +39,7 @@ export function TransferSuccess({ transfer }: { transfer: SentTransfer }) {
       contentContainerClassName="items-center px-5"
     >
       <PopIn>
-        <View className="size-[88px] items-center justify-center rounded-full bg-soft">
+        <View className="size-22 items-center justify-center rounded-full bg-soft">
           <Icon name="check" color="accent" size={44} />
         </View>
       </PopIn>

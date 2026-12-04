@@ -56,7 +56,7 @@ export function FiltersScreen() {
         </View>
       ) : (
         <View>
-          <View className="h-[4px] w-[32px] self-center rounded-full bg-outline mt-4" />
+          <View className="h-1 w-8 self-center rounded-full bg-outline mt-4" />
           <View className="flex-row items-center justify-between pl-6 pr-4 pt-2">
             <Title label={t('filters.title')} />
             {reset}
@@ -115,7 +115,7 @@ function HeaderButton({ label, onPress, disabled = false, strong = false }: Head
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      className={`justify-center ios:min-h-[44px] android:min-h-[48px] android:px-3 active:opacity-60 ${disabled ? 'opacity-40' : ''}`}
+      className={`justify-center ios:min-h-11 android:min-h-12 android:px-3 active:opacity-60 ${disabled ? 'opacity-40' : ''}`}
     >
       <Text
         variant={strong ? 'headline' : 'body'}

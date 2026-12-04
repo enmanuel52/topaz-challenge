@@ -15,7 +15,7 @@ export function CardActions({ onTransfer }: { onTransfer: () => void }) {
       <Pressable
         accessibilityRole="button"
         onPress={onTransfer}
-        className={`min-h-[48px] ${flex} flex-row items-center justify-center gap-2 rounded-[14px] bg-hero-accent px-2 active:opacity-80`}
+        className={`min-h-12 ${flex} flex-row items-center justify-center gap-2 rounded-[14px] bg-hero-accent px-2 active:opacity-80`}
       >
         <Icon name="transfer" color="onHeroAccent" size={20} />
         <Text variant="headline" color="onHeroAccent">
@@ -25,7 +25,7 @@ export function CardActions({ onTransfer }: { onTransfer: () => void }) {
       <Pressable
         accessibilityRole="button"
         onPress={() => router.navigate('/movements')}
-        className={`min-h-[48px] ${flex} items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] px-2 active:opacity-80`}
+        className={`min-h-12 ${flex} items-center justify-center rounded-[14px] bg-[rgba(255,255,255,0.1)] px-2 active:opacity-80`}
       >
         <Text variant="headline" color="hero" numberOfLines={1} adjustsFontSizeToFit>
           {t('common:tabs.movements')}

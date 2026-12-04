@@ -62,7 +62,7 @@ function IosLayout({ method, message, onUnlock, onUsePassword }: LayoutProps) {
           {t('locked')}
         </Text>
         {method ? (
-          <Text variant="chip" color="secondary" className="max-w-[280px] text-center">
+          <Text variant="chip" color="secondary" className="max-w-70 text-center">
             {t(`hint.${method}`)}
           </Text>
         ) : null}
@@ -70,7 +70,7 @@ function IosLayout({ method, message, onUnlock, onUsePassword }: LayoutProps) {
       {method ? (
         <View
           aria-hidden
-          className="min-h-[156px] min-w-[156px] items-center justify-center gap-3 rounded-[34px] bg-surface-2 p-4"
+          className="min-h-39 min-w-39 items-center justify-center gap-3 rounded-[34px] bg-surface-2 p-4"
         >
           <Icon name={iconOf(method)} color="accent" size={72} />
           <Text variant="chip" className="font-semibold">
@@ -119,7 +119,7 @@ function AndroidLayout({ method, message, onUnlock, onUsePassword }: LayoutProps
               accessibilityRole="button"
               accessibilityLabel={t(`unlock.${method}`)}
               onPress={onUnlock}
-              className="mb-2 mt-8 size-[72px] items-center justify-center rounded-full bg-soft active:opacity-80"
+              className="mb-2 mt-8 size-18 items-center justify-center rounded-full bg-soft active:opacity-80"
             >
               <Icon name={iconOf(method)} color="onSoft" size={40} />
             </Pressable>
@@ -132,7 +132,7 @@ function AndroidLayout({ method, message, onUnlock, onUsePassword }: LayoutProps
         <Pressable
           accessibilityRole="button"
           onPress={onUsePassword}
-          className="mt-6 min-h-[48px] justify-center self-start active:opacity-60"
+          className="mt-6 min-h-12 justify-center self-start active:opacity-60"
         >
           <Text variant="chip" color="accent">
             {t('usePasswordShort')}
@@ -147,7 +147,7 @@ function LockMark() {
   return (
     <View
       aria-hidden
-      className="size-[64px] items-center justify-center rounded-[18px] border border-hero-line bg-[#0B0F0E]"
+      className="size-16 items-center justify-center rounded-[18px] border border-hero-line bg-[#0B0F0E]"
     >
       <Icon name="lock" color="heroAccent" size={28} />
     </View>

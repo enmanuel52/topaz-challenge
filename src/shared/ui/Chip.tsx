@@ -23,7 +23,7 @@ export function Chip({ label, onPress, selected = false, icon, trailingIcon, rem
 
   return (
     <View
-      className={`flex-row items-center ios:min-h-[34px] ios:rounded-[17px] android:min-h-[32px] android:rounded-[8px] ${box}`}
+      className={`flex-row items-center ios:min-h-8.5 ios:rounded-[17px] android:min-h-8 android:rounded-lg ${box}`}
     >
       <Pressable
         accessibilityRole="button"
@@ -45,7 +45,7 @@ export function Chip({ label, onPress, selected = false, icon, trailingIcon, rem
           accessibilityLabel={remove.label}
           onPress={remove.onPress}
           hitSlop={{ top: 8, bottom: 8, right: 8 }}
-          className="min-h-[32px] items-center justify-center pl-1 pr-2.5 active:opacity-60"
+          className="min-h-8 items-center justify-center pl-1 pr-2.5 active:opacity-60"
         >
           <Icon name="close" color={color} size={14} />
         </Pressable>

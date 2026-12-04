@@ -72,13 +72,13 @@ export function TextField({
     return (
       <View>
         <View
-          className={`min-h-[52px] flex-row items-center gap-3 border-line ${trailing ? 'pr-2' : 'pr-4'} ${separator ? 'border-b' : ''}`}
+          className={`min-h-13 flex-row items-center gap-3 border-line ${trailing ? 'pr-2' : 'pr-4'} ${separator ? 'border-b' : ''}`}
         >
           <View className={isLarge ? 'flex-1 pt-2' : 'flex-1 flex-row items-center gap-3'}>
             <Text
               aria-hidden
               color={isInvalid ? 'danger' : 'text'}
-              className={isLarge ? '' : 'w-[108px]'}
+              className={isLarge ? '' : 'w-27'}
             >
               {label}
             </Text>
@@ -100,13 +100,13 @@ export function TextField({
 
   return (
     <View>
-      <View className={`min-h-[56px] flex-row items-center gap-1 rounded-[4px] px-3.5 ${border}`}>
+      <View className={`min-h-14 flex-row items-center gap-1 rounded-sm px-3.5 ${border}`}>
         <Text
           aria-hidden
           variant="fieldLabel"
           maxFontSizeMultiplier={1.3}
           color={labelColor}
-          className="absolute -top-[10px] left-2.5 bg-bg px-1"
+          className="absolute -top-2.5 left-2.5 bg-bg px-1"
         >
           {label}
         </Text>

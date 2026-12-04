@@ -77,7 +77,7 @@ function Header({ disabled }: { disabled: boolean }) {
 
   if (Platform.OS === 'android') {
     return (
-      <View className="min-h-[64px] flex-row items-center gap-1 px-1">
+      <View className="min-h-16 flex-row items-center gap-1 px-1">
         <IconButton icon="close" label={t('common:actions.close')} onPress={close} />
         <Text variant="title" accessibilityRole="header" className="flex-1">
           {t('title')}
@@ -87,13 +87,13 @@ function Header({ disabled }: { disabled: boolean }) {
   }
 
   return (
-    <View className="min-h-[44px] flex-row items-center gap-2 px-5 pt-3">
+    <View className="min-h-11 flex-row items-center gap-2 px-5 pt-3">
       <View className="flex-1 items-start">
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled }}
           onPress={close}
-          className="min-h-[44px] justify-center active:opacity-60"
+          className="min-h-11 justify-center active:opacity-60"
         >
           <Text color="accent" maxFontSizeMultiplier={1.2}>
             {t('common:actions.cancel')}

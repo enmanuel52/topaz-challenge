@@ -29,13 +29,13 @@ export function DateField({ label, value, onChange, placeholder, min, max }: Dat
         accessibilityLabel={label}
         accessibilityValue={{ text: shown }}
         onPress={() => setIsOpen(true)}
-        className="min-h-[56px] flex-row items-center justify-between rounded-[4px] border border-outline px-3.5 active:opacity-80"
+        className="min-h-14 flex-row items-center justify-between rounded-sm border border-outline px-3.5 active:opacity-80"
       >
         <Text
           aria-hidden
           variant="fieldLabel"
           color="secondary"
-          className="absolute -top-[10px] left-2.5 bg-bg px-1"
+          className="absolute -top-2.5 left-2.5 bg-bg px-1"
         >
           {label}
         </Text>

@@ -32,7 +32,7 @@ export function DetailList({ rows }: DetailListProps) {
           key={label}
           accessible
           accessibilityLabel={`${label}: ${value}`}
-          className={`min-h-[56px] flex-row flex-wrap content-center items-center justify-between gap-x-4 border-line py-2 ios:pr-4 ${index < rows.length - 1 ? 'border-b' : ''}`}
+          className={`min-h-14 flex-row flex-wrap content-center items-center justify-between gap-x-4 border-line py-2 ios:pr-4 ${index < rows.length - 1 ? 'border-b' : ''}`}
         >
           <Text variant="caption" color="secondary">
             {label}

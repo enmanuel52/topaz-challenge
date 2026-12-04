@@ -19,7 +19,7 @@ type FilterFormProps = { draft: FilterDraft; onChange: (draft: FilterDraft) => v
 
 export function FilterForm(props: FilterFormProps) {
   return (
-    <View className="ios:gap-[18px] android:gap-5">
+    <View className="ios:gap-4.5 android:gap-5">
       <DateFilter {...props} />
       <AmountFilter {...props} />
     </View>

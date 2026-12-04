@@ -1,0 +1,32 @@
+{
+  "appName": "BancoXYZ",
+  "actions": {
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "done": "Pronto",
+    "accept": "Aceitar",
+    "retry": "Tentar novamente",
+    "clear": "Limpar"
+  },
+  "errors": {
+    "title": "Algo deu errado",
+    "network": "Não foi possível conectar. Verifique sua conexão e tente novamente.",
+    "unexpected": "Ocorreu um erro inesperado. Tente novamente."
+  },
+  "currency": {
+    "USD": "Dólar",
+    "BRL": "Real",
+    "UYU": "Peso uruguaio"
+  },
+  "password": {
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha"
+  },
+  "loading": "Carregando",
+  "today": "Hoje",
+  "tabs": {
+    "home": "Início",
+    "movements": "Movimentações",
+    "settings": "Ajustes"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Settings",
+  "security": "Security",
+  "autoLock": {
+    "label": "Auto-lock",
+    "immediate": "Immediately",
+    "after_one": "After {{count}} minute",
+    "after_other": "After {{count}} minutes"
+  },
+  "preferences": "Preferences",
+  "appearance": "Appearance",
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "automatic": "Automatic",
+    "system": "System"
+  },
+  "language": "Language",
+  "currency": "Currency"
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Ajustes",
+  "security": "Segurança",
+  "autoLock": {
+    "label": "Bloqueio automático",
+    "immediate": "Imediato",
+    "after_one": "Após {{count}} minuto",
+    "after_other": "Após {{count}} minutos"
+  },
+  "preferences": "Preferências",
+  "appearance": "Aparência",
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "automatic": "Automático",
+    "system": "Sistema"
+  },
+  "language": "Idioma",
+  "currency": "Moeda"
+}

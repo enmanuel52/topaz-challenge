@@ -1,0 +1,18 @@
+{
+  "greeting": {
+    "morning": "Good morning,",
+    "afternoon": "Good afternoon,",
+    "evening": "Good evening,",
+    "short": "Hi, {{name}}"
+  },
+  "profile": "Profile and settings",
+  "scheduled": {
+    "title": "Scheduled"
+  },
+  "recent": {
+    "title": "Recent activity",
+    "all": "See all",
+    "empty": "No activity yet"
+  },
+  "transfer": "Transfer"
+}

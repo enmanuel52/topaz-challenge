@@ -1,25 +1,63 @@
 {
   "expo": {
-    "name": "topaz_challenge",
+    "name": "BancoXYZ",
     "slug": "topaz_challenge",
+    "scheme": "bancoxyz",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.enmanuel52.bancoxyz",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
+      "package": "com.enmanuel52.bancoxyz",
+      "allowBackup": false,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B0F0E",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F2F4F3",
+          "dark": {
+            "backgroundColor": "#070908"
+          },
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 96
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "BancoXYZ usa Face ID para desbloquear tu cuenta."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "locales": {
+      "es": "./locales/es.json",
+      "pt-BR": "./locales/pt-BR.json",
+      "en": "./locales/en.json"
     }
   }
 }

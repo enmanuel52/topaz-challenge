@@ -1,0 +1,18 @@
+{
+  "greeting": {
+    "morning": "Buenos días,",
+    "afternoon": "Buenas tardes,",
+    "evening": "Buenas noches,",
+    "short": "Hola, {{name}}"
+  },
+  "profile": "Perfil y ajustes",
+  "scheduled": {
+    "title": "Programadas"
+  },
+  "recent": {
+    "title": "Últimos movimientos",
+    "all": "Ver todo",
+    "empty": "Todavía no hay movimientos"
+  },
+  "transfer": "Transferir"
+}

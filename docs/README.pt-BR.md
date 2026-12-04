@@ -4,19 +4,6 @@
 
 Um app bancário feito com React Native e Expo: entrar, ver o saldo, enviar ou agendar transferências e buscar na lista de transferências.
 
-## Funcionalidades
-
-- **Login** com e-mail e senha, e **desbloqueio com Face ID ou impressão digital** no iOS e no Android.
-- **Bloqueio automático** (imediato, após 1 minuto ou após 5) que mantém o que você estava fazendo.
-- **Saldo** que pode ser ocultado, em USD, BRL ou UYU.
-- **Transferências** para agora ou para outra data, em qualquer uma das três moedas.
-- **Movimentações** com busca por nome e filtros por valor e por **uma data ou um intervalo de datas**.
-- **Idiomas:** espanhol (padrão), português (Brasil) e inglês.
-- **Tema claro e escuro**, ou o do dispositivo.
-- **Design totalmente novo**, feito para este projeto: o [canvas de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
-- **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
-- **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
-
 ## Como executar o projeto
 
 Requisitos: Node 24 (veja `.nvmrc`), e Xcode 27 para iOS ou JDK 17 com Android SDK 37 para Android.
@@ -43,6 +30,19 @@ npm run format:check
 ```
 
 580 testes com Jest e React Native Testing Library. Os testes de integração mostram as telas reais com o servidor simulado real em um SQLite em memória, e assim cobrem todo o caminho do toque até o banco de dados. A CI roda todas as verificações em cada pull request.
+
+## Funcionalidades
+
+- **Login** com e-mail e senha, e **desbloqueio com Face ID ou impressão digital** no iOS e no Android.
+- **Bloqueio automático** (imediato, após 1 minuto ou após 5) que mantém o que você estava fazendo.
+- **Saldo** que pode ser ocultado, em USD, BRL ou UYU.
+- **Transferências** para agora ou para outra data, em qualquer uma das três moedas.
+- **Movimentações** com busca por nome e filtros por valor e por **uma data ou um intervalo de datas**.
+- **Idiomas:** espanhol (padrão), português (Brasil) e inglês.
+- **Tema claro e escuro**, ou o do dispositivo.
+- **Design totalmente novo**, feito para este projeto: o [canvas de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
+- **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
+- **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
 
 ## Stack
 

@@ -4,19 +4,6 @@
 
 A mobile banking app built with React Native and Expo: sign in, see the balance, send or schedule transfers, and search the list of transfers.
 
-## Features
-
-- **Sign in** with email and password, and **unlock with Face ID or fingerprint** on iOS and Android.
-- **Automatic lock** (immediately, after 1 minute or after 5) that keeps what you were doing.
-- **Balance** that can be hidden, shown in USD, BRL or UYU.
-- **Transfers** for now or for a later date, in any of the three currencies.
-- **Movements** with search by name and filters by amount and by **one date or a range of dates**.
-- **Languages:** Spanish (default), Portuguese (Brazil) and English.
-- **Light and dark theme**, or the device's.
-- **Brand-new design** made for this project: the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
-- **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
-- **Accessible:** screen reader labels, 200% text and reduced motion.
-
 ## Running the project
 
 Requirements: Node 24 (see `.nvmrc`), and Xcode 27 for iOS or JDK 17 with Android SDK 37 for Android.
@@ -43,6 +30,19 @@ npm run format:check
 ```
 
 580 tests with Jest and React Native Testing Library. Integration tests render the real screens against the real mock server on an in-memory SQLite, so they cover the whole path from a tap to the database. CI runs every check on each pull request.
+
+## Features
+
+- **Sign in** with email and password, and **unlock with Face ID or fingerprint** on iOS and Android.
+- **Automatic lock** (immediately, after 1 minute or after 5) that keeps what you were doing.
+- **Balance** that can be hidden, shown in USD, BRL or UYU.
+- **Transfers** for now or for a later date, in any of the three currencies.
+- **Movements** with search by name and filters by amount and by **one date or a range of dates**.
+- **Languages:** Spanish (default), Portuguese (Brazil) and English.
+- **Light and dark theme**, or the device's.
+- **Brand-new design** made for this project: the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
+- **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
+- **Accessible:** screen reader labels, 200% text and reduced motion.
 
 ## Stack
 

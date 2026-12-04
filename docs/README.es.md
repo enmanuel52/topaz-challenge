@@ -4,19 +4,6 @@
 
 Una app bancaria móvil hecha con React Native y Expo: iniciar sesión, ver el saldo, enviar o programar transferencias y buscar en la lista de transferencias.
 
-## Funcionalidades
-
-- **Inicio de sesión** con correo y contraseña, y **desbloqueo con Face ID o huella digital** en iOS y Android.
-- **Bloqueo automático** (inmediato, después de 1 minuto o de 5) que conserva lo que estabas haciendo.
-- **Saldo** que se puede ocultar, en USD, BRL o UYU.
-- **Transferencias** para ahora o para otra fecha, en cualquiera de las tres monedas.
-- **Movimientos** con búsqueda por nombre y filtros por monto y por **una fecha o un rango de fechas**.
-- **Idiomas:** español (por defecto), portugués (Brasil) e inglés.
-- **Tema claro y oscuro**, o el del dispositivo.
-- **Diseño totalmente nuevo**, hecho para este proyecto: el [canvas de diseño](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
-- **Aspecto nativo en cada plataforma:** pestañas Liquid Glass en iOS y Material 3 en Android.
-- **Accesible:** etiquetas para lectores de pantalla, texto al 200 % y movimiento reducido.
-
 ## Cómo ejecutar el proyecto
 
 Requisitos: Node 24 (ver `.nvmrc`), y Xcode 27 para iOS o JDK 17 con Android SDK 37 para Android.
@@ -43,6 +30,19 @@ npm run format:check
 ```
 
 580 tests con Jest y React Native Testing Library. Los tests de integración muestran las pantallas reales contra el servidor simulado real en un SQLite en memoria, y así cubren todo el camino desde el toque hasta la base de datos. La CI corre todas las verificaciones en cada pull request.
+
+## Funcionalidades
+
+- **Inicio de sesión** con correo y contraseña, y **desbloqueo con Face ID o huella digital** en iOS y Android.
+- **Bloqueo automático** (inmediato, después de 1 minuto o de 5) que conserva lo que estabas haciendo.
+- **Saldo** que se puede ocultar, en USD, BRL o UYU.
+- **Transferencias** para ahora o para otra fecha, en cualquiera de las tres monedas.
+- **Movimientos** con búsqueda por nombre y filtros por monto y por **una fecha o un rango de fechas**.
+- **Idiomas:** español (por defecto), portugués (Brasil) e inglés.
+- **Tema claro y oscuro**, o el del dispositivo.
+- **Diseño totalmente nuevo**, hecho para este proyecto: el [canvas de diseño](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT).
+- **Aspecto nativo en cada plataforma:** pestañas Liquid Glass en iOS y Material 3 en Android.
+- **Accesible:** etiquetas para lectores de pantalla, texto al 200 % y movimiento reducido.
 
 ## Stack
 

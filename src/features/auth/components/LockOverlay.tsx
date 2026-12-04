@@ -23,6 +23,7 @@ export function LockOverlay() {
   ) : (
     // Back leaves the app, as it would on the first screen.
     <Modal
+      testID="lock"
       statusBarTranslucent
       navigationBarTranslucent
       animationType="none"

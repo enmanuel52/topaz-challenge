@@ -29,5 +29,23 @@
     "locked_out": "Too many attempts. Sign in with your password.",
     "unavailable": "Biometrics aren't available on this device. Sign in with your password.",
     "no_session": "Sign in with your password to use biometrics again."
+  },
+  "setting": {
+    "faceId": "Unlock with Face ID",
+    "touchId": "Unlock with Touch ID",
+    "fingerprint": "Fingerprint unlock"
+  },
+  "settingHint": "Ask for your fingerprint when opening the app",
+  "enablePrompt": "Confirm it's you",
+  "enableFailed": "We couldn't turn on unlocking. Try again.",
+  "offer": {
+    "title": {
+      "faceId": "Use Face ID?",
+      "touchId": "Use Touch ID?",
+      "fingerprint": "Use your fingerprint?"
+    },
+    "message": "Unlock BancoXYZ without typing your password. You can change this in Settings.",
+    "accept": "Turn on",
+    "decline": "Not now"
   }
 }

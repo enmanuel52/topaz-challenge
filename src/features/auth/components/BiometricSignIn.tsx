@@ -6,8 +6,8 @@ import { Button, FormMessage } from '@/shared/ui';
 
 import { useBiometrics } from '../hooks/useBiometrics';
 import { useUnlock, type UnlockResult } from '../hooks/useUnlock';
+import { iconOf } from '../model/biometrics';
 import { useSessionStore } from '../model/sessionStore';
-import { iconOf } from './UnlockView';
 
 /** Login's other way in, while there is a session that biometrics can open. */
 export function BiometricSignIn({ disabled }: { disabled: boolean }) {

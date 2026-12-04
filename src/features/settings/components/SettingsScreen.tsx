@@ -7,6 +7,7 @@ import { Group, TabScreen, Text } from '@/shared/ui';
 import { CurrencySetting } from './CurrencySetting';
 import { LanguageSetting } from './LanguageSetting';
 import { ProfileCard } from './ProfileCard';
+import { SecuritySettings } from './SecuritySettings';
 import { SignOutButton } from './SignOutButton';
 import { ThemeSetting } from './ThemeSetting';
 
@@ -34,6 +35,7 @@ export function SettingsScreen() {
         </Text>
       </View>
       {user ? <ProfileCard user={user} /> : null}
+      <SecuritySettings />
       {Platform.OS === 'ios' ? preferences : <Group title={t('preferences')}>{preferences}</Group>}
       <SignOutButton />
     </TabScreen>

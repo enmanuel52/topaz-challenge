@@ -1,5 +1,12 @@
 {
   "title": "Settings",
+  "security": "Security",
+  "autoLock": {
+    "label": "Auto-lock",
+    "immediate": "Immediately",
+    "after_one": "After {{count}} minute",
+    "after_other": "After {{count}} minutes"
+  },
   "preferences": "Preferences",
   "appearance": "Appearance",
   "theme": {

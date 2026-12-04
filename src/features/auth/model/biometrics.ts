@@ -3,6 +3,8 @@ import { Platform } from 'react-native';
 
 export type BiometricMethod = 'faceId' | 'touchId' | 'fingerprint';
 
+export const iconOf = (method: BiometricMethod) => (method === 'faceId' ? 'faceId' : 'fingerprint');
+
 /** How this device can check who the user is, or null when it cannot. */
 export async function biometricMethod(): Promise<BiometricMethod | null> {
   try {

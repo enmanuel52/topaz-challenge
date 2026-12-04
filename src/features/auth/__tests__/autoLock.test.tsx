@@ -166,7 +166,7 @@ it('is not closed with Android’s back button', async () => {
   const exit = jest.spyOn(BackHandler, 'exitApp').mockImplementation(() => undefined as never);
   await setUp();
   await leaveFor(1000);
-  await fireEvent(await screen.findByText('BancoXYZ está bloqueado'), 'requestClose');
+  await fireEvent(await screen.findByTestId('lock'), 'requestClose');
   expect(exit).toHaveBeenCalled();
   expect(isLocked()).toBe(true);
 });

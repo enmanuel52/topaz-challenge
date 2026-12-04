@@ -8,7 +8,7 @@ import { BrandMark, Button, FormMessage, Icon, Text } from '@/shared/ui';
 import { useAutoPrompt } from '../hooks/useAutoPrompt';
 import { useBiometrics } from '../hooks/useBiometrics';
 import { useUnlock, type UnlockResult } from '../hooks/useUnlock';
-import type { BiometricMethod } from '../model/biometrics';
+import { iconOf, type BiometricMethod } from '../model/biometrics';
 
 type UnlockViewProps = { onUsePassword: () => void };
 
@@ -98,7 +98,7 @@ function AndroidLayout({ method, message, onUnlock, onUsePassword }: LayoutProps
     >
       <View className="items-center gap-4 px-6">
         <LockMark />
-        <Text variant="title" accessibilityRole="header" className="text-center">
+        <Text variant="title" accessibilityRole="header" className="self-stretch text-center">
           {t('locked')}
         </Text>
       </View>
@@ -107,12 +107,12 @@ function AndroidLayout({ method, message, onUnlock, onUsePassword }: LayoutProps
         style={{ paddingBottom: insets.bottom + 24 }}
       >
         <BrandMark size={32} />
-        <Text variant="title" className="mt-2 text-center">
+        <Text variant="title" className="mt-2 self-stretch text-center">
           {t('unlockApp')}
         </Text>
         {method ? (
           <>
-            <Text variant="caption" color="secondary" className="text-center">
+            <Text variant="caption" color="secondary" className="self-stretch text-center">
               {t(`hint.${method}`)}
             </Text>
             <Pressable
@@ -123,7 +123,7 @@ function AndroidLayout({ method, message, onUnlock, onUsePassword }: LayoutProps
             >
               <Icon name={iconOf(method)} color="onSoft" size={40} />
             </Pressable>
-            <Text variant="caption" color="secondary" className="text-center">
+            <Text variant="caption" color="secondary" className="self-stretch text-center">
               {t('sensor')}
             </Text>
           </>
@@ -153,5 +153,3 @@ function LockMark() {
     </View>
   );
 }
-
-export const iconOf = (method: BiometricMethod) => (method === 'faceId' ? 'faceId' : 'fingerprint');

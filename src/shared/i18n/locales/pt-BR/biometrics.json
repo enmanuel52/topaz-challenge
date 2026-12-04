@@ -29,5 +29,23 @@
     "locked_out": "Muitas tentativas. Entre com sua senha.",
     "unavailable": "A biometria não está disponível neste dispositivo. Entre com sua senha.",
     "no_session": "Entre com sua senha para voltar a usar a biometria."
+  },
+  "setting": {
+    "faceId": "Desbloquear com Face ID",
+    "touchId": "Desbloquear com Touch ID",
+    "fingerprint": "Desbloqueio com impressão digital"
+  },
+  "settingHint": "Pedir impressão digital ao abrir o app",
+  "enablePrompt": "Confirme que é você",
+  "enableFailed": "Não foi possível ativar o desbloqueio. Tente novamente.",
+  "offer": {
+    "title": {
+      "faceId": "Usar o Face ID?",
+      "touchId": "Usar o Touch ID?",
+      "fingerprint": "Usar sua impressão digital?"
+    },
+    "message": "Desbloqueie o BancoXYZ sem digitar sua senha. Você pode mudar isso em Ajustes.",
+    "accept": "Ativar",
+    "decline": "Agora não"
   }
 }

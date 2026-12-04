@@ -87,6 +87,7 @@ export function AmountInput({
         <Text
           aria-hidden
           variant="fieldLabel"
+          maxFontSizeMultiplier={1.3}
           color={error ? 'danger' : isFocused ? 'accent' : 'secondary'}
           className="absolute -top-[10px] left-2.5 bg-bg px-1"
         >

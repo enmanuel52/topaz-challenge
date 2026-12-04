@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { AccessibilityInfo, Platform } from 'react-native';
+import { useAnnounce } from '@/shared/hooks/useAnnounce';
 
 import { FadeIn } from './motion';
 import { Text } from './Text';
@@ -8,10 +7,7 @@ type FormMessageProps = { message: string | undefined; tone?: 'danger' | 'second
 
 /** Announced to screen readers when it appears or changes. */
 export function FormMessage({ message, tone = 'danger' }: FormMessageProps) {
-  useEffect(() => {
-    // iOS has no live regions.
-    if (message && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(message);
-  }, [message]);
+  useAnnounce(message);
 
   if (!message) return null;
   return (

@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { maskCpf } from '@/shared/cpf';
 import { formatDate, type IsoDate } from '@/shared/dates';
+import { useLargeText } from '@/shared/hooks/useLargeText';
 import { useLanguage } from '@/shared/i18n';
 import { convert, formatMoney } from '@/shared/money';
 import { usePreferences } from '@/shared/preferences';
@@ -30,6 +31,7 @@ export function TransferRow({
   const language = useLanguage();
   const currency = usePreferences((state) => state.currency);
 
+  const isLarge = useLargeText();
   const scheduled = isScheduled(transfer, today);
   const date = transfer.date === today ? t('common:today') : formatDate(transfer.date, language);
   const isDated = detailType === 'date';
@@ -56,9 +58,9 @@ export function TransferRow({
         <Avatar name={transfer.payee.name} tone={scheduled ? 'scheduled' : 'neutral'} />
       )}
       <View
-        className={`flex-1 flex-row items-center gap-3 border-line py-2 ios:min-h-[64px] android:min-h-[72px] ${separator ? 'ios:border-b' : ''}`}
+        className={`flex-1 border-line ${isLarge ? 'gap-1' : 'flex-row items-center gap-3'} py-2 ios:min-h-[64px] android:min-h-[72px] ${separator ? 'ios:border-b' : ''}`}
       >
-        <View className="flex-1 gap-0.5">
+        <View className={isLarge ? 'gap-0.5' : 'flex-1 gap-0.5'}>
           <Text variant="row" className={scheduled ? 'ios:font-medium' : ''}>
             {transfer.payee.name}
           </Text>

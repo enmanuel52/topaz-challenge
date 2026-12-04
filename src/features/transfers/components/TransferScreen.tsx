@@ -95,10 +95,12 @@ function Header({ disabled }: { disabled: boolean }) {
           onPress={close}
           className="min-h-[44px] justify-center active:opacity-60"
         >
-          <Text color="accent">{t('common:actions.cancel')}</Text>
+          <Text color="accent" maxFontSizeMultiplier={1.2}>
+            {t('common:actions.cancel')}
+          </Text>
         </Pressable>
       </View>
-      <Text variant="headline" accessibilityRole="header">
+      <Text variant="headline" accessibilityRole="header" maxFontSizeMultiplier={1.2}>
         {t('title')}
       </Text>
       <View className="flex-1" />

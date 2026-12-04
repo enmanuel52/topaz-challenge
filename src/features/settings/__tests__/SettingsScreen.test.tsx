@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Platform } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions, Platform } from 'react-native';
 
 import { useSessionStore } from '@/features/auth';
 import { i18n } from '@/shared/i18n';
@@ -61,6 +61,20 @@ describe.each(['ios', 'android'] as const)('on %s', (os) => {
     await fireEvent.press(screen.getByRole('button', { name: 'Cerrar sesión' }));
     expect(api.session.token()).toBeNull();
   });
+});
+
+it.each([
+  ['ios', 'Automático'],
+  ['android', 'Sistema'],
+] as const)('lists the themes when the text is large on %s', async (os, system) => {
+  Platform.OS = os;
+  const window = Dimensions.get('window');
+  Dimensions.set({ window: { ...window, fontScale: 2 } });
+  await setUp();
+  expect(screen.getByRole('radio', { name: system })).toBeChecked();
+  await fireEvent.press(screen.getByRole('radio', { name: 'Oscuro' }));
+  expect(usePreferences.getState().theme).toBe('dark');
+  await act(() => Dimensions.set({ window }));
 });
 
 it('changes the theme on iOS', async () => {

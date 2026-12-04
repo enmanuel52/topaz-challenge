@@ -1,6 +1,8 @@
 import '@testing-library/react-native';
 import '@shopify/flash-list/jestSetup';
 
+import { Dimensions } from 'react-native';
+
 // MMKV has an in-memory fallback for Jest, but first imports Nitro, which needs a native binary.
 jest.mock('react-native-nitro-modules', () => ({ NitroModules: {} }));
 
@@ -36,3 +38,6 @@ jest.mock('expo-local-authentication', () => ({
   supportedAuthenticationTypesAsync: jest.fn(async () => [2]),
   authenticateAsync: jest.fn(async () => ({ success: false, error: 'not_available' })),
 }));
+
+// React Native's own mock doubles the text size, which would test the layouts for large text.
+Dimensions.set({ window: { width: 390, height: 844, scale: 2, fontScale: 1 } });

@@ -1,5 +1,7 @@
-import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { useAnnounce } from '@/shared/hooks/useAnnounce';
 
 import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
@@ -14,6 +16,8 @@ type StateMessageProps = {
 
 /** Empty states, announced to screen readers when they appear. */
 export function StateMessage({ icon, title, message, action }: StateMessageProps) {
+  useAnnounce(message ? `${title}. ${message}` : title);
+
   return (
     <View className="items-center gap-2 px-6 py-10" accessibilityLiveRegion="polite">
       <Icon name={icon} color="textSecondary" size={32} />

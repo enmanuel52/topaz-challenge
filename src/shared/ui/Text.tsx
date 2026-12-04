@@ -19,6 +19,9 @@ const VARIANTS = {
   fieldLabel: 'text-[12px] leading-[18px]',
 } as const;
 
+/** What is large already grows less, or its words would not fit on a line. */
+const MAX_SCALE: Partial<Record<TextVariant, number>> = { largeTitle: 1.3, amount: 1.4 };
+
 /** One color class per text: with two, the stylesheet's order would decide, not the className's. */
 const COLORS = {
   text: 'text-text',
@@ -55,6 +58,7 @@ export function Text({
   return (
     <NativeText
       className={`${COLORS[color]} ${VARIANTS[variant]} ${className}`}
+      maxFontSizeMultiplier={MAX_SCALE[variant]}
       style={[tabular && { fontVariant: ['tabular-nums'] }, style]}
       {...props}
     />

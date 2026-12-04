@@ -125,14 +125,7 @@ The iOS images are screenshots of the app on an iPhone 17 simulator, in Spanish 
 
 ## Structure
 
-```
-src/
-  app/          routes (Expo Router), thin
-  features/     auth, balance, home, movements, settings, transfers
-                each with api, hooks, model (schemas and pure logic), components and tests
-  shared/       api client, money, dates, CPF, i18n, theme, storage, UI
-  mock-server/  the challenge's API, with its own database
-```
+<img src="docs/images/architecture.png" alt="Layered architecture: routes in src/app import features in src/features, which import shared code in src/shared. src/api.ts connects a Transport to the mock server and its SQLite database." width="100%">
 
 ## Decisions
 

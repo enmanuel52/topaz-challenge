@@ -125,14 +125,7 @@ Las imágenes de iOS son capturas de la app en un simulador de iPhone 17, en esp
 
 ## Estructura
 
-```
-src/
-  app/          rutas (Expo Router), mínimas
-  features/     auth, balance, home, movements, settings, transfers
-                cada una con api, hooks, model (esquemas y lógica pura), componentes y tests
-  shared/       cliente de la API, dinero, fechas, CPF, i18n, tema, almacenamiento, UI
-  mock-server/  la API del desafío, con su propia base de datos
-```
+<img src="images/architecture.png" alt="Arquitectura en capas: las rutas de src/app importan las funciones de src/features, que importan el código común de src/shared. src/api.ts conecta un Transport con el servidor simulado y su base SQLite." width="100%">
 
 ## Decisiones
 

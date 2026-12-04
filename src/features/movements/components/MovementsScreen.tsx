@@ -46,7 +46,7 @@ export function MovementsScreen() {
         empty={empty()}
         header={
           <View className="gap-3">
-            <View className="justify-center ios:px-1 android:min-h-[64px]">
+            <View className="justify-center ios:px-1 android:min-h-16">
               <Text
                 variant={Platform.OS === 'ios' ? 'largeTitle' : 'title'}
                 accessibilityRole="header"
@@ -66,10 +66,10 @@ export function MovementsScreen() {
 function LoadingTransfers() {
   return (
     <Loading className="gap-3 pt-5">
-      <Skeleton className="h-[16px] w-[120px]" />
-      <Skeleton className="h-[64px] w-full rounded-[14px]" />
-      <Skeleton className="mt-3 h-[16px] w-[90px]" />
-      <Skeleton className="h-[192px] w-full rounded-[14px]" />
+      <Skeleton className="h-4 w-30" />
+      <Skeleton className="h-16 w-full rounded-[14px]" />
+      <Skeleton className="mt-3 h-4 w-22.5" />
+      <Skeleton className="h-48 w-full rounded-[14px]" />
     </Loading>
   );
 }

@@ -3,20 +3,20 @@ import { Text as NativeText, type TextProps as NativeTextProps } from 'react-nat
 /** Type scale of the design: SF Pro on iOS and Roboto on Android, both system fonts. */
 const VARIANTS = {
   largeTitle:
-    'ios:text-[34px] ios:leading-[40px] ios:font-bold ios:tracking-tight android:text-[32px] android:leading-[40px]',
+    'ios:text-[34px] ios:leading-10 ios:font-bold ios:tracking-tight android:text-[32px] android:leading-10',
   amount:
-    'text-[38px] ios:leading-[44px] ios:font-semibold ios:tracking-tight android:leading-[46px] android:font-medium',
-  title: 'text-[22px] leading-[28px] ios:font-bold ios:tracking-tight',
+    'text-[38px] ios:leading-11 ios:font-semibold ios:tracking-tight android:leading-11.5 android:font-medium',
+  title: 'text-[22px] leading-7 ios:font-bold ios:tracking-tight',
   profile: 'ios:text-[19px] ios:font-semibold android:text-[18px]',
   sectionTitle:
     'ios:text-[20px] ios:font-bold ios:tracking-tight android:text-[16px] android:font-medium',
   headline: 'ios:text-[17px] ios:font-semibold android:text-[16px] android:font-medium',
-  body: 'ios:text-[17px] ios:leading-[23px] android:text-[16px] android:leading-[24px]',
+  body: 'ios:text-[17px] ios:leading-5.75 android:text-[16px] android:leading-6',
   row: 'text-[16px]',
-  caption: 'ios:text-[13px] ios:leading-[18px] android:text-[14px] android:leading-[20px]',
+  caption: 'ios:text-[13px] ios:leading-4.5 android:text-[14px] android:leading-5',
   groupLabel: 'ios:text-[13px] ios:uppercase android:text-[14px] android:font-medium',
   chip: 'ios:text-[15px] android:text-[14px] android:font-medium',
-  fieldLabel: 'text-[12px] leading-[18px]',
+  fieldLabel: 'text-[12px] leading-4.5',
 } as const;
 
 /** What is large already grows less, or its words would not fit on a line. */

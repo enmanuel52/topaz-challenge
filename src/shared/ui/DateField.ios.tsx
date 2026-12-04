@@ -16,7 +16,7 @@ export function DateField({ label, value, onChange, placeholder, min, max }: Dat
   const accent = useColor('accent');
 
   return (
-    <View className="min-h-[52px] flex-row items-center justify-between gap-3 pr-4">
+    <View className="min-h-13 flex-row items-center justify-between gap-3 pr-4">
       <Text aria-hidden>{label}</Text>
       {value ? (
         <Host colorScheme={colorScheme} matchContents>
@@ -44,7 +44,7 @@ export function DateField({ label, value, onChange, placeholder, min, max }: Dat
           accessibilityLabel={label}
           accessibilityValue={{ text: placeholder }}
           onPress={() => onChange(clampDate(today(), min, max))}
-          className="min-h-[44px] justify-center active:opacity-60"
+          className="min-h-11 justify-center active:opacity-60"
         >
           <Text color="accent">{placeholder}</Text>
         </Pressable>

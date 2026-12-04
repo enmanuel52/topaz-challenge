@@ -29,7 +29,7 @@ export function RadioGroup<T extends string | number>({
             accessibilityRole="radio"
             accessibilityState={{ checked: isSelected }}
             onPress={() => onChange(option.value)}
-            className={`flex-row items-center border-line ios:min-h-[44px] ios:justify-between ios:pr-4 android:min-h-[48px] android:gap-1 active:opacity-60 ${isLast ? '' : 'ios:border-b'}`}
+            className={`flex-row items-center border-line ios:min-h-11 ios:justify-between ios:pr-4 android:min-h-12 android:gap-1 active:opacity-60 ${isLast ? '' : 'ios:border-b'}`}
           >
             {Platform.OS === 'android' ? <RadioMark isSelected={isSelected} /> : null}
             <Text className="shrink">{option.label}</Text>
@@ -45,11 +45,11 @@ export function RadioGroup<T extends string | number>({
 
 function RadioMark({ isSelected }: { isSelected: boolean }) {
   return (
-    <View className="size-[48px] items-center justify-center">
+    <View className="size-12 items-center justify-center">
       <View
-        className={`size-[20px] items-center justify-center rounded-full border-2 ${isSelected ? 'border-accent' : 'border-text-2'}`}
+        className={`size-5 items-center justify-center rounded-full border-2 ${isSelected ? 'border-accent' : 'border-text-2'}`}
       >
-        {isSelected ? <View className="size-[10px] rounded-full bg-accent" /> : null}
+        {isSelected ? <View className="size-2.5 rounded-full bg-accent" /> : null}
       </View>
     </View>
   );

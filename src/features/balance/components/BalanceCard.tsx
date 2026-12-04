@@ -16,7 +16,7 @@ export function BalanceCard({ children }: { children?: React.ReactNode }) {
   const toggleHidden = usePreferences((state) => state.toggleBalanceHidden);
 
   return (
-    <View className="border border-hero-line bg-hero ios:gap-[18px] ios:rounded-[22px] ios:p-5 android:gap-2 android:rounded-[28px] android:px-6 android:pb-6 android:pt-[22px]">
+    <View className="border border-hero-line bg-hero ios:gap-4.5 ios:rounded-[22px] ios:p-5 android:gap-2 android:rounded-[28px] android:px-6 android:pb-6 android:pt-5.5">
       <View className="flex-row items-center justify-between">
         <Text variant="caption" color="heroSecondary">
           {t('title')}
@@ -41,7 +41,7 @@ export function BalanceCard({ children }: { children?: React.ReactNode }) {
             {t('account')}
           </Text>
           {Platform.OS === 'android' ? (
-            <View className="rounded-[8px] bg-[rgba(52,211,153,0.16)] px-2.5 py-1">
+            <View className="rounded-lg bg-[rgba(52,211,153,0.16)] px-2.5 py-1">
               <Text variant="fieldLabel" color="heroAccent" className="font-medium">
                 {currency}
               </Text>
@@ -79,14 +79,14 @@ function Amount() {
   if (isError) {
     return (
       <View
-        className="min-h-[46px] flex-row flex-wrap items-center gap-x-3"
+        className="min-h-11.5 flex-row flex-wrap items-center gap-x-3"
         accessibilityLiveRegion="polite"
       >
         <Text color="hero">{t('error')}</Text>
         <Pressable
           accessibilityRole="button"
           onPress={() => void refetch()}
-          className="min-h-[44px] justify-center active:opacity-60 android:min-h-[48px]"
+          className="min-h-11 justify-center active:opacity-60 android:min-h-12"
         >
           <Text variant="headline" color="heroAccent">
             {t('common:actions.retry')}
@@ -98,7 +98,7 @@ function Amount() {
 
   return (
     <Loading>
-      <Skeleton className="h-[46px] w-[220px] opacity-20" />
+      <Skeleton className="h-11.5 w-55 opacity-20" />
     </Loading>
   );
 }

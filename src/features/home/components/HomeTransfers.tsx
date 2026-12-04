@@ -29,7 +29,7 @@ export function HomeTransfers() {
           <Text variant="sectionTitle" accessibilityRole="header" className="mx-1">
             {t('scheduled.title')}
           </Text>
-          <View className="bg-surface px-4 ios:rounded-[14px] android:rounded-[16px]">
+          <View className="bg-surface px-4 ios:rounded-[14px] android:rounded-2xl">
             <TransferRow transfer={next} today={today} />
           </View>
         </View>
@@ -43,7 +43,7 @@ export function HomeTransfers() {
           <Pressable
             accessibilityRole="button"
             onPress={() => router.navigate('/movements')}
-            className="justify-center ios:min-h-[44px] android:min-h-[48px] android:px-3 active:opacity-60"
+            className="justify-center ios:min-h-11 android:min-h-12 android:px-3 active:opacity-60"
           >
             <Text variant="row" color="accent" className="android:font-medium">
               {t('recent.all')}
@@ -72,10 +72,10 @@ export function HomeTransfers() {
 function LoadingTransfers() {
   return (
     <Loading className="gap-3">
-      <Skeleton className="h-[24px] w-[140px]" />
-      <Skeleton className="h-[72px] w-full rounded-[14px]" />
-      <Skeleton className="mt-3 h-[24px] w-[200px]" />
-      <Skeleton className="h-[192px] w-full rounded-[14px]" />
+      <Skeleton className="h-6 w-35" />
+      <Skeleton className="h-18 w-full rounded-[14px]" />
+      <Skeleton className="mt-3 h-6 w-50" />
+      <Skeleton className="h-48 w-full rounded-[14px]" />
     </Loading>
   );
 }

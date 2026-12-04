@@ -27,7 +27,7 @@ export function SettingRow({
   if (Platform.OS === 'android') {
     const detail = value ?? hint;
     return (
-      <View className="min-h-[56px] flex-row items-center gap-4">
+      <View className="min-h-14 flex-row items-center gap-4">
         <Icon name={icon} color="textSecondary" />
         <View className="flex-1 gap-0.5">
           <Text>{label}</Text>
@@ -43,10 +43,10 @@ export function SettingRow({
   }
   return (
     <View
-      className={`min-h-[44px] flex-row items-center gap-3 border-line py-1 pr-4 ${separator ? 'border-b' : ''}`}
+      className={`min-h-11 flex-row items-center gap-3 border-line py-1 pr-4 ${separator ? 'border-b' : ''}`}
     >
       <View
-        className={`size-[30px] items-center justify-center rounded-[7px] ${tone === 'accent' ? 'bg-accent' : 'bg-[#58615D] dark:bg-[#3A433F]'}`}
+        className={`size-7.5 items-center justify-center rounded-[7px] ${tone === 'accent' ? 'bg-accent' : 'bg-[#58615D] dark:bg-[#3A433F]'}`}
       >
         <Icon name={icon} color={tone === 'accent' ? 'onAccent' : 'heroText'} size={19} />
       </View>

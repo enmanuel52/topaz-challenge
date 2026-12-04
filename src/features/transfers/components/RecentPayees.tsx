@@ -31,8 +31,8 @@ export function RecentPayees({ payees, selected, onSelect, disabled }: RecentPay
       {payees.map(({ document, name }) => {
         const isSelected = document === selected;
         const box = isIos
-          ? 'min-w-[64px] items-center gap-1.5'
-          : `min-h-[40px] flex-row items-center gap-2 rounded-[8px] border pl-1 pr-3 ${isSelected ? 'border-transparent bg-soft' : 'border-line'}`;
+          ? 'min-w-16 items-center gap-1.5'
+          : `min-h-10 flex-row items-center gap-2 rounded-lg border pl-1 pr-3 ${isSelected ? 'border-transparent bg-soft' : 'border-line'}`;
         return (
           <Pressable
             key={document}

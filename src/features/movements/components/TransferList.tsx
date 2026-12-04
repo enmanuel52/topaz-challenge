@@ -92,7 +92,7 @@ function DayHeader({ date, scheduled, today }: DayHeaderProps) {
   }
 
   return (
-    <View className="ios:pb-1.5 ios:pl-4 ios:pt-[18px] android:min-h-[40px] android:justify-end android:pb-1.5">
+    <View className="ios:pb-1.5 ios:pl-4 ios:pt-4.5 android:min-h-10 android:justify-end android:pb-1.5">
       <Text
         variant="groupLabel"
         accessibilityRole="header"

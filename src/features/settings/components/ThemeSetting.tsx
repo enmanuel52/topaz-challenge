@@ -88,24 +88,24 @@ function ThemeOption({ theme, label, isSelected, onPress }: ThemeOptionProps) {
       className="flex-1 items-center gap-2 active:opacity-60"
     >
       <View
-        className={`h-[72px] w-[54px] overflow-hidden rounded-[10px] ${isSelected ? 'border-2 border-accent' : 'border border-line'}`}
+        className={`h-18 w-13.5 overflow-hidden rounded-[10px] ${isSelected ? 'border-2 border-accent' : 'border border-line'}`}
       >
         <View className="absolute inset-0 flex-row">
           {halves.map((backgroundColor) => (
             <View key={backgroundColor} className="flex-1" style={{ backgroundColor }} />
           ))}
         </View>
-        <View className="gap-[5px] px-[7px] py-2">
-          <View className="h-[12px] rounded-[3px]" style={{ backgroundColor: card }} />
-          <View className="h-[4px] w-[70%] rounded-[2px]" style={{ backgroundColor: line }} />
-          <View className="h-[4px] w-[50%] rounded-[2px]" style={{ backgroundColor: line }} />
+        <View className="gap-1.25 px-1.75 py-2">
+          <View className="h-3 rounded-[3px]" style={{ backgroundColor: card }} />
+          <View className="h-1 w-[70%] rounded-xs" style={{ backgroundColor: line }} />
+          <View className="h-1 w-[50%] rounded-xs" style={{ backgroundColor: line }} />
         </View>
       </View>
       <Text variant="caption" className="text-center">
         {label}
       </Text>
       <View
-        className={`size-[22px] items-center justify-center rounded-full ${isSelected ? 'bg-accent' : 'border-[1.5px] border-dim'}`}
+        className={`size-5.5 items-center justify-center rounded-full ${isSelected ? 'bg-accent' : 'border-[1.5px] border-dim'}`}
       >
         {isSelected ? <Icon name="check" color="onAccent" size={13} /> : null}
       </View>

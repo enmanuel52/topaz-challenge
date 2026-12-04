@@ -48,7 +48,7 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
       onPress={onPress}
-      className={`min-h-[52px] flex-row items-center justify-center gap-2.5 px-4 py-2 ios:rounded-[14px] android:rounded-[26px] active:opacity-80 ${styles.box} ${disabled ? 'opacity-40' : ''} ${className}`}
+      className={`min-h-13 flex-row items-center justify-center gap-2.5 px-4 py-2 ios:rounded-[14px] android:rounded-[26px] active:opacity-80 ${styles.box} ${disabled ? 'opacity-40' : ''} ${className}`}
     >
       {loading ? (
         <ActivityIndicator color={spinnerColor} />

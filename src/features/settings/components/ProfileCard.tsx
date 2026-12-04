@@ -7,7 +7,7 @@ export function ProfileCard({ user }: { user: User }) {
   return (
     <View
       accessible
-      className="flex-row items-center gap-3.5 ios:rounded-[14px] ios:bg-surface ios:px-4 ios:py-3 android:min-h-[80px] android:gap-4"
+      className="flex-row items-center gap-3.5 ios:rounded-[14px] ios:bg-surface ios:px-4 ios:py-3 android:min-h-20 android:gap-4"
     >
       <Avatar name={user.name} tone="brand" size={54} />
       <View className="flex-1 gap-0.5">

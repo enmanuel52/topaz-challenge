@@ -30,7 +30,7 @@ export function HomeHeader({ user }: { user: User }) {
 
   if (Platform.OS === 'android') {
     return (
-      <View className="min-h-[64px] flex-row items-center gap-3">
+      <View className="min-h-16 flex-row items-center gap-3">
         {profile}
         <Text variant="title" accessibilityRole="header" className="flex-1">
           {t('greeting.short', { name })}

@@ -25,7 +25,7 @@ export function SettingsScreen() {
 
   return (
     <TabScreen testID="settings" contentClassName="px-4 ios:gap-5 android:gap-3">
-      <View className="android:min-h-[64px] android:justify-center">
+      <View className="android:min-h-16 android:justify-center">
         <Text
           variant={Platform.OS === 'ios' ? 'largeTitle' : 'title'}
           accessibilityRole="header"

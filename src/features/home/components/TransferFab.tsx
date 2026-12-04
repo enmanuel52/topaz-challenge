@@ -11,7 +11,7 @@ export function TransferFab({ label, onPress }: TransferFabProps) {
       accessibilityRole="button"
       onPress={onPress}
       style={{ elevation: 4 }}
-      className="absolute bottom-4 right-4 min-h-[56px] flex-row items-center gap-3 rounded-[16px] bg-accent pl-4 pr-5 active:opacity-90"
+      className="absolute bottom-4 right-4 min-h-14 flex-row items-center gap-3 rounded-2xl bg-accent pl-4 pr-5 active:opacity-90"
     >
       <Icon name="transfer" color="onAccent" />
       <Text variant="headline" color="onAccent">

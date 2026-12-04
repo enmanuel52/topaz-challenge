@@ -12,6 +12,7 @@ import {
   Button,
   DetailList,
   ErrorState,
+  Loading,
   Skeleton,
   StateMessage,
   Text,
@@ -31,7 +32,11 @@ export function TransferDetailScreen() {
     if (transfer) return <TransferDetail transfer={transfer} />;
     if (data) return <StateMessage icon="search" title={t('detail.missing')} />;
     if (isError) return <ErrorState onRetry={() => void refetch()} />;
-    return <Skeleton className="h-[320px] w-full rounded-[14px]" />;
+    return (
+      <Loading>
+        <Skeleton className="h-[320px] w-full rounded-[14px]" />
+      </Loading>
+    );
   }
 
   return (

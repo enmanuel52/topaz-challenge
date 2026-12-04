@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { splitTransfers, TransferRow, useTransfers } from '@/features/movements';
 import { today as todayOf } from '@/shared/dates';
-import { ErrorState, Skeleton, StateMessage, Text } from '@/shared/ui';
+import { ErrorState, Loading, Skeleton, StateMessage, Text } from '@/shared/ui';
 
 const RECENT = 3;
 
@@ -15,7 +15,7 @@ export function HomeTransfers() {
   const today = todayOf();
 
   if (!data) {
-    return isError ? <ErrorState onRetry={() => void refetch()} /> : <Loading />;
+    return isError ? <ErrorState onRetry={() => void refetch()} /> : <LoadingTransfers />;
   }
 
   const { scheduled, executed } = splitTransfers(data, today);
@@ -69,13 +69,13 @@ export function HomeTransfers() {
   );
 }
 
-function Loading() {
+function LoadingTransfers() {
   return (
-    <View className="gap-3">
+    <Loading className="gap-3">
       <Skeleton className="h-[24px] w-[140px]" />
       <Skeleton className="h-[72px] w-full rounded-[14px]" />
       <Skeleton className="mt-3 h-[24px] w-[200px]" />
       <Skeleton className="h-[192px] w-full rounded-[14px]" />
-    </View>
+    </Loading>
   );
 }

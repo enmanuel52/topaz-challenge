@@ -91,7 +91,11 @@ export function FiltersScreen() {
 
 function Title({ label }: { label: string }) {
   return (
-    <Text variant={Platform.OS === 'ios' ? 'headline' : 'title'} accessibilityRole="header">
+    <Text
+      variant={Platform.OS === 'ios' ? 'headline' : 'title'}
+      accessibilityRole="header"
+      maxFontSizeMultiplier={1.2}
+    >
       {label}
     </Text>
   );
@@ -113,7 +117,12 @@ function HeaderButton({ label, onPress, disabled = false, strong = false }: Head
       onPress={onPress}
       className={`justify-center ios:min-h-[44px] android:min-h-[48px] android:px-3 active:opacity-60 ${disabled ? 'opacity-40' : ''}`}
     >
-      <Text variant={strong ? 'headline' : 'body'} color="accent" className="android:font-medium">
+      <Text
+        variant={strong ? 'headline' : 'body'}
+        color="accent"
+        maxFontSizeMultiplier={1.2}
+        className="android:font-medium"
+      >
         {label}
       </Text>
     </Pressable>

@@ -34,6 +34,8 @@ module.exports = {
       transformIgnorePatterns: expoPreset.transformIgnorePatterns.map((pattern) =>
         pattern.replace('(?!', '(?!@shopify/flash-list|immer|'),
       ),
+      // Reanimated's web implementation, since there is no UI thread here.
+      resolver: 'react-native-reanimated/jest/resolver.js',
       setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
     },
   ],

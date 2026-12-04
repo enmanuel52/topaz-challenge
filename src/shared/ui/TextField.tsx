@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Platform, TextInput, View, type TextInputProps } from 'react-native';
 
+import { useLargeText } from '@/shared/hooks/useLargeText';
 import { useColor } from '@/shared/theme';
 
 import { Icon } from './Icon';
@@ -33,6 +34,7 @@ export function TextField({
   const [isFocused, setIsFocused] = useState(false);
   const placeholderColor = useColor('textSecondary');
   const cursorColor = useColor('accent');
+  const isLarge = useLargeText();
   const isInvalid = invalid || Boolean(error);
 
   const input = (
@@ -41,7 +43,7 @@ export function TextField({
       accessibilityHint={error}
       placeholderTextColor={placeholderColor}
       selectionColor={cursorColor}
-      className="flex-1 py-2 text-text ios:text-[17px] android:text-[16px]"
+      className={`py-2 text-text ${isLarge && Platform.OS === 'ios' ? '' : 'flex-1'} ios:text-[17px] android:text-[16px]`}
       onFocus={(event) => {
         setIsFocused(true);
         onFocus?.(event);
@@ -72,10 +74,16 @@ export function TextField({
         <View
           className={`min-h-[52px] flex-row items-center gap-3 border-line ${trailing ? 'pr-2' : 'pr-4'} ${separator ? 'border-b' : ''}`}
         >
-          <Text aria-hidden color={isInvalid ? 'danger' : 'text'} className="w-[108px]">
-            {label}
-          </Text>
-          {input}
+          <View className={isLarge ? 'flex-1 pt-2' : 'flex-1 flex-row items-center gap-3'}>
+            <Text
+              aria-hidden
+              color={isInvalid ? 'danger' : 'text'}
+              className={isLarge ? '' : 'w-[108px]'}
+            >
+              {label}
+            </Text>
+            {input}
+          </View>
           {trailing}
         </View>
         {message}
@@ -96,6 +104,7 @@ export function TextField({
         <Text
           aria-hidden
           variant="fieldLabel"
+          maxFontSizeMultiplier={1.3}
           color={labelColor}
           className="absolute -top-[10px] left-2.5 bg-bg px-1"
         >

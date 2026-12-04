@@ -1,4 +1,5 @@
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
+import { Platform, useWindowDimensions } from 'react-native';
 
 import { useColor, type ColorToken } from '@/shared/theme';
 
@@ -31,5 +32,16 @@ type IconProps = { name: IconName; color?: ColorToken; size?: number };
 
 /** Decorative: the control that contains it carries the accessible label. */
 export function Icon({ name, color = 'text', size = 24 }: IconProps) {
-  return <SymbolView name={ICONS[name]} tintColor={useColor(color)} size={size} aria-hidden />;
+  const { fontScale } = useWindowDimensions();
+  // On Android it is a glyph, which grows with the text size, in a box that does not.
+  const isGlyph = Platform.OS === 'android';
+  return (
+    <SymbolView
+      name={ICONS[name]}
+      tintColor={useColor(color)}
+      size={isGlyph ? size / fontScale : size}
+      style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}
+      aria-hidden
+    />
+  );
 }

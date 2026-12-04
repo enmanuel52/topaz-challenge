@@ -3,7 +3,7 @@ import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { today as todayOf } from '@/shared/dates';
-import { ErrorState, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
+import { ErrorState, Loading, SearchField, Skeleton, StateMessage, Text } from '@/shared/ui';
 
 import { useFilteredTransfers } from '../hooks/useFilteredTransfers';
 import { useFilterStore } from '../model/filterStore';
@@ -33,7 +33,7 @@ export function MovementsScreen() {
       );
     }
     if (data) return <StateMessage icon="list" title={t('empty')} />;
-    return isError ? <ErrorState onRetry={() => void refetch()} /> : <Loading />;
+    return isError ? <ErrorState onRetry={() => void refetch()} /> : <LoadingTransfers />;
   }
 
   return (
@@ -63,13 +63,13 @@ export function MovementsScreen() {
   );
 }
 
-function Loading() {
+function LoadingTransfers() {
   return (
-    <View className="gap-3 pt-5">
+    <Loading className="gap-3 pt-5">
       <Skeleton className="h-[16px] w-[120px]" />
       <Skeleton className="h-[64px] w-full rounded-[14px]" />
       <Skeleton className="mt-3 h-[16px] w-[90px]" />
       <Skeleton className="h-[192px] w-full rounded-[14px]" />
-    </View>
+    </Loading>
   );
 }

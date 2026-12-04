@@ -1,17 +1,32 @@
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, View } from 'react-native';
 
+import { useLargeText } from '@/shared/hooks/useLargeText';
 import { THEMES, usePreferences, type ThemePreference } from '@/shared/preferences';
 import { Group, Icon, SegmentedControl, Text } from '@/shared/ui';
+
+import { ChoiceSetting } from './ChoiceSetting';
 
 /** Small pictures of each theme on iOS, and a segmented button on Android. */
 export function ThemeSetting() {
   const { t } = useTranslation('settings');
   const theme = usePreferences((state) => state.theme);
   const setTheme = usePreferences((state) => state.setTheme);
+  const isLarge = useLargeText();
 
-  if (Platform.OS === 'android') {
-    const options = THEMES.map((value) => ({ value, label: t(`theme.${value}`) }));
+  const isIos = Platform.OS === 'ios';
+  const labelOf = (value: ThemePreference) =>
+    t(isIos && value === 'system' ? 'theme.automatic' : `theme.${value}`);
+  const options = THEMES.map((value) => ({ value, label: labelOf(value) }));
+
+  // Side by side, long words would break.
+  if (isLarge) {
+    return (
+      <ChoiceSetting title={t('theme.label')} options={options} value={theme} onChange={setTheme} />
+    );
+  }
+
+  if (!isIos) {
     return (
       <View className="gap-2.5">
         <Text>{t('theme.label')}</Text>
@@ -36,7 +51,7 @@ export function ThemeSetting() {
           <ThemeOption
             key={value}
             theme={value}
-            label={t(value === 'system' ? 'theme.automatic' : `theme.${value}`)}
+            label={labelOf(value)}
             isSelected={value === theme}
             onPress={() => setTheme(value)}
           />

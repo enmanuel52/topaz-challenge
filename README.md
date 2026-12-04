@@ -103,7 +103,12 @@ Known limits: the biometric check does not detect newly enrolled fingerprints or
 
 ## What I'd do with more time
 
-- **Landscape and tablet layouts.** They are designed, and not built yet.
+- **Responsive layouts** for landscape and tablets. They are designed, and not built yet; the app is portrait only. The plan for a `feature/responsive` branch:
+  - A `useBreakpoint` hook, with breakpoints at 600 and 840.
+  - Landscape on phones.
+  - A custom navigation rail on Android and a sidebar on iPad.
+  - On wide screens, movements as a list beside the detail, with a filter panel that applies at once.
+  - Forms shown as sheets.
 - **A key-bound token**, which stops working when new biometrics are enrolled.
 - **The security gaps above:** a privacy screen, screenshot blocking, root detection and certificate pinning with a real API.
 - **Pagination**, once the API supports it, together with filters on the server.

@@ -103,7 +103,12 @@ Límites conocidos: la verificación biométrica no detecta huellas o rostros ag
 
 ## Qué haría con más tiempo
 
-- **Diseños horizontales y para tablet.** Están diseñados y todavía no construidos.
+- **Diseños adaptables** a pantalla horizontal y a tablets. Están diseñados y todavía no construidos; la app es solo vertical. El plan para una rama `feature/responsive`:
+  - Un hook `useBreakpoint`, con cortes en 600 y 840.
+  - Orientación horizontal en teléfonos.
+  - Un riel de navegación propio en Android y una barra lateral en iPad.
+  - En pantallas anchas, los movimientos como lista junto al detalle, con un panel de filtros que se aplica al instante.
+  - Formularios presentados como hojas.
 - **Un token ligado a una clave**, que deje de servir cuando se agrega biometría nueva.
 - **Las brechas de seguridad de arriba:** pantalla de privacidad, bloqueo de capturas, detección de root y certificate pinning con una API real.
 - **Paginación**, cuando la API la soporte, junto con filtros en el servidor.

@@ -46,7 +46,7 @@ npm run format:check
 
 ## Cómo se ve
 
-Son los mockups del [lienzo de diseño](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), no capturas de la app. Están en español y muestran reales; la app sigue el idioma del dispositivo, arranca en dólares y agrega selectores de moneda que los mockups no tienen.
+Las imágenes de iOS son capturas de la app en un simulador de iPhone 17, en español y en dólares. Las de Android y la pantalla de confirmación son mockups del [lienzo de diseño](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), no capturas de la app: muestran reales y no tienen los selectores de moneda que la app agrega.
 
 ### Inicio de sesión y desbloqueo
 

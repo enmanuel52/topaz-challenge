@@ -46,7 +46,7 @@ npm run format:check
 
 ## What it looks like
 
-These are the mockups from the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), not screenshots of the app. They are written in Spanish and show reais; the app follows the device language, opens in US dollars and adds currency selectors that the mockups do not have.
+The iOS images are screenshots of the app on an iPhone 17 simulator, in Spanish and US dollars. The Android images and the confirmation screen are mockups from the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), not screenshots of the app: they show reais and lack the currency selectors that the app adds.
 
 ### Sign in and unlock
 

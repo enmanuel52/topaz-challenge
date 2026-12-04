@@ -46,7 +46,7 @@ npm run format:check
 
 ## Como é o app
 
-São os mockups do [quadro de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), não capturas do app. Estão em espanhol e mostram reais; o app segue o idioma do aparelho, abre em dólares e acrescenta seletores de moeda que os mockups não têm.
+As imagens de iOS são capturas do app em um simulador de iPhone 17, em espanhol e em dólares. As de Android e a tela de confirmação são mockups do [quadro de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), não capturas do app: mostram reais e não têm os seletores de moeda que o app acrescenta.
 
 ### Login e desbloqueio
 

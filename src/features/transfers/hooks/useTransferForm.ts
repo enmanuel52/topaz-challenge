@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
-import { useBalance } from '@/features/balance';
+import { useBalance } from '@/entities/balance';
 import { today as todayOf } from '@/shared/dates';
 import { usePreferences } from '@/shared/preferences';
 

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, RefreshControl } from 'react-native';
 
 import { useSessionStore } from '@/features/auth';
-import { BalanceCard, useBalance } from '@/features/balance';
+import { BalanceCard, useBalance } from '@/entities/balance';
 import { useTransfers } from '@/entities/transfer';
 import { useColor } from '@/shared/theme';
 import { TabScreen } from '@/shared/ui';

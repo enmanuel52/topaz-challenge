@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { z } from 'zod';
 
-import { balanceKey } from '@/features/balance';
+import { balanceKey } from '@/entities/balance';
 import { transfersKey } from '@/entities/transfer';
 import { useApi } from '@/shared/api';
 import { toApiAmount } from '@/shared/money';

@@ -44,6 +44,22 @@ npm run format:check
 - **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
 - **Accessible:** screen reader labels, 200% text and reduced motion.
 
+## User flows
+
+Recorded on the iOS simulator and the Android emulator. The Android fingerprint dialogs are still captures, because screen recording shows them black.
+
+### Sign in and unlock
+
+| iOS                                                                          | Android                                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| <img src="docs/gifs/ios-auth.gif" alt="Sign in and unlock, iOS" width="240"> | <img src="docs/gifs/android-auth.gif" alt="Sign in and unlock, Android" width="240"> |
+
+### Transfers and filters (iOS)
+
+| Transfer now                                                          | Schedule a transfer                                                          | Filter the movements                                                        |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| <img src="docs/gifs/ios-transfer.gif" alt="Transfer now" width="240"> | <img src="docs/gifs/ios-schedule.gif" alt="Schedule a transfer" width="240"> | <img src="docs/gifs/ios-filter.gif" alt="Filter the movements" width="240"> |
+
 ## What it looks like
 
 The iOS images are screenshots of the app on an iPhone 17 simulator, in Spanish and US dollars. The Android images and the confirmation screen are mockups from the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), not screenshots of the app: they show reais and lack the currency selectors that the app adds.

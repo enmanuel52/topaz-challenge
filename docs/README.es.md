@@ -44,6 +44,22 @@ npm run format:check
 - **Aspecto nativo en cada plataforma:** pestañas Liquid Glass en iOS y Material 3 en Android.
 - **Accesible:** etiquetas para lectores de pantalla, texto al 200 % y movimiento reducido.
 
+## Flujos principales
+
+Grabados en el simulador de iOS y el emulador de Android. Los diálogos de huella de Android son capturas fijas, porque la grabación de pantalla los muestra en negro.
+
+### Inicio de sesión y desbloqueo
+
+| iOS                                                                                | Android                                                                                    |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| <img src="gifs/ios-auth.gif" alt="Inicio de sesión y desbloqueo, iOS" width="240"> | <img src="gifs/android-auth.gif" alt="Inicio de sesión y desbloqueo, Android" width="240"> |
+
+### Transferencias y filtros (iOS)
+
+| Transferir ahora                                                     | Programar una transferencia                                                     | Filtrar los movimientos                                                   |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| <img src="gifs/ios-transfer.gif" alt="Transferir ahora" width="240"> | <img src="gifs/ios-schedule.gif" alt="Programar una transferencia" width="240"> | <img src="gifs/ios-filter.gif" alt="Filtrar los movimientos" width="240"> |
+
 ## Cómo se ve
 
 Las imágenes de iOS son capturas de la app en un simulador de iPhone 17, en español y en dólares. Las de Android y la pantalla de confirmación son mockups del [lienzo de diseño](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), no capturas de la app: muestran reales y no tienen los selectores de moneda que la app agrega.

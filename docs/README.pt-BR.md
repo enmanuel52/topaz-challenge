@@ -44,6 +44,22 @@ npm run format:check
 - **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
 - **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
 
+## Principais fluxos
+
+Gravados no simulador de iOS e no emulador de Android. Os diálogos de digital do Android são capturas estáticas, porque a gravação de tela os mostra em preto.
+
+### Login e desbloqueio
+
+| iOS                                                                      | Android                                                                          |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| <img src="gifs/ios-auth.gif" alt="Login e desbloqueio, iOS" width="240"> | <img src="gifs/android-auth.gif" alt="Login e desbloqueio, Android" width="240"> |
+
+### Transferências e filtros (iOS)
+
+| Transferir agora                                                     | Agendar uma transferência                                                     | Filtrar as movimentações                                                   |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="gifs/ios-transfer.gif" alt="Transferir agora" width="240"> | <img src="gifs/ios-schedule.gif" alt="Agendar uma transferência" width="240"> | <img src="gifs/ios-filter.gif" alt="Filtrar as movimentações" width="240"> |
+
 ## Como é o app
 
 As imagens de iOS são capturas do app em um simulador de iPhone 17, em espanhol e em dólares. As de Android e a tela de confirmação são mockups do [quadro de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), não capturas do app: mostram reais e não têm os seletores de moeda que o app acrescenta.

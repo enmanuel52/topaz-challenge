@@ -103,7 +103,12 @@ Limites conhecidos: a verificação biométrica não detecta digitais ou rostos 
 
 ## O que eu faria com mais tempo
 
-- **Layouts em paisagem e para tablet.** Estão desenhados e ainda não construídos.
+- **Layouts responsivos** para paisagem e tablets. Estão desenhados e ainda não construídos; o app é apenas em retrato. O plano para uma branch `feature/responsive`:
+  - Um hook `useBreakpoint`, com cortes em 600 e 840.
+  - Orientação paisagem nos celulares.
+  - Um trilho de navegação próprio no Android e uma barra lateral no iPad.
+  - Em telas largas, as movimentações como lista ao lado do detalhe, com um painel de filtros que aplica na hora.
+  - Formulários apresentados como folhas.
 - **Um token ligado a uma chave**, que deixa de valer quando uma nova biometria é cadastrada.
 - **As lacunas de segurança acima:** tela de privacidade, bloqueio de capturas, detecção de root e certificate pinning com uma API real.
 - **Paginação**, quando a API oferecer suporte, junto com filtros no servidor.

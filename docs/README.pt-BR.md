@@ -125,7 +125,9 @@ As imagens de iOS são capturas do app em um simulador de iPhone 17, em espanhol
 
 ## Estrutura
 
-<img src="images/architecture.png" alt="Arquitetura em camadas: as rotas em src/app importam as funcionalidades em src/features, que importam o código comum em src/shared. src/api.ts liga um Transport ao servidor simulado e ao seu banco SQLite." width="100%">
+<img src="images/architecture.png" alt="Arquitetura em camadas: as rotas em src/app importam as funcionalidades em src/features, que importam as entidades em src/entities, que importam o código comum em src/shared. src/api.ts liga um Transport ao servidor simulado e ao seu banco SQLite." width="100%">
+
+Feature-Sliced Design, em quatro camadas: `app` (rotas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) e `shared`. O código importa apenas das camadas abaixo da sua, nunca de outro slice da mesma camada, e apenas pelo `index.ts` de cada slice. O que duas funcionalidades usam, como a sessão, a consulta e o cartão do saldo ou a linha de uma transferência, fica em uma entidade; o que só uma usa fica nela. O ESLint garante essas regras.
 
 ## Decisões
 

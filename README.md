@@ -125,7 +125,9 @@ The iOS images are screenshots of the app on an iPhone 17 simulator, in Spanish 
 
 ## Structure
 
-<img src="docs/images/architecture.png" alt="Layered architecture: routes in src/app import features in src/features, which import shared code in src/shared. src/api.ts connects a Transport to the mock server and its SQLite database." width="100%">
+<img src="docs/images/architecture.png" alt="Layered architecture: routes in src/app import features in src/features, which import entities in src/entities, which import shared code in src/shared. src/api.ts connects a Transport to the mock server and its SQLite database." width="100%">
+
+Feature-Sliced Design, in four layers: `app` (routes), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) and `shared`. Code imports only from the layers below its own, never from another slice of its layer, and only through a slice's `index.ts`. What two features need, such as the session, the balance query and card, or the transfer row, lives in an entity; what one feature needs stays in that feature. ESLint enforces these rules.
 
 ## Decisions
 

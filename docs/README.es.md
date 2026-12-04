@@ -125,7 +125,9 @@ Las imágenes de iOS son capturas de la app en un simulador de iPhone 17, en esp
 
 ## Estructura
 
-<img src="images/architecture.png" alt="Arquitectura en capas: las rutas de src/app importan las funciones de src/features, que importan el código común de src/shared. src/api.ts conecta un Transport con el servidor simulado y su base SQLite." width="100%">
+<img src="images/architecture.png" alt="Arquitectura en capas: las rutas de src/app importan las funciones de src/features, que importan las entidades de src/entities, que importan el código común de src/shared. src/api.ts conecta un Transport con el servidor simulado y su base SQLite." width="100%">
+
+Feature-Sliced Design, en cuatro capas: `app` (rutas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) y `shared`. El código importa solo de las capas debajo de la suya, nunca de otro slice de su misma capa, y solo a través del `index.ts` de cada slice. Lo que necesitan dos funciones, como la sesión, la consulta y la tarjeta del saldo o la fila de una transferencia, vive en una entidad; lo que necesita una sola se queda en ella. ESLint hace cumplir estas reglas.
 
 ## Decisiones
 

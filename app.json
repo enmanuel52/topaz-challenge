@@ -10,7 +10,13 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.enmanuel52.bancoxyz",
-      "config": { "usesNonExemptEncryption": false }
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "package": "com.enmanuel52.bancoxyz",
@@ -31,15 +37,27 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#F2F4F3",
-          "dark": { "backgroundColor": "#070908" },
-          "image": "./assets/splash-icon.png"
+          "dark": {
+            "backgroundColor": "#070908"
+          },
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 96
         }
       ],
       [
         "expo-local-authentication",
-        { "faceIDPermission": "BancoXYZ uses Face ID to unlock your account." }
+        {
+          "faceIDPermission": "BancoXYZ usa Face ID para desbloquear tu cuenta."
+        }
       ]
     ],
-    "experiments": { "typedRoutes": true }
+    "experiments": {
+      "typedRoutes": true
+    },
+    "locales": {
+      "es": "./locales/es.json",
+      "pt-BR": "./locales/pt-BR.json",
+      "en": "./locales/en.json"
+    }
   }
 }

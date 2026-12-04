@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSFaceIDUsageDescription": "O BancoXYZ usa o Face ID para desbloquear sua conta."
+  }
+}

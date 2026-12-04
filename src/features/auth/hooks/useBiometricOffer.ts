@@ -2,10 +2,12 @@ import { useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
-import { biometricMethod } from '../model/biometrics';
-import { useBiometricStore } from '../model/biometricStore';
-import { useSessionStore } from '../model/sessionStore';
-import { useEnableBiometrics } from './useEnableBiometrics';
+import {
+  biometricMethod,
+  useBiometricStore,
+  useEnableBiometrics,
+  useSessionStore,
+} from '@/entities/session';
 
 /** Offers biometric unlock once, after a login with the password. Call where the app starts. */
 export function useBiometricOffer() {

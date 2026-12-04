@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, RefreshControl } from 'react-native';
 
-import { useSessionStore } from '@/features/auth';
+import { useSessionStore } from '@/entities/session';
 import { BalanceCard, useBalance } from '@/entities/balance';
 import { useTransfers } from '@/entities/transfer';
 import { useColor } from '@/shared/theme';

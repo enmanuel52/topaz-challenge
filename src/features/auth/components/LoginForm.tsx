@@ -4,6 +4,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, Pressable, View } from 'react-native';
 
+import { useSessionStore } from '@/entities/session';
 import {
   Button,
   FormMessage,
@@ -18,7 +19,6 @@ import { useCountdown } from '../hooks/useCountdown';
 import { useSignIn } from '../hooks/useSignIn';
 import { credentialsSchema, type Credentials, type CredentialsError } from '../model/credentials';
 import { toLoginError, type LoginError } from '../model/loginError';
-import { useSessionStore } from '../model/sessionStore';
 import { BiometricSignIn } from './BiometricSignIn';
 
 export function LoginForm() {

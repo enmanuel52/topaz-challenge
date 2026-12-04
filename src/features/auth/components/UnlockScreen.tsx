@@ -1,4 +1,5 @@
-import { useSessionStore } from '../model/sessionStore';
+import { useSessionStore } from '@/entities/session';
+
 import { UnlockView } from './UnlockView';
 
 /** The first screen of a launch with a stored session. */

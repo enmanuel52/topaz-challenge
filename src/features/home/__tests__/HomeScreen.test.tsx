@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { router } from 'expo-router';
 import { Platform } from 'react-native';
 
-import { useSessionStore } from '@/features/auth';
+import { useSessionStore } from '@/entities/session';
 import { ApiError } from '@/shared/api';
 import { i18n } from '@/shared/i18n';
 import { DEFAULT_PREFERENCES, usePreferences } from '@/shared/preferences';

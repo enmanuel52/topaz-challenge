@@ -1,12 +1,11 @@
 import { act, renderHook } from '@testing-library/react-native';
 
+import { firstName, SIGNED_OUT, useSessionStore, useSignOut } from '@/entities/session';
+
 import { createTestApi } from '../../../../test/createTestApi';
 import { credentialsSchema } from '../model/credentials';
-import { SIGNED_OUT, useSessionStore } from '../model/sessionStore';
-import { firstName } from '../model/user';
 import { useSessionSync } from '../hooks/useSessionSync';
 import { useSignIn } from '../hooks/useSignIn';
-import { useSignOut } from '../hooks/useSignOut';
 
 const VALID = { email: 'usuario@bancoxyz.com', password: 'BancoXYZ2026' };
 

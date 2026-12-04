@@ -44,6 +44,51 @@ npm run format:check
 - **Native look on each platform:** Liquid Glass tabs on iOS and Material 3 on Android.
 - **Accessible:** screen reader labels, 200% text and reduced motion.
 
+## What it looks like
+
+These are the mockups from the [design canvas](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), not screenshots of the app. They are written in Spanish and show reais; the app follows the device language, opens in US dollars and adds currency selectors that the mockups do not have.
+
+### Sign in and unlock
+
+| Screen  | iOS                                                                  | Android                                                                      |
+| ------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Sign in | <img src="docs/images/ios-login.png" alt="Sign in, iOS" width="240"> | <img src="docs/images/android-login.png" alt="Sign in, Android" width="240"> |
+| Unlock  | <img src="docs/images/ios-unlock.png" alt="Unlock, iOS" width="240"> | <img src="docs/images/android-unlock.png" alt="Unlock, Android" width="240"> |
+
+### Home and balance
+
+| Screen | iOS                                                              | Android                                                                  |
+| ------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Home   | <img src="docs/images/ios-home.png" alt="Home, iOS" width="240"> | <img src="docs/images/android-home.png" alt="Home, Android" width="240"> |
+
+### Transfers
+
+| Screen                        | iOS                                                                           | Android                                                                               |
+| ----------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| New transfer                  | <img src="docs/images/ios-transfer.png" alt="New transfer, iOS" width="240">  | <img src="docs/images/android-transfer.png" alt="New transfer, Android" width="240">  |
+| Date picker                   | <img src="docs/images/ios-datepicker.png" alt="Date picker, iOS" width="240"> | <img src="docs/images/android-datepicker.png" alt="Date picker, Android" width="240"> |
+| Confirmation (both platforms) | <img src="docs/images/shared-success.png" alt="Confirmation" width="240">     |                                                                                       |
+
+### Movements and filters
+
+| Screen    | iOS                                                                        | Android                                                                            |
+| --------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Movements | <img src="docs/images/ios-movements.png" alt="Movements, iOS" width="240"> | <img src="docs/images/android-movements.png" alt="Movements, Android" width="240"> |
+| Filters   | <img src="docs/images/ios-filters.png" alt="Filters, iOS" width="240">     | <img src="docs/images/android-filters.png" alt="Filters, Android" width="240">     |
+
+### Settings
+
+| Screen   | iOS                                                                      | Android                                                                          |
+| -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Settings | <img src="docs/images/ios-settings.png" alt="Settings, iOS" width="240"> | <img src="docs/images/android-settings.png" alt="Settings, Android" width="240"> |
+
+### Dark theme
+
+| Screen          | iOS                                                                                   | Android                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Home, dark      | <img src="docs/images/ios-home-dark.png" alt="Home, dark, iOS" width="240">           | <img src="docs/images/android-home-dark.png" alt="Home, dark, Android" width="240">           |
+| Movements, dark | <img src="docs/images/ios-movements-dark.png" alt="Movements, dark, iOS" width="240"> | <img src="docs/images/android-movements-dark.png" alt="Movements, dark, Android" width="240"> |
+
 ## Stack
 
 | Area         | Choice                                                                          |

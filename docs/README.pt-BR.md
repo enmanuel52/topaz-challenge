@@ -44,6 +44,51 @@ npm run format:check
 - **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
 - **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
 
+## Como é o app
+
+São os mockups do [quadro de design](https://claude.ai/artifact/C6ug1GkbP64UkJFrAPvTwT), não capturas do app. Estão em espanhol e mostram reais; o app segue o idioma do aparelho, abre em dólares e acrescenta seletores de moeda que os mockups não têm.
+
+### Login e desbloqueio
+
+| Tela        | iOS                                                                  | Android                                                                      |
+| ----------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Login       | <img src="images/ios-login.png" alt="Login, iOS" width="240">        | <img src="images/android-login.png" alt="Login, Android" width="240">        |
+| Desbloqueio | <img src="images/ios-unlock.png" alt="Desbloqueio, iOS" width="240"> | <img src="images/android-unlock.png" alt="Desbloqueio, Android" width="240"> |
+
+### Início e saldo
+
+| Tela   | iOS                                                           | Android                                                               |
+| ------ | ------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Início | <img src="images/ios-home.png" alt="Início, iOS" width="240"> | <img src="images/android-home.png" alt="Início, Android" width="240"> |
+
+### Transferências
+
+| Tela                              | iOS                                                                           | Android                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Nova transferência                | <img src="images/ios-transfer.png" alt="Nova transferência, iOS" width="240"> | <img src="images/android-transfer.png" alt="Nova transferência, Android" width="240"> |
+| Seletor de data                   | <img src="images/ios-datepicker.png" alt="Seletor de data, iOS" width="240">  | <img src="images/android-datepicker.png" alt="Seletor de data, Android" width="240">  |
+| Confirmação (as duas plataformas) | <img src="images/shared-success.png" alt="Confirmação" width="240">           |                                                                                       |
+
+### Movimentações e filtros
+
+| Tela          | iOS                                                                       | Android                                                                           |
+| ------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Movimentações | <img src="images/ios-movements.png" alt="Movimentações, iOS" width="240"> | <img src="images/android-movements.png" alt="Movimentações, Android" width="240"> |
+| Filtros       | <img src="images/ios-filters.png" alt="Filtros, iOS" width="240">         | <img src="images/android-filters.png" alt="Filtros, Android" width="240">         |
+
+### Ajustes
+
+| Tela    | iOS                                                                | Android                                                                    |
+| ------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Ajustes | <img src="images/ios-settings.png" alt="Ajustes, iOS" width="240"> | <img src="images/android-settings.png" alt="Ajustes, Android" width="240"> |
+
+### Tema escuro
+
+| Tela                  | iOS                                                                                    | Android                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Início, escuro        | <img src="images/ios-home-dark.png" alt="Início, escuro, iOS" width="240">             | <img src="images/android-home-dark.png" alt="Início, escuro, Android" width="240">             |
+| Movimentações, escuro | <img src="images/ios-movements-dark.png" alt="Movimentações, escuro, iOS" width="240"> | <img src="images/android-movements-dark.png" alt="Movimentações, escuro, Android" width="240"> |
+
 ## Stack
 
 | Área               | Escolha                                                                          |

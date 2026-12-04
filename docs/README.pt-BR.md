@@ -44,6 +44,12 @@ npm run format:check
 - **Aparência nativa em cada plataforma:** abas Liquid Glass no iOS e Material 3 no Android.
 - **Acessível:** rótulos para leitores de tela, texto a 200% e movimento reduzido.
 
+## Estrutura
+
+<img src="images/architecture.png" alt="Arquitetura em camadas: as rotas em src/app importam as funcionalidades em src/features, que importam as entidades em src/entities, que importam o código comum em src/shared. src/api.ts liga um Transport ao servidor simulado e ao seu banco SQLite." width="100%">
+
+Feature-Sliced Design, em quatro camadas: `app` (rotas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) e `shared`. O código importa apenas das camadas abaixo da sua, nunca de outro slice da mesma camada, e apenas pelo `index.ts` de cada slice. O que duas funcionalidades usam, como a sessão, a consulta e o cartão do saldo ou a linha de uma transferência, fica em uma entidade; o que só uma usa fica nela. O ESLint garante essas regras.
+
 ## Principais fluxos
 
 Gravados no simulador de iOS e no emulador de Android. Os diálogos de digital do Android são capturas estáticas, porque a gravação de tela os mostra em preto.
@@ -122,12 +128,6 @@ As imagens de iOS são capturas do app em um simulador de iPhone 17, em espanhol
 | Servidor simulado  | SQLite (expo-sqlite) e Drizzle                                                   |
 | Testes             | Jest, React Native Testing Library, better-sqlite3                               |
 | Qualidade          | ESLint, Prettier, Husky, lint-staged, GitHub Actions                             |
-
-## Estrutura
-
-<img src="images/architecture.png" alt="Arquitetura em camadas: as rotas em src/app importam as funcionalidades em src/features, que importam as entidades em src/entities, que importam o código comum em src/shared. src/api.ts liga um Transport ao servidor simulado e ao seu banco SQLite." width="100%">
-
-Feature-Sliced Design, em quatro camadas: `app` (rotas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) e `shared`. O código importa apenas das camadas abaixo da sua, nunca de outro slice da mesma camada, e apenas pelo `index.ts` de cada slice. O que duas funcionalidades usam, como a sessão, a consulta e o cartão do saldo ou a linha de uma transferência, fica em uma entidade; o que só uma usa fica nela. O ESLint garante essas regras.
 
 ## Decisões
 

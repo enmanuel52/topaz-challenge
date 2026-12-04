@@ -44,6 +44,12 @@ npm run format:check
 - **Aspecto nativo en cada plataforma:** pestañas Liquid Glass en iOS y Material 3 en Android.
 - **Accesible:** etiquetas para lectores de pantalla, texto al 200 % y movimiento reducido.
 
+## Estructura
+
+<img src="images/architecture.png" alt="Arquitectura en capas: las rutas de src/app importan las funciones de src/features, que importan las entidades de src/entities, que importan el código común de src/shared. src/api.ts conecta un Transport con el servidor simulado y su base SQLite." width="100%">
+
+Feature-Sliced Design, en cuatro capas: `app` (rutas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) y `shared`. El código importa solo de las capas debajo de la suya, nunca de otro slice de su misma capa, y solo a través del `index.ts` de cada slice. Lo que necesitan dos funciones, como la sesión, la consulta y la tarjeta del saldo o la fila de una transferencia, vive en una entidad; lo que necesita una sola se queda en ella. ESLint hace cumplir estas reglas.
+
 ## Flujos principales
 
 Grabados en el simulador de iOS y el emulador de Android. Los diálogos de huella de Android son capturas fijas, porque la grabación de pantalla los muestra en negro.
@@ -122,12 +128,6 @@ Las imágenes de iOS son capturas de la app en un simulador de iPhone 17, en esp
 | Servidor simulado   | SQLite (expo-sqlite) y Drizzle                                                    |
 | Tests               | Jest, React Native Testing Library, better-sqlite3                                |
 | Calidad             | ESLint, Prettier, Husky, lint-staged, GitHub Actions                              |
-
-## Estructura
-
-<img src="images/architecture.png" alt="Arquitectura en capas: las rutas de src/app importan las funciones de src/features, que importan las entidades de src/entities, que importan el código común de src/shared. src/api.ts conecta un Transport con el servidor simulado y su base SQLite." width="100%">
-
-Feature-Sliced Design, en cuatro capas: `app` (rutas), `features` (auth, home, movements, transfers, settings), `entities` (session, balance, transfer) y `shared`. El código importa solo de las capas debajo de la suya, nunca de otro slice de su misma capa, y solo a través del `index.ts` de cada slice. Lo que necesitan dos funciones, como la sesión, la consulta y la tarjeta del saldo o la fila de una transferencia, vive en una entidad; lo que necesita una sola se queda en ella. ESLint hace cumplir estas reglas.
 
 ## Decisiones
 

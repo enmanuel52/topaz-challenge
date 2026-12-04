@@ -5,12 +5,20 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { createApi } from '@/api';
-import { useSessionStore, useSessionSync } from '@/features/auth';
+import {
+  LockOverlay,
+  restoreSession,
+  useAutoLock,
+  useFocusRefetch,
+  useSessionStore,
+  useSessionSync,
+} from '@/features/auth';
 import { useFilterReset } from '@/features/movements';
 import { ApiProvider } from '@/shared/api';
 import { useApplyTheme, useColor, useColorScheme } from '@/shared/theme';
 
 const api = createApi();
+restoreSession();
 
 export default function RootLayout() {
   useApplyTheme();
@@ -20,6 +28,7 @@ export default function RootLayout() {
     <ApiProvider api={api}>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <RootNavigator />
+      <LockOverlay />
     </ApiProvider>
   );
 }
@@ -28,7 +37,10 @@ export default function RootLayout() {
 function RootNavigator() {
   useSessionSync();
   useFilterReset();
+  useAutoLock();
+  useFocusRefetch();
   const isSignedIn = useSessionStore((state) => state.user !== null);
+  const canUnlock = useSessionStore((state) => state.hasStoredSession && !state.prefersPassword);
   const backgroundColor = useColor('bg');
 
   return (
@@ -38,7 +50,10 @@ function RootNavigator() {
       <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
-      <Stack.Protected guard={!isSignedIn}>
+      <Stack.Protected guard={!isSignedIn && canUnlock}>
+        <Stack.Screen name="(auth)/unlock" />
+      </Stack.Protected>
+      <Stack.Protected guard={!isSignedIn && !canUnlock}>
         <Stack.Screen name="(auth)/login" />
       </Stack.Protected>
     </Stack>

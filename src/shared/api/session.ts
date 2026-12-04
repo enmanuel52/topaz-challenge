@@ -1,4 +1,5 @@
-export type EndReason = 'logout' | 'unauthorized';
+/** `locked` is the automatic lock without biometrics: only the password opens it again. */
+export type EndReason = 'logout' | 'unauthorized' | 'locked';
 
 type EndListener = (reason: EndReason) => void;
 

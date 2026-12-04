@@ -1,0 +1,51 @@
+{
+  "locked": "BancoXYZ is locked",
+  "method": {
+    "faceId": "Face ID",
+    "touchId": "Touch ID",
+    "fingerprint": "Fingerprint"
+  },
+  "hint": {
+    "faceId": "Use Face ID to see your balance and activity.",
+    "touchId": "Use Touch ID to see your balance and activity.",
+    "fingerprint": "Use your fingerprint to continue"
+  },
+  "unlock": {
+    "faceId": "Unlock with Face ID",
+    "touchId": "Unlock with Touch ID",
+    "fingerprint": "Unlock with fingerprint"
+  },
+  "signIn": {
+    "faceId": "Sign in with Face ID",
+    "touchId": "Sign in with Touch ID",
+    "fingerprint": "Sign in with fingerprint"
+  },
+  "unlockApp": "Unlock BancoXYZ",
+  "sensor": "Touch the fingerprint sensor",
+  "usePassword": "Sign in with password",
+  "usePasswordShort": "Use password",
+  "errors": {
+    "failed": "We couldn't verify it's you. Try again.",
+    "locked_out": "Too many attempts. Sign in with your password.",
+    "unavailable": "Biometrics aren't available on this device. Sign in with your password.",
+    "no_session": "Sign in with your password to use biometrics again."
+  },
+  "setting": {
+    "faceId": "Unlock with Face ID",
+    "touchId": "Unlock with Touch ID",
+    "fingerprint": "Fingerprint unlock"
+  },
+  "settingHint": "Ask for your fingerprint when opening the app",
+  "enablePrompt": "Confirm it's you",
+  "enableFailed": "We couldn't turn on unlocking. Try again.",
+  "offer": {
+    "title": {
+      "faceId": "Use Face ID?",
+      "touchId": "Use Touch ID?",
+      "fingerprint": "Use your fingerprint?"
+    },
+    "message": "Unlock BancoXYZ without typing your password. You can change this in Settings.",
+    "accept": "Turn on",
+    "decline": "Not now"
+  }
+}

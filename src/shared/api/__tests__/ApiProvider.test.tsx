@@ -1,6 +1,5 @@
-import { focusManager, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { AppState, type AppStateStatus } from 'react-native';
 import { z } from 'zod';
 
 import { createMockTransport } from '@/mock-server';
@@ -51,23 +50,6 @@ it('forgets what was fetched when the session ends', async () => {
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
   await act(() => api.session.end('logout'));
   expect(api.queryClient.getQueryData(['balance'])).toBeUndefined();
-});
-
-it('tells the query client whether the app is in the foreground', async () => {
-  let change: (state: AppStateStatus) => void = () => undefined;
-  const remove = jest.fn();
-  jest.spyOn(AppState, 'addEventListener').mockImplementation((_, listener) => {
-    change = listener as typeof change;
-    return { remove };
-  });
-  const { wrapper } = await setUp();
-  const { unmount } = await renderHook(useApi, { wrapper });
-  await act(() => change('background'));
-  expect(focusManager.isFocused()).toBe(false);
-  await act(() => change('active'));
-  expect(focusManager.isFocused()).toBe(true);
-  await unmount();
-  expect(remove).toHaveBeenCalled();
 });
 
 it('needs the provider', async () => {

@@ -16,3 +16,23 @@ jest.mock('@/mock-server/device', () => {
   const { createTestServer } = jest.requireActual('../src/mock-server/test/createTestServer');
   return { createDeviceServer: () => createTestServer().server };
 });
+
+// The Keychain, in memory.
+jest.mock('expo-secure-store', () => {
+  const items = new Map<string, string>();
+  return {
+    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'whenUnlockedThisDeviceOnly',
+    getItem: jest.fn((key: string) => items.get(key) ?? null),
+    setItemAsync: jest.fn(async (key: string, value: string) => void items.set(key, value)),
+    deleteItemAsync: jest.fn(async (key: string) => void items.delete(key)),
+  };
+});
+
+// A device without biometrics, unless a test says otherwise.
+jest.mock('expo-local-authentication', () => ({
+  SecurityLevel: { NONE: 0, SECRET: 1, BIOMETRIC_WEAK: 2, BIOMETRIC_STRONG: 3 },
+  AuthenticationType: { FINGERPRINT: 1, FACIAL_RECOGNITION: 2, IRIS: 3 },
+  getEnrolledLevelAsync: jest.fn(async () => 0),
+  supportedAuthenticationTypesAsync: jest.fn(async () => [2]),
+  authenticateAsync: jest.fn(async () => ({ success: false, error: 'not_available' })),
+}));
